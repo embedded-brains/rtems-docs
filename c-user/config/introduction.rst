@@ -23,7 +23,7 @@
 .. _ApplicationConfigurationInformationIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/config/if/get-build-label
@@ -106,122 +106,122 @@ Some application configuration settings and other system parameters can be
 queried by the application. The directives provided by the Application
 Configuration Information are:
 
-* :ref:`InterfaceRtemsGetBuildLabel` - Gets the RTEMS build label.
+- :ref:`InterfaceRtemsGetBuildLabel` - Gets the RTEMS build label.
 
-* :ref:`InterfaceRtemsGetCopyrightNotice` - Gets the RTEMS copyright notice.
+- :ref:`InterfaceRtemsGetCopyrightNotice` - Gets the RTEMS copyright notice.
 
-* :ref:`InterfaceRtemsGetTargetHash` - Gets the RTEMS target hash.
+- :ref:`InterfaceRtemsGetTargetHash` - Gets the RTEMS target hash.
 
-* :ref:`InterfaceRtemsGetVersionString` - Gets the RTEMS version string.
+- :ref:`InterfaceRtemsGetVersionString` - Gets the RTEMS version string.
 
-* :ref:`InterfaceRtemsConfigurationGetDoZeroOfWorkspace` - Indicates if the
+- :ref:`InterfaceRtemsConfigurationGetDoZeroOfWorkspace` - Indicates if the
   RTEMS Workspace is configured to be zeroed during system initialization for
   this application.
 
-* :ref:`InterfaceRtemsConfigurationGetIdleTaskStackSize` - Gets the IDLE task
+- :ref:`InterfaceRtemsConfigurationGetIdleTaskStackSize` - Gets the IDLE task
   stack size in bytes of this application.
 
-* :ref:`InterfaceRtemsConfigurationGetIdleTask` - Gets the IDLE task body of
+- :ref:`InterfaceRtemsConfigurationGetIdleTask` - Gets the IDLE task body of
   this application.
 
-* :ref:`InterfaceRtemsConfigurationGetInterruptStackSize` - Gets the interrupt
+- :ref:`InterfaceRtemsConfigurationGetInterruptStackSize` - Gets the interrupt
   stack size in bytes of this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumBarriers` - Gets the resource
+- :ref:`InterfaceRtemsConfigurationGetMaximumBarriers` - Gets the resource
   number of :ref:`RTEMSAPIClassicBarrier` objects configured for this
   application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumExtensions` - Gets the resource
+- :ref:`InterfaceRtemsConfigurationGetMaximumExtensions` - Gets the resource
   number of :ref:`RTEMSAPIClassicUserExt` objects configured for this
   application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumMessageQueues` - Gets the resource
+- :ref:`InterfaceRtemsConfigurationGetMaximumMessageQueues` - Gets the resource
   number of :ref:`RTEMSAPIClassicMessage` objects configured for this
   application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumPartitions` - Gets the resource
+- :ref:`InterfaceRtemsConfigurationGetMaximumPartitions` - Gets the resource
   number of :ref:`RTEMSAPIClassicPart` objects configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumPeriods` - Gets the resource
+- :ref:`InterfaceRtemsConfigurationGetMaximumPeriods` - Gets the resource
   number of :ref:`RTEMSAPIClassicRatemon` objects configured for this
   application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumPorts` - Gets the resource number
+- :ref:`InterfaceRtemsConfigurationGetMaximumPorts` - Gets the resource number
   of :ref:`RTEMSAPIClassicDPMem` objects configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumProcessors` - Gets the maximum
+- :ref:`InterfaceRtemsConfigurationGetMaximumProcessors` - Gets the maximum
   number of processors configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumRegions` - Gets the resource
+- :ref:`InterfaceRtemsConfigurationGetMaximumRegions` - Gets the resource
   number of :ref:`RTEMSAPIClassicRegion` objects configured for this
   application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumSemaphores` - Gets the resource
+- :ref:`InterfaceRtemsConfigurationGetMaximumSemaphores` - Gets the resource
   number of :ref:`RTEMSAPIClassicSem` objects configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumTasks` - Gets the resource number
+- :ref:`InterfaceRtemsConfigurationGetMaximumTasks` - Gets the resource number
   of :ref:`RTEMSAPIClassicTasks` objects configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMaximumTimers` - Gets the resource number
+- :ref:`InterfaceRtemsConfigurationGetMaximumTimers` - Gets the resource number
   of :ref:`RTEMSAPIClassicTimer` objects configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMicrosecondsPerTick` - Gets the number of
+- :ref:`InterfaceRtemsConfigurationGetMicrosecondsPerTick` - Gets the number of
   microseconds per clock tick configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetMillisecondsPerTick` - Gets the number of
+- :ref:`InterfaceRtemsConfigurationGetMillisecondsPerTick` - Gets the number of
   milliseconds per clock tick configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetNanosecondsPerTick` - Gets the number of
+- :ref:`InterfaceRtemsConfigurationGetNanosecondsPerTick` - Gets the number of
   microseconds per clock tick configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetNumberOfInitialExtensions` - Gets the
+- :ref:`InterfaceRtemsConfigurationGetNumberOfInitialExtensions` - Gets the
   number of initial extensions configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetStackAllocateForIdleHook` - Gets the task
+- :ref:`InterfaceRtemsConfigurationGetStackAllocateForIdleHook` - Gets the task
   stack allocator allocate hook used to allocate the stack of each :term:`IDLE
   task` configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetStackAllocateHook` - Gets the task stack
+- :ref:`InterfaceRtemsConfigurationGetStackAllocateHook` - Gets the task stack
   allocator allocate hook configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetStackAllocateInitHook` - Gets the task
+- :ref:`InterfaceRtemsConfigurationGetStackAllocateInitHook` - Gets the task
   stack allocator initialization hook configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetStackAllocatorAvoidsWorkSpace` -
+- :ref:`InterfaceRtemsConfigurationGetStackAllocatorAvoidsWorkSpace` -
   Indicates if the task stack allocator is configured to avoid the RTEMS
   Workspace for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetStackFreeHook` - Gets the task stack
+- :ref:`InterfaceRtemsConfigurationGetStackFreeHook` - Gets the task stack
   allocator free hook configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetStackSpaceSize` - Gets the configured
+- :ref:`InterfaceRtemsConfigurationGetStackSpaceSize` - Gets the configured
   size in bytes of the memory space used to allocate thread stacks for this
   application.
 
-* :ref:`InterfaceRtemsConfigurationGetTicksPerTimeslice` - Gets the clock ticks
+- :ref:`InterfaceRtemsConfigurationGetTicksPerTimeslice` - Gets the clock ticks
   per timeslice configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetUnifiedWorkArea` - Indicates if the RTEMS
+- :ref:`InterfaceRtemsConfigurationGetUnifiedWorkArea` - Indicates if the RTEMS
   Workspace and C Program Heap are configured to be unified for this
   application.
 
-* :ref:`InterfaceRtemsConfigurationGetUserExtensionTable` - Gets the initial
+- :ref:`InterfaceRtemsConfigurationGetUserExtensionTable` - Gets the initial
   extensions table configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetUserMultiprocessingTable` - Gets the MPCI
+- :ref:`InterfaceRtemsConfigurationGetUserMultiprocessingTable` - Gets the MPCI
   configuration table configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetWorkSpaceSize` - Gets the RTEMS Workspace
+- :ref:`InterfaceRtemsConfigurationGetWorkSpaceSize` - Gets the RTEMS Workspace
   size in bytes configured for this application.
 
-* :ref:`InterfaceRtemsConfigurationGetRtemsApiConfiguration` - Gets the Classic
+- :ref:`InterfaceRtemsConfigurationGetRtemsApiConfiguration` - Gets the Classic
   API Configuration Table of this application.
 
-* :ref:`InterfaceRtemsResourceIsUnlimited` - Indicates if the resource is
+- :ref:`InterfaceRtemsResourceIsUnlimited` - Indicates if the resource is
   unlimited.
 
-* :ref:`InterfaceRtemsResourceMaximumPerAllocation` - Gets the maximum number
+- :ref:`InterfaceRtemsResourceMaximumPerAllocation` - Gets the maximum number
   per allocation of a resource number.
 
-* :ref:`InterfaceRtemsResourceUnlimited` - Augments the resource number so that
+- :ref:`InterfaceRtemsResourceUnlimited` - Augments the resource number so that
   it indicates an unlimited resource.

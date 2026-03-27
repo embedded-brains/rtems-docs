@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-bdbuf
 
 Block Device Cache Configuration
-================================
+################################
 
 This section describes configuration options related to the Block Device Cache
 (bdbuf).
@@ -37,7 +37,7 @@ This section describes configuration options related to the Block Device Cache
 .. _CONFIGURE_APPLICATION_NEEDS_LIBBLOCK:
 
 CONFIGURE_APPLICATION_NEEDS_LIBBLOCK
-------------------------------------
+************************************
 
 .. rubric:: CONSTANT:
 
@@ -63,6 +63,12 @@ Each option of the Block Device Cache (bdbuf) configuration can be explicitly
 set by the user with the configuration options below.  The Block Device Cache
 is used for example by the RFS and DOSFS filesystems.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/bdbuf-buffer-max-size
 
 .. raw:: latex
@@ -74,7 +80,7 @@ is used for example by the RFS and DOSFS filesystems.
 .. _CONFIGURE_BDBUF_BUFFER_MAX_SIZE:
 
 CONFIGURE_BDBUF_BUFFER_MAX_SIZE
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -97,9 +103,13 @@ in bytes.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be an integral multiple of
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be an integral multiple of
   :ref:`CONFIGURE_BDBUF_BUFFER_MIN_SIZE`.
 
 .. Generated from spec:/acfg/if/bdbuf-buffer-min-size
@@ -113,7 +123,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_BDBUF_BUFFER_MIN_SIZE:
 
 CONFIGURE_BDBUF_BUFFER_MIN_SIZE
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -136,9 +146,13 @@ in bytes.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/bdbuf-cache-memory-size
@@ -152,7 +166,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_BDBUF_CACHE_MEMORY_SIZE:
 
 CONFIGURE_BDBUF_CACHE_MEMORY_SIZE
----------------------------------
+*********************************
 
 .. rubric:: CONSTANT:
 
@@ -175,9 +189,13 @@ in bytes.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `SIZE_MAX <https://en.cppreference.com/w/c/types/limits>`_.
 
 .. Generated from spec:/acfg/if/bdbuf-max-read-ahead-blocks
@@ -191,7 +209,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_BDBUF_MAX_READ_AHEAD_BLOCKS:
 
 CONFIGURE_BDBUF_MAX_READ_AHEAD_BLOCKS
--------------------------------------
+*************************************
 
 .. rubric:: CONSTANT:
 
@@ -220,9 +238,13 @@ detected.  This can improve the performance on some systems.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/bdbuf-max-write-blocks
@@ -236,7 +258,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_BDBUF_MAX_WRITE_BLOCKS:
 
 CONFIGURE_BDBUF_MAX_WRITE_BLOCKS
---------------------------------
+********************************
 
 .. rubric:: CONSTANT:
 
@@ -259,9 +281,13 @@ request.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/bdbuf-read-ahead-task-priority
@@ -275,7 +301,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_BDBUF_READ_AHEAD_TASK_PRIORITY:
 
 CONFIGURE_BDBUF_READ_AHEAD_TASK_PRIORITY
-----------------------------------------
+****************************************
 
 .. rubric:: CONSTANT:
 
@@ -295,9 +321,15 @@ The value of this configuration option defines the read-ahead task priority.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be a valid Classic API task
-priority.  The set of valid task priorities depends on the scheduler
-configuration.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be a valid Classic API task
+  priority.  The set of valid task priorities depends on the scheduler
+  configuration.
 
 .. Generated from spec:/acfg/if/bdbuf-task-stack-size
 
@@ -310,7 +342,7 @@ configuration.
 .. _CONFIGURE_BDBUF_TASK_STACK_SIZE:
 
 CONFIGURE_BDBUF_TASK_STACK_SIZE
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -333,14 +365,18 @@ Block Device Cache tasks in bytes.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be greater than or equal to
   :ref:`CONFIGURE_MINIMUM_TASK_STACK_SIZE`.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the task
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
@@ -356,7 +392,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_SWAPOUT_BLOCK_HOLD:
 
 CONFIGURE_SWAPOUT_BLOCK_HOLD
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -379,9 +415,13 @@ hold time in milliseconds.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/bdbuf-swapout-swap-period
@@ -395,7 +435,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_SWAPOUT_SWAP_PERIOD:
 
 CONFIGURE_SWAPOUT_SWAP_PERIOD
------------------------------
+*****************************
 
 .. rubric:: CONSTANT:
 
@@ -418,9 +458,13 @@ in milliseconds.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/bdbuf-swapout-task-priority
@@ -434,7 +478,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_SWAPOUT_TASK_PRIORITY:
 
 CONFIGURE_SWAPOUT_TASK_PRIORITY
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -454,9 +498,15 @@ The value of this configuration option defines the swapout task priority.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be a valid Classic API task
-priority.  The set of valid task priorities depends on the scheduler
-configuration.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be a valid Classic API task
+  priority.  The set of valid task priorities depends on the scheduler
+  configuration.
 
 .. Generated from spec:/acfg/if/bdbuf-swapout-worker-tasks
 
@@ -469,7 +519,7 @@ configuration.
 .. _CONFIGURE_SWAPOUT_WORKER_TASKS:
 
 CONFIGURE_SWAPOUT_WORKER_TASKS
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -491,9 +541,13 @@ The value of this configuration option defines the swapout worker task count.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/bdbuf-swapout-worker-taskp-riority
@@ -507,7 +561,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_SWAPOUT_WORKER_TASK_PRIORITY:
 
 CONFIGURE_SWAPOUT_WORKER_TASK_PRIORITY
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -528,6 +582,12 @@ priority.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be a valid Classic API task
-priority.  The set of valid task priorities depends on the scheduler
-configuration.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be a valid Classic API task
+  priority.  The set of valid task priorities depends on the scheduler
+  configuration.

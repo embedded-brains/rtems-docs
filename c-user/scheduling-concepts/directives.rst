@@ -21,7 +21,7 @@
 .. _SchedulerManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Scheduler Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -38,7 +38,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsSchedulerIdent:
 
 rtems_scheduler_ident()
------------------------
+***********************
 
 Identifies a scheduler by the object name.
 
@@ -86,9 +86,9 @@ access the scheduler.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/ident-by-processor
 
@@ -101,7 +101,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerIdentByProcessor:
 
 rtems_scheduler_ident_by_processor()
-------------------------------------
+************************************
 
 Identifies a scheduler by the processor index.
 
@@ -144,9 +144,9 @@ Identifies a scheduler by the processor index.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/ident-by-processor-set
 
@@ -159,7 +159,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerIdentByProcessorSet:
 
 rtems_scheduler_ident_by_processor_set()
-----------------------------------------
+****************************************
 
 Identifies a scheduler by the processor set.
 
@@ -220,9 +220,9 @@ the specified processor set.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/get-maximum-priority
 
@@ -235,7 +235,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerGetMaximumPriority:
 
 rtems_scheduler_get_maximum_priority()
---------------------------------------
+**************************************
 
 Gets the maximum task priority of the scheduler.
 
@@ -275,9 +275,9 @@ Gets the maximum task priority of the scheduler.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/map-priority-to-posix
 
@@ -290,7 +290,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerMapPriorityToPosix:
 
 rtems_scheduler_map_priority_to_posix()
----------------------------------------
+***************************************
 
 Maps a Classic API task priority to the corresponding POSIX thread priority.
 
@@ -337,9 +337,13 @@ Maps a Classic API task priority to the corresponding POSIX thread priority.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/map-priority-from-posix
 
@@ -352,7 +356,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerMapPriorityFromPosix:
 
 rtems_scheduler_map_priority_from_posix()
------------------------------------------
+*****************************************
 
 Maps a POSIX thread priority to the corresponding Classic API task priority.
 
@@ -400,9 +404,13 @@ Maps a POSIX thread priority to the corresponding Classic API task priority.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/get-processor
 
@@ -415,7 +423,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerGetProcessor:
 
 rtems_scheduler_get_processor()
--------------------------------
+*******************************
 
 Returns the index of the current processor.
 
@@ -450,9 +458,9 @@ thread dispatching disabled.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/get-processor-maximum
 
@@ -465,7 +473,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerGetProcessorMaximum:
 
 rtems_scheduler_get_processor_maximum()
----------------------------------------
+***************************************
 
 Returns the processor maximum supported by the system.
 
@@ -496,9 +504,9 @@ Returns the processor maximum supported by the system.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/get-processor-set
 
@@ -511,7 +519,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerGetProcessorSet:
 
 rtems_scheduler_get_processor_set()
------------------------------------
+***********************************
 
 Gets the set of processors owned by the scheduler.
 
@@ -562,9 +570,9 @@ Gets the set of processors owned by the scheduler.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/add-processor
 
@@ -577,7 +585,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerAddProcessor:
 
 rtems_scheduler_add_processor()
--------------------------------
+*******************************
 
 Adds the processor to the set of processors owned by the scheduler.
 
@@ -626,11 +634,11 @@ scheduler specified by ``scheduler_id``.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/scheduler/if/remove-processor
@@ -644,7 +652,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSchedulerRemoveProcessor:
 
 rtems_scheduler_remove_processor()
-----------------------------------
+**********************************
 
 Removes the processor from the set of processors owned by the scheduler.
 
@@ -699,9 +707,9 @@ tasks of the system.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.

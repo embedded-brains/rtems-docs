@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-classicinit
 
 Classic API Initialization Task Configuration
-=============================================
+#############################################
 
 This section describes configuration options related to the Classic API
 initialization task.
@@ -37,7 +37,7 @@ initialization task.
 .. _CONFIGURE_INIT_TASK_ARGUMENTS:
 
 CONFIGURE_INIT_TASK_ARGUMENTS
------------------------------
+*****************************
 
 .. rubric:: CONSTANT:
 
@@ -72,7 +72,7 @@ type :ref:`InterfaceRtemsTaskArgument`.
 .. _CONFIGURE_INIT_TASK_ATTRIBUTES:
 
 CONFIGURE_INIT_TASK_ATTRIBUTES
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -106,7 +106,7 @@ The value of the configuration option shall be a valid task attribute set.
 .. _CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE:
 
 CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE
-------------------------------------------
+******************************************
 
 .. rubric:: CONSTANT:
 
@@ -152,7 +152,7 @@ The
 
 * :ref:`CONFIGURE_INIT_TASK_STACK_SIZE` and
 
-* ``CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE``
+* `CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE`
 
 configuration options are mutually exclusive.
 
@@ -160,10 +160,10 @@ configuration options are mutually exclusive.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to
+- The value of the configuration option shall be greater than or equal to
   :ref:`CONFIGURE_MINIMUM_TASK_STACK_SIZE`.
 
-* The value of the configuration option shall be defined using
+- The value of the configuration option shall be defined using
   :ref:`InterfaceRTEMSTASKSTORAGESIZE`.
 
 .. Generated from spec:/acfg/if/init-task-entrypoint
@@ -177,7 +177,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_INIT_TASK_ENTRY_POINT:
 
 CONFIGURE_INIT_TASK_ENTRY_POINT
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -189,7 +189,7 @@ This configuration option is an initializer define.
 
 .. rubric:: DEFAULT VALUE:
 
-The default value is ``Init``.
+The default value is `Init`.
 
 .. rubric:: DESCRIPTION:
 
@@ -204,7 +204,7 @@ option.
 .. rubric:: CONSTRAINTS:
 
 The value of the configuration option shall be defined to a valid function
-pointer of the type ``void ( *entry_point )( rtems_task_argument )``.
+pointer of the type `void ( *entry_point )( rtems_task_argument )`.
 
 .. Generated from spec:/acfg/if/init-task-initial-modes
 
@@ -217,7 +217,7 @@ pointer of the type ``void ( *entry_point )( rtems_task_argument )``.
 .. _CONFIGURE_INIT_TASK_INITIAL_MODES:
 
 CONFIGURE_INIT_TASK_INITIAL_MODES
----------------------------------
+*********************************
 
 .. rubric:: CONSTANT:
 
@@ -252,7 +252,7 @@ The value of the configuration option shall be a valid task mode set.
 .. _CONFIGURE_INIT_TASK_NAME:
 
 CONFIGURE_INIT_TASK_NAME
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -264,7 +264,7 @@ This configuration option is an integer define.
 
 .. rubric:: DEFAULT VALUE:
 
-The default value is ``rtems_build_name( 'U', 'I', '1', ' ' )``.
+The default value is `rtems_build_name( 'U', 'I', '1', ' ' )`.
 
 .. rubric:: DESCRIPTION:
 
@@ -291,7 +291,7 @@ type :c:type:`rtems_name`.
 .. _CONFIGURE_INIT_TASK_PRIORITY:
 
 CONFIGURE_INIT_TASK_PRIORITY
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -327,7 +327,7 @@ configuration.
 .. _CONFIGURE_INIT_TASK_STACK_SIZE:
 
 CONFIGURE_INIT_TASK_STACK_SIZE
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -350,7 +350,7 @@ Classic API initialization task.
 
 The
 
-* ``CONFIGURE_INIT_TASK_STACK_SIZE`` and
+* `CONFIGURE_INIT_TASK_STACK_SIZE` and
 
 * :ref:`CONFIGURE_INIT_TASK_CONSTRUCT_STORAGE_SIZE`
 
@@ -360,10 +360,14 @@ configuration options are mutually exclusive.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be greater than or equal to
   :ref:`CONFIGURE_MINIMUM_TASK_STACK_SIZE`.
 
-* The value of the configuration option shall be small enough so that the task
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
@@ -379,7 +383,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_RTEMS_INIT_TASKS_TABLE:
 
 CONFIGURE_RTEMS_INIT_TASKS_TABLE
---------------------------------
+********************************
 
 .. rubric:: CONSTANT:
 
@@ -404,7 +408,7 @@ initialization task is configured.
 The application shall define at least one of the following configuration
 options
 
-* ``CONFIGURE_RTEMS_INIT_TASKS_TABLE``,
+* `CONFIGURE_RTEMS_INIT_TASKS_TABLE`,
 
 * :ref:`CONFIGURE_POSIX_INIT_THREAD_TABLE`, or
 

@@ -23,7 +23,7 @@
 .. _SchedulerManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/scheduler/if/ident
@@ -44,43 +44,43 @@ The concept of scheduling in real-time systems dictates the ability to provide
 an immediate response to specific external events, particularly the necessity
 of scheduling tasks to run within a specified time limit after the occurrence
 of an event. For example, software embedded in life-support systems used to
-monitor hospital patients must take instant action if a change in the patient’s
+monitor hospital patients must take instant action if a change in the patient's
 status is detected.
 
 The component of RTEMS responsible for providing this capability is
-appropriately called the scheduler. The scheduler’s sole purpose is to allocate
+appropriately called the scheduler. The scheduler's sole purpose is to allocate
 the all important resource of processor time to the various tasks competing for
 attention. The directives provided by the Scheduler Manager are:
 
-* :ref:`InterfaceRtemsSchedulerIdent` - Identifies a scheduler by the object
+- :ref:`InterfaceRtemsSchedulerIdent` - Identifies a scheduler by the object
   name.
 
-* :ref:`InterfaceRtemsSchedulerIdentByProcessor` - Identifies a scheduler by
+- :ref:`InterfaceRtemsSchedulerIdentByProcessor` - Identifies a scheduler by
   the processor index.
 
-* :ref:`InterfaceRtemsSchedulerIdentByProcessorSet` - Identifies a scheduler by
+- :ref:`InterfaceRtemsSchedulerIdentByProcessorSet` - Identifies a scheduler by
   the processor set.
 
-* :ref:`InterfaceRtemsSchedulerGetMaximumPriority` - Gets the maximum task
+- :ref:`InterfaceRtemsSchedulerGetMaximumPriority` - Gets the maximum task
   priority of the scheduler.
 
-* :ref:`InterfaceRtemsSchedulerMapPriorityToPosix` - Maps a Classic API task
+- :ref:`InterfaceRtemsSchedulerMapPriorityToPosix` - Maps a Classic API task
   priority to the corresponding POSIX thread priority.
 
-* :ref:`InterfaceRtemsSchedulerMapPriorityFromPosix` - Maps a POSIX thread
+- :ref:`InterfaceRtemsSchedulerMapPriorityFromPosix` - Maps a POSIX thread
   priority to the corresponding Classic API task priority.
 
-* :ref:`InterfaceRtemsSchedulerGetProcessor` - Returns the index of the current
+- :ref:`InterfaceRtemsSchedulerGetProcessor` - Returns the index of the current
   processor.
 
-* :ref:`InterfaceRtemsSchedulerGetProcessorMaximum` - Returns the processor
+- :ref:`InterfaceRtemsSchedulerGetProcessorMaximum` - Returns the processor
   maximum supported by the system.
 
-* :ref:`InterfaceRtemsSchedulerGetProcessorSet` - Gets the set of processors
+- :ref:`InterfaceRtemsSchedulerGetProcessorSet` - Gets the set of processors
   owned by the scheduler.
 
-* :ref:`InterfaceRtemsSchedulerAddProcessor` - Adds the processor to the set of
+- :ref:`InterfaceRtemsSchedulerAddProcessor` - Adds the processor to the set of
   processors owned by the scheduler.
 
-* :ref:`InterfaceRtemsSchedulerRemoveProcessor` - Removes the processor from
+- :ref:`InterfaceRtemsSchedulerRemoveProcessor` - Removes the processor from
   the set of processors owned by the scheduler.

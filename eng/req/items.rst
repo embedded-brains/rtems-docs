@@ -1,6 +1,6 @@
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
-.. Copyright (C) 2019, 2024 embedded brains GmbH & Co. KG
+.. Copyright (C) 2019, 2026 embedded brains GmbH & Co. KG
 
 .. This file is part of the RTEMS quality process and was automatically
 .. generated.  If you find something that needs to be fixed or
@@ -20,149 +20,197 @@
 .. _ReqEngSpecificationItems:
 
 Specification Items
-===================
+###################
 
 .. _ReqEngSpecificationItemHierarchy:
 
 Specification Item Hierarchy
-----------------------------
+****************************
 
 The specification item types have the following hierarchy:
 
-* :ref:`SpecTypeRootItemType`
+- :ref:`SpecTypeRootItemType`
 
-  * :ref:`SpecTypeBuildItemType`
+  - :ref:`SpecTypeBuildItemType`
 
-    * :ref:`SpecTypeBuildAdaTestProgramItemType`
+    - :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-    * :ref:`SpecTypeBuildBSPItemType`
+    - :ref:`SpecTypeBuildBSPItemType`
 
-    * :ref:`SpecTypeBuildConfigurationFileItemType`
+    - :ref:`SpecTypeBuildConfigurationFileItemType`
 
-    * :ref:`SpecTypeBuildConfigurationHeaderItemType`
+    - :ref:`SpecTypeBuildConfigurationHeaderItemType`
 
-    * :ref:`SpecTypeBuildGroupItemType`
+    - :ref:`SpecTypeBuildExtensionItemType`
 
-    * :ref:`SpecTypeBuildLibraryItemType`
+    - :ref:`SpecTypeBuildGroupItemType`
 
-    * :ref:`SpecTypeBuildObjectsItemType`
+    - :ref:`SpecTypeBuildLibraryItemType`
 
-    * :ref:`SpecTypeBuildOptionItemType`
+    - :ref:`SpecTypeBuildMakeImageItemType`
 
-    * :ref:`SpecTypeBuildScriptItemType`
+    - :ref:`SpecTypeBuildObjectsItemType`
 
-    * :ref:`SpecTypeBuildStartFileItemType`
+    - :ref:`SpecTypeBuildOptionItemType`
 
-    * :ref:`SpecTypeBuildTestProgramItemType`
+    - :ref:`SpecTypeBuildScriptItemType`
 
-  * :ref:`SpecTypeConstraintItemType`
+    - :ref:`SpecTypeBuildStartFileItemType`
 
-  * :ref:`SpecTypeGlossaryItemType`
+    - :ref:`SpecTypeBuildTestProgramItemType`
 
-    * :ref:`SpecTypeGlossaryGroupItemType`
+  - :ref:`SpecTypeConstraintItemType`
 
-    * :ref:`SpecTypeGlossaryTermItemType`
+  - :ref:`SpecTypeGlossaryItemType`
 
-  * :ref:`SpecTypeInterfaceItemType`
+    - :ref:`SpecTypeGlossaryGroupItemType`
 
-    * :ref:`SpecTypeApplicationConfigurationGroupItemType`
+    - :ref:`SpecTypeGlossaryTermItemType`
 
-    * :ref:`SpecTypeApplicationConfigurationOptionItemType`
+  - :ref:`SpecTypeInterfaceItemType`
 
-      * :ref:`SpecTypeApplicationConfigurationFeatureEnableOptionItemType`
+    - :ref:`SpecTypeApplicationConfigurationGroupItemType`
 
-      * :ref:`SpecTypeApplicationConfigurationFeatureOptionItemType`
+    - :ref:`SpecTypeApplicationConfigurationOptionItemType`
 
-      * :ref:`SpecTypeApplicationConfigurationValueOptionItemType`
+      - :ref:`SpecTypeApplicationConfigurationFeatureEnableOptionItemType`
 
-    * :ref:`SpecTypeInterfaceCompoundItemType`
+      - :ref:`SpecTypeApplicationConfigurationFeatureOptionItemType`
 
-    * :ref:`SpecTypeInterfaceDefineItemType`
+      - :ref:`SpecTypeApplicationConfigurationValueOptionItemType`
 
-    * :ref:`SpecTypeInterfaceDomainItemType`
+    - :ref:`SpecTypeInterfaceCompoundItemType`
 
-    * :ref:`SpecTypeInterfaceEnumItemType`
+    - :ref:`SpecTypeInterfaceDefineItemType`
 
-    * :ref:`SpecTypeInterfaceEnumeratorItemType`
+    - :ref:`SpecTypeInterfaceDomainItemType`
 
-    * :ref:`SpecTypeInterfaceForwardDeclarationItemType`
+    - :ref:`SpecTypeInterfaceEnumItemType`
 
-    * :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+    - :ref:`SpecTypeInterfaceEnumeratorItemType`
 
-    * :ref:`SpecTypeInterfaceGroupItemType`
+    - :ref:`SpecTypeInterfaceForwardDeclarationItemType`
 
-    * :ref:`SpecTypeInterfaceHeaderFileItemType`
+    - :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
-    * :ref:`SpecTypeInterfaceTypedefItemType`
+    - :ref:`SpecTypeInterfaceGroupItemType`
 
-    * :ref:`SpecTypeInterfaceUnspecifiedHeaderFileItemType`
+    - :ref:`SpecTypeInterfaceHeaderFileItemType`
 
-    * :ref:`SpecTypeInterfaceUnspecifiedItemType`
+    - :ref:`SpecTypeInterfaceTypedefItemType`
 
-    * :ref:`SpecTypeInterfaceVariableItemType`
+    - :ref:`SpecTypeInterfaceUnspecifiedHeaderFileItemType`
 
-    * :ref:`SpecTypeRegisterBlockItemType`
+    - :ref:`SpecTypeInterfaceUnspecifiedItemType`
 
-  * :ref:`SpecTypeProxyItemTypes`
+    - :ref:`SpecTypeInterfaceVariableItemType`
 
-  * :ref:`SpecTypeRequirementItemType`
+    - :ref:`SpecTypeRegisterBlockItemType`
 
-    * :ref:`SpecTypeFunctionalRequirementItemType`
+  - :ref:`SpecTypeProxyItemType`
 
-      * :ref:`SpecTypeActionRequirementItemType`
+  - :ref:`SpecTypeReference`
 
-      * :ref:`SpecTypeGenericFunctionalRequirementItemType`
+    - :ref:`SpecTypeArticleReference`
 
-    * :ref:`SpecTypeNonFunctionalRequirementItemType`
+    - :ref:`SpecTypeBookReference`
 
-      * :ref:`SpecTypeDesignGroupRequirementItemType`
+    - :ref:`SpecTypeBookletReference`
 
-      * :ref:`SpecTypeDesignTargetItemType`
+    - :ref:`SpecTypeConferenceProceedingsReference`
 
-      * :ref:`SpecTypeGenericNonFunctionalRequirementItemType`
+    - :ref:`SpecTypeInBookReference`
 
-      * :ref:`SpecTypeRuntimeMeasurementEnvironmentItemType`
+    - :ref:`SpecTypeInCollectionReference`
 
-      * :ref:`SpecTypeRuntimePerformanceRequirementItemType`
+    - :ref:`SpecTypeInConferenceProceedingsReference`
 
-  * :ref:`SpecTypeRequirementValidationItemType`
+    - :ref:`SpecTypeManualReference`
 
-    * :ref:`SpecTypeRequirementValidationMethod`
+    - :ref:`SpecTypeMastersOrPhDThesisReference`
 
-  * :ref:`SpecTypeRuntimeMeasurementTestItemType`
+    - :ref:`SpecTypeMiscellaneousReference`
 
-  * :ref:`SpecTypeSpecificationItemType`
+    - :ref:`SpecTypeTechnicalReportReference`
 
-  * :ref:`SpecTypeTestCaseItemType`
+  - :ref:`SpecTypeRequirementItemType`
 
-  * :ref:`SpecTypeTestPlatformItemType`
+    - :ref:`SpecTypeFunctionalRequirementItemType`
 
-  * :ref:`SpecTypeTestProcedureItemType`
+      - :ref:`SpecTypeActionRequirementItemType`
 
-  * :ref:`SpecTypeTestSuiteItemType`
+      - :ref:`SpecTypeFatalErrorRequirementItemType`
+
+      - :ref:`SpecTypeGenericFunctionalRequirementItemType`
+
+    - :ref:`SpecTypeNonFunctionalRequirementItemType`
+
+      - :ref:`SpecTypeDesignGroupRequirementItemType`
+
+      - :ref:`SpecTypeDesignTargetItemType`
+
+      - :ref:`SpecTypeECSSRequirementItemType`
+
+      - :ref:`SpecTypeGenericNonFunctionalRequirementItemType`
+
+      - :ref:`SpecTypeRuntimeMeasurementEnvironmentItemType`
+
+      - :ref:`SpecTypeRuntimePerformanceRequirementItemType`
+
+      - :ref:`SpecTypeStandardItemType`
+
+  - :ref:`SpecTypeRequirementValidationItemType`
+
+    - :ref:`SpecTypeRequirementValidationMethod`
+
+  - :ref:`SpecTypeRuntimeMeasurementTestItemType`
+
+  - :ref:`SpecTypeRuntimePerformanceLimitsProviderItemType`
+
+  - :ref:`SpecTypeSpecificationItemType`
+
+  - :ref:`SpecTypeStatementOfCompliance`
+
+  - :ref:`SpecTypeTestCaseItemType`
+
+  - :ref:`SpecTypeTestSuiteItemType`
+
+  - :ref:`SpecTypeTestTimeoutsItemType`
+
+  - :ref:`SpecTypeVerificationGroup`
+
+  - :ref:`SpecTypeVerificationItemType`
+
+    - :ref:`SpecTypeCodeCoverageGapVerification`
+
+    - :ref:`SpecTypeTestFailureVerification`
 
 .. _ReqEngSpecificationItemTypes:
 
 Specification Item Types
-------------------------
+************************
 
 .. _SpecTypeRootItemType:
 
 Root Item Type
-^^^^^^^^^^^^^^
+==============
 
-The technical specification of RTEMS will contain for example requirements,
-specializations of requirements, interface specifications, test suites, test
-cases, and requirement validations.  These things will be called *specification
-items* or just *items* if it is clear from the context.
+This is the root specification item type.
 
-The specification items are stored in files in :term:`YAML` format with a
-defined set of key-value pairs called attributes.  Each attribute key name
-shall be a :ref:`SpecTypeName`.  In particular, key names which begin with an
-underscore (``_``) are reserved for internal use in tools.
+Specification items consist of a defined set of key-value pairs called
+attributes.  Each attribute key name shall be a :ref:`SpecTypeName`.  Item
+attributes may have dictionary, list, integer, floating-point number, and
+string values or a combination of them.  The format of items is defined by the
+type hierarchy rooting in this type.
 
-This is the root specification item type. All explicit attributes shall be
-specified. The explicit attributes for this type are:
+The ``type`` attribute allows a specialization into domain-specific type
+hierarchies.  For example, for a software specification possible type
+refinements may be created to specify requirements, specializations of
+requirements, interfaces, test suites, test cases, and requirement validations.
+
+The specification items may be stored in or loaded from files in JSON or YAML
+format. All explicit attributes shall be specified. The explicit attributes for
+this type are:
 
 SPDX-License-Identifier
     The attribute value shall be a :ref:`SpecTypeSPDXLicenseIdentifier`. It
@@ -185,42 +233,50 @@ type
     The attribute value shall be a :ref:`SpecTypeName`. It shall be the item
     type.  The selection of types and the level of detail depends on a
     particular standard and product model.  We need enough flexibility to be in
-    line with ECSS-E-ST-10-06 and possible future applications of other
-    standards.  The item type may be refined further with additional
-    type-specific subtypes.
+    line with the European Cooperation for Space Standardization standard
+    ECSS-E-ST-10-06 and possible future applications of other standards.  This
+    attribute is used for type refinements.
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeBuildItemType`
+- :ref:`SpecTypeBuildItemType`
 
-* :ref:`SpecTypeConstraintItemType`
+- :ref:`SpecTypeConstraintItemType`
 
-* :ref:`SpecTypeGlossaryItemType`
+- :ref:`SpecTypeGlossaryItemType`
 
-* :ref:`SpecTypeInterfaceItemType`
+- :ref:`SpecTypeInterfaceItemType`
 
-* :ref:`SpecTypeProxyItemTypes`
+- :ref:`SpecTypeProxyItemType`
 
-* :ref:`SpecTypeRequirementItemType`
+- :ref:`SpecTypeReference`
 
-* :ref:`SpecTypeRequirementValidationItemType`
+- :ref:`SpecTypeRequirementItemType`
 
-* :ref:`SpecTypeRuntimeMeasurementTestItemType`
+- :ref:`SpecTypeRequirementValidationItemType`
 
-* :ref:`SpecTypeSpecificationItemType`
+- :ref:`SpecTypeRuntimeMeasurementTestItemType`
 
-* :ref:`SpecTypeTestCaseItemType`
+- :ref:`SpecTypeRuntimePerformanceLimitsProviderItemType`
 
-* :ref:`SpecTypeTestPlatformItemType`
+- :ref:`SpecTypeSpecificationItemType`
 
-* :ref:`SpecTypeTestProcedureItemType`
+- :ref:`SpecTypeStatementOfCompliance`
 
-* :ref:`SpecTypeTestSuiteItemType`
+- :ref:`SpecTypeTestCaseItemType`
+
+- :ref:`SpecTypeTestSuiteItemType`
+
+- :ref:`SpecTypeTestTimeoutsItemType`
+
+- :ref:`SpecTypeVerificationGroup`
+
+- :ref:`SpecTypeVerificationItemType`
 
 .. _SpecTypeBuildItemType:
 
 Build Item Type
-^^^^^^^^^^^^^^^
+===============
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``build``. This set of attributes specifies a build
@@ -232,37 +288,41 @@ build-type
     item type.
 
 extra-files
-    The attribute value shall be a list of strings. If the value is present, it
-    shall be the list of extra files associated with the item.
+    The attribute value shall be a list of strings. If the attribute is
+    present, it shall be the list of extra files associated with the item.
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildBSPItemType`
+- :ref:`SpecTypeBuildBSPItemType`
 
-* :ref:`SpecTypeBuildConfigurationFileItemType`
+- :ref:`SpecTypeBuildConfigurationFileItemType`
 
-* :ref:`SpecTypeBuildConfigurationHeaderItemType`
+- :ref:`SpecTypeBuildConfigurationHeaderItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildExtensionItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildObjectsItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildOptionItemType`
+- :ref:`SpecTypeBuildMakeImageItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildObjectsItemType`
 
-* :ref:`SpecTypeBuildStartFileItemType`
+- :ref:`SpecTypeBuildOptionItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildScriptItemType`
+
+- :ref:`SpecTypeBuildStartFileItemType`
+
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildAdaTestProgramItemType:
 
 Build Ada Test Program Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``ada-test-program``. This set of attributes
@@ -361,7 +421,7 @@ Please have a look at the following example:
 .. _SpecTypeBuildBSPItemType:
 
 Build BSP Item Type
-^^^^^^^^^^^^^^^^^^^
+===================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``bsp``. This set of attributes specifies a base BSP
@@ -446,7 +506,7 @@ Please have a look at the following example:
 .. _SpecTypeBuildConfigurationFileItemType:
 
 Build Configuration File Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``config-file``. This set of attributes specifies a
@@ -490,7 +550,7 @@ Please have a look at the following example:
 .. _SpecTypeBuildConfigurationHeaderItemType:
 
 Build Configuration Header Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+====================================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``config-header``. This set of attributes specifies
@@ -515,10 +575,31 @@ install-path
 target
     The attribute value shall be a :ref:`SpecTypeBuildTarget`.
 
+.. _SpecTypeBuildExtensionItemType:
+
+Build Extension Item Type
+=========================
+
+This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
+attribute if the value is ``extension``. This set of attributes specifies a
+build extension.  The build items provided by the extension are only loaded and
+accessed if the build extension item is enabled. All explicit attributes shall
+be specified. The explicit attributes for this type are:
+
+build-extension-points
+    The attribute value shall be a list of strings. It shall be the list of
+    UIDs associated with build extension points.
+
+build-spec-directories
+    The attribute value shall be a list of strings. It shall be the list of
+    directory paths containing the build specification items of the extension.
+    The directory paths shall be relative to the directory of the build
+    extension item file.
+
 .. _SpecTypeBuildGroupItemType:
 
 Build Group Item Type
-^^^^^^^^^^^^^^^^^^^^^
+=====================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``group``. This set of attributes provides a means to
@@ -592,7 +673,7 @@ Please have a look at the following example:
 .. _SpecTypeBuildLibraryItemType:
 
 Build Library Item Type
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``library``. This set of attributes specifies a
@@ -658,10 +739,30 @@ Please have a look at the following example:
     target: jffs2
     type: build
 
+.. _SpecTypeBuildMakeImageItemType:
+
+Build Make Image Item Type
+==========================
+
+This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
+attribute if the value is ``mkimage``. This set of attributes specifies a make
+image script placed in the build tree.  The script is generated during the
+configure command execution and is placed in the build tree.  It is installed
+to a default location. All explicit attributes shall be specified. The explicit
+attributes for this type are:
+
+content
+    The attribute value shall be a string. It shall be the content of the
+    configuration file. A ${VARIABLE} substitution is performed during the
+    configure command execution using the variables of the configuration set.
+    Use $$ for a plain $ character. To have all variables from sibling items
+    available for substitution it is recommended to link them in the proper
+    order.
+
 .. _SpecTypeBuildObjectsItemType:
 
 Build Objects Item Type
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``objects``. This set of attributes specifies a set
@@ -724,34 +825,34 @@ Please have a look at the following example:
 .. _SpecTypeBuildOptionItemType:
 
 Build Option Item Type
-^^^^^^^^^^^^^^^^^^^^^^
+======================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``option``. This set of attributes specifies a build
 option. The following explicit attributes are mandatory:
 
-* ``actions``
+- ``actions``
 
-* ``default``
+- ``default``
 
-* ``description``
+- ``description``
 
 The explicit attributes for this type are:
 
 actions
     The attribute value shall be a list. Each list element shall be a
-    :ref:`SpecTypeBuildOptionAction`. Each action operates on the *action
-    value* handed over by a previous action and action-specific attribute
+    :ref:`SpecTypeBuildOptionAction`. Each action operates on the **action
+    value** handed over by a previous action and action-specific attribute
     values.  The actions pass the processed action value to the next action in
     the list.  The first action starts with an action value of ``None``.  The
     actions are carried out during the configure command execution.
 
 default
     The attribute value shall be a list. Each list element shall be a
-    :ref:`SpecTypeBuildOptionValue`. It shall be the list of default values of
-    the option.  When a default value is needed, the first value on the list
-    which is enabled according to the enabled set is chosen.  If no value is
-    enabled, then the default value is ``null``.
+    :ref:`SpecTypeBuildOptionDefaultValue`. It shall be the list of default
+    values of the option.  When a default value is needed, the first value on
+    the list which is enabled according to the enabled set is choosen.  If no
+    value is enabled, then the default value is ``null``.
 
 description
     The attribute value shall be an optional string. It shall be the
@@ -798,20 +899,20 @@ Please have a look at the following example:
 .. _SpecTypeBuildScriptItemType:
 
 Build Script Item Type
-^^^^^^^^^^^^^^^^^^^^^^
+======================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``script``. This set of attributes specifies a build
 script.  The optional attributes may be required by commands executed through
 the scripts. The following explicit attributes are mandatory:
 
-* ``do-build``
+- ``do-build``
 
-* ``do-configure``
+- ``do-configure``
 
-* ``prepare-build``
+- ``prepare-build``
 
-* ``prepare-configure``
+- ``prepare-configure``
 
 The explicit attributes for this type are:
 
@@ -914,7 +1015,7 @@ Please have a look at the following example:
 .. _SpecTypeBuildStartFileItemType:
 
 Build Start File Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``start-file``. This set of attributes specifies a
@@ -965,7 +1066,7 @@ Please have a look at the following example:
 .. _SpecTypeBuildTestProgramItemType:
 
 Build Test Program Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 This type refines the :ref:`SpecTypeBuildItemType` through the ``build-type``
 attribute if the value is ``test-program``. This set of attributes specifies a
@@ -1047,7 +1148,7 @@ Please have a look at the following example:
 .. _SpecTypeConstraintItemType:
 
 Constraint Item Type
-^^^^^^^^^^^^^^^^^^^^
+====================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``constraint``. This set of attributes specifies a
@@ -1065,7 +1166,7 @@ text
 .. _SpecTypeGlossaryItemType:
 
 Glossary Item Type
-^^^^^^^^^^^^^^^^^^
+==================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``glossary``. This set of attributes specifies a
@@ -1078,14 +1179,14 @@ glossary-type
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeGlossaryGroupItemType`
+- :ref:`SpecTypeGlossaryGroupItemType`
 
-* :ref:`SpecTypeGlossaryTermItemType`
+- :ref:`SpecTypeGlossaryTermItemType`
 
 .. _SpecTypeGlossaryGroupItemType:
 
 Glossary Group Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^
+========================
 
 This type refines the :ref:`SpecTypeGlossaryItemType` through the
 ``glossary-type`` attribute if the value is ``group``. This set of attributes
@@ -1103,7 +1204,7 @@ text
 .. _SpecTypeGlossaryTermItemType:
 
 Glossary Term Item Type
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 This type refines the :ref:`SpecTypeGlossaryItemType` through the
 ``glossary-type`` attribute if the value is ``term``. This set of attributes
@@ -1120,7 +1221,7 @@ text
 .. _SpecTypeInterfaceItemType:
 
 Interface Item Type
-^^^^^^^^^^^^^^^^^^^
+===================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``interface``. This set of attributes specifies an
@@ -1142,42 +1243,42 @@ interface-type
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeApplicationConfigurationGroupItemType`
+- :ref:`SpecTypeApplicationConfigurationGroupItemType`
 
-* :ref:`SpecTypeApplicationConfigurationOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationOptionItemType`
 
-* :ref:`SpecTypeInterfaceCompoundItemType`
+- :ref:`SpecTypeInterfaceCompoundItemType`
 
-* :ref:`SpecTypeInterfaceDefineItemType`
+- :ref:`SpecTypeInterfaceDefineItemType`
 
-* :ref:`SpecTypeInterfaceDomainItemType`
+- :ref:`SpecTypeInterfaceDomainItemType`
 
-* :ref:`SpecTypeInterfaceEnumItemType`
+- :ref:`SpecTypeInterfaceEnumItemType`
 
-* :ref:`SpecTypeInterfaceEnumeratorItemType`
+- :ref:`SpecTypeInterfaceEnumeratorItemType`
 
-* :ref:`SpecTypeInterfaceForwardDeclarationItemType`
+- :ref:`SpecTypeInterfaceForwardDeclarationItemType`
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+- :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
-* :ref:`SpecTypeInterfaceGroupItemType`
+- :ref:`SpecTypeInterfaceGroupItemType`
 
-* :ref:`SpecTypeInterfaceHeaderFileItemType`
+- :ref:`SpecTypeInterfaceHeaderFileItemType`
 
-* :ref:`SpecTypeInterfaceTypedefItemType`
+- :ref:`SpecTypeInterfaceTypedefItemType`
 
-* :ref:`SpecTypeInterfaceUnspecifiedHeaderFileItemType`
+- :ref:`SpecTypeInterfaceUnspecifiedHeaderFileItemType`
 
-* :ref:`SpecTypeInterfaceUnspecifiedItemType`
+- :ref:`SpecTypeInterfaceUnspecifiedItemType`
 
-* :ref:`SpecTypeInterfaceVariableItemType`
+- :ref:`SpecTypeInterfaceVariableItemType`
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
 
 .. _SpecTypeApplicationConfigurationGroupItemType:
 
 Application Configuration Group Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``appl-config-group``. This set of
@@ -1199,7 +1300,7 @@ text
 .. _SpecTypeApplicationConfigurationOptionItemType:
 
 Application Configuration Option Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``appl-config-option``. This set
@@ -1222,16 +1323,16 @@ notes
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeApplicationConfigurationFeatureEnableOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationFeatureEnableOptionItemType`
 
-* :ref:`SpecTypeApplicationConfigurationFeatureOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationFeatureOptionItemType`
 
-* :ref:`SpecTypeApplicationConfigurationValueOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationValueOptionItemType`
 
 .. _SpecTypeApplicationConfigurationFeatureEnableOptionItemType:
 
 Application Configuration Feature Enable Option Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================================================
 
 This type refines the :ref:`SpecTypeApplicationConfigurationOptionItemType`
 through the ``appl-config-option-type`` attribute if the value is
@@ -1241,7 +1342,7 @@ configuration feature enable option.
 .. _SpecTypeApplicationConfigurationFeatureOptionItemType:
 
 Application Configuration Feature Option Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================================
 
 This type refines the :ref:`SpecTypeApplicationConfigurationOptionItemType`
 through the ``appl-config-option-type`` attribute if the value is ``feature``.
@@ -1256,14 +1357,14 @@ default
 .. _SpecTypeApplicationConfigurationValueOptionItemType:
 
 Application Configuration Value Option Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================================
 
 This type refines the following types:
 
-* :ref:`SpecTypeApplicationConfigurationOptionItemType` through the
+- :ref:`SpecTypeApplicationConfigurationOptionItemType` through the
   ``appl-config-option-type`` attribute if the value is ``initializer``
 
-* :ref:`SpecTypeApplicationConfigurationOptionItemType` through the
+- :ref:`SpecTypeApplicationConfigurationOptionItemType` through the
   ``appl-config-option-type`` attribute if the value is ``integer``
 
 This set of attributes specifies application configuration initializer or
@@ -1277,14 +1378,14 @@ default-value
 .. _SpecTypeInterfaceCompoundItemType:
 
 Interface Compound Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 This type refines the following types:
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``struct``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``union``
 
 This set of attributes specifies a compound (struct or union). All explicit
@@ -1314,7 +1415,7 @@ notes
 .. _SpecTypeInterfaceDefineItemType:
 
 Interface Define Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``define``. This set of attributes
@@ -1340,7 +1441,7 @@ notes
 .. _SpecTypeInterfaceDomainItemType:
 
 Interface Domain Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``domain``. This set of attributes
@@ -1359,7 +1460,7 @@ name
 .. _SpecTypeInterfaceEnumItemType:
 
 Interface Enum Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^
+========================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``enum``. This set of attributes
@@ -1384,7 +1485,7 @@ notes
 .. _SpecTypeInterfaceEnumeratorItemType:
 
 Interface Enumerator Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``enumerator``. This set of
@@ -1411,7 +1512,7 @@ notes
 .. _SpecTypeInterfaceForwardDeclarationItemType:
 
 Interface Forward Declaration Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=======================================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``forward-declaration``. Items of
@@ -1423,14 +1524,14 @@ declared by the forward declaration.
 .. _SpecTypeInterfaceFunctionOrMacroItemType:
 
 Interface Function or Macro Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=====================================
 
 This type refines the following types:
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``function``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``macro``
 
 This set of attributes specifies a function or a macro. All explicit attributes
@@ -1463,7 +1564,7 @@ return
 .. _SpecTypeInterfaceGroupItemType:
 
 Interface Group Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``group``. This set of attributes
@@ -1490,7 +1591,7 @@ text
 .. _SpecTypeInterfaceHeaderFileItemType:
 
 Interface Header File Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===============================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``header-file``. This set of
@@ -1515,7 +1616,7 @@ prefix
 .. _SpecTypeInterfaceTypedefItemType:
 
 Interface Typedef Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``typedef``. This set of
@@ -1548,7 +1649,7 @@ return
 .. _SpecTypeInterfaceUnspecifiedHeaderFileItemType:
 
 Interface Unspecified Header File Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``unspecified-header-file``. This
@@ -1566,38 +1667,38 @@ references
 .. _SpecTypeInterfaceUnspecifiedItemType:
 
 Interface Unspecified Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===============================
 
 This type refines the following types:
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-define``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-enum``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-enumerator``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-function``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-group``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-macro``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-object``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-struct``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-typedef``
 
-* :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
+- :ref:`SpecTypeInterfaceItemType` through the ``interface-type`` attribute if
   the value is ``unspecified-union``
 
 This set of attributes specifies an unspecified interface. All explicit
@@ -1614,7 +1715,7 @@ references
 .. _SpecTypeInterfaceVariableItemType:
 
 Interface Variable Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``variable``. This set of
@@ -1641,7 +1742,7 @@ notes
 .. _SpecTypeRegisterBlockItemType:
 
 Register Block Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^
+========================
 
 This type refines the :ref:`SpecTypeInterfaceItemType` through the
 ``interface-type`` attribute if the value is ``register-block``. This set of
@@ -1696,10 +1797,10 @@ registers
     The attribute value shall be a list. Each list element shall be a
     :ref:`SpecTypeRegisterDefinition`.
 
-.. _SpecTypeProxyItemTypes:
+.. _SpecTypeProxyItemType:
 
-Proxy Item Types
-^^^^^^^^^^^^^^^^
+Proxy Item Type
+===============
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``proxy``. Items of similar characteristics may link
@@ -1710,10 +1811,602 @@ depend on configuration options.  For example, in one configuration a constant
 could be a compile time constant and in another configuration it could be a
 read-only object.
 
+.. _SpecTypeReference:
+
+Reference
+=========
+
+This type refines the :ref:`SpecTypeRootItemType` through the ``type``
+attribute if the value is ``reference``. This set of attributes specifies a
+reference to something with a title. All explicit attributes shall be
+specified. The explicit attributes for this type are:
+
+reference-type
+    The attribute value shall be a string. It shall be the reference type.
+
+title
+    The attribute value shall be a string. It shall be the title of the work.
+
+work-hash
+    The attribute value shall be an :ref:`SpecTypeOptionalSHA256Digest`. If the
+    value is present, then it shall be the SHA256 hash value of the referenced
+    work.
+
+work-url
+    The attribute value shall be an optional string. If the value is present,
+    then it shall be the URL to the referenced work.
+
+This type is refined by the following types:
+
+- :ref:`SpecTypeArticleReference`
+
+- :ref:`SpecTypeBookReference`
+
+- :ref:`SpecTypeBookletReference`
+
+- :ref:`SpecTypeConferenceProceedingsReference`
+
+- :ref:`SpecTypeInBookReference`
+
+- :ref:`SpecTypeInCollectionReference`
+
+- :ref:`SpecTypeInConferenceProceedingsReference`
+
+- :ref:`SpecTypeManualReference`
+
+- :ref:`SpecTypeMastersOrPhDThesisReference`
+
+- :ref:`SpecTypeMiscellaneousReference`
+
+- :ref:`SpecTypeTechnicalReportReference`
+
+.. _SpecTypeArticleReference:
+
+Article Reference
+=================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``article``. This set of attributes specifies a
+reference to an article. The following explicit attributes are mandatory:
+
+- ``author``
+
+- ``journal``
+
+- ``year``
+
+The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the article.
+
+doi
+    The attribute value shall be a string. It shall be the digital object
+    identifier (DOI) of the article.
+
+journal
+    The attribute value shall be a string. It shall be the name of the journal,
+    magazine, report, or newspaper in which the article was published.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+number
+    The attribute value shall be a string. It shall be the issue number of the
+    journal, magazine, or report.
+
+pages
+    The attribute value shall be a string. It shall be the page numbers on
+    which the article appears.
+
+volume
+    The attribute value shall be a string. It shall be the volume number of the
+    journal.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeBookReference:
+
+Book Reference
+==============
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``book``. This set of attributes specifies a
+reference to a book. The following explicit attributes are mandatory:
+
+- ``author``
+
+- ``publisher``
+
+- ``year``
+
+The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the book.
+
+edition
+    The attribute value shall be a string. It shall be the edition of the book.
+
+editor
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the editor or the list of editors of the book.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+number
+    The attribute value shall be a string. It shall be the issue number of the
+    book.
+
+publisher
+    The attribute value shall be a string. It shall be the name of the
+    publisher.
+
+series
+    The attribute value shall be a string. It shall be the series of books the
+    book was published.
+
+volume
+    The attribute value shall be a string. It shall be the volume of a
+    multi-volume book.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeBookletReference:
+
+Booklet Reference
+=================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``booklet``. This set of attributes specifies a
+reference to a booklet. None of the explicit attributes is mandatory, they are
+all optional. The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the booklet.
+
+howpublished
+    The attribute value shall be a string. It shall be the publishing method.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeConferenceProceedingsReference:
+
+Conference Proceedings Reference
+================================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``proceedings``. This set of attributes specifies a
+reference to the proceedings of a conference. Only the ``year`` attribute is
+mandatory. The explicit attributes for this type are:
+
+editor
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the editor or the list of editors of the conference proceedings.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+number
+    The attribute value shall be a string. It shall be the issue number of the
+    conference proceedings.
+
+organization
+    The attribute value shall be a string. It shall be the associated
+    organization.
+
+publisher
+    The attribute value shall be a string. It shall be the name of the
+    publisher.
+
+series
+    The attribute value shall be a string. It shall be the series of the
+    conference proceedings the article was published.
+
+volume
+    The attribute value shall be a string. It shall be the volume of the
+    conference proceedings.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeInBookReference:
+
+In Book Reference
+=================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``inbook``. This set of attributes specifies a
+reference to a work in a book. The following explicit attributes are mandatory:
+
+- ``author``
+
+- ``chapter``
+
+- ``pages``
+
+- ``publisher``
+
+- ``year``
+
+The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the book.
+
+chapter
+    The attribute value shall be a string. It shall be the chapter number.
+
+edition
+    The attribute value shall be a string. It shall be the edition of the book.
+
+editor
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the editor or the list of editors of the book.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+number
+    The attribute value shall be a string. It shall be the issue number of the
+    journal, magazine, or tech-report.
+
+pages
+    The attribute value shall be a string. It shall be the page numbers,
+    separated either by commas or double-hyphens.
+
+publication-type
+    The attribute value shall be a string. If the attribute is present, it
+    shall be the publication type overriding the default.
+
+publisher
+    The attribute value shall be a string. It shall be the name of the
+    publisher.
+
+series
+    The attribute value shall be a string. It shall be the series of books the
+    book was published.
+
+volume
+    The attribute value shall be a string. It shall be the volume of a
+    multi-volume book.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeInCollectionReference:
+
+In Collection Reference
+=======================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``incollection``. This set of attributes specifies a
+reference to a work in a book. The following explicit attributes are mandatory:
+
+- ``author``
+
+- ``booktitle``
+
+- ``publisher``
+
+- ``year``
+
+The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the book.
+
+booktitle
+    The attribute value shall be a string. It shall be the title of the book.
+
+chapter
+    The attribute value shall be a string. It shall be the chapter number.
+
+edition
+    The attribute value shall be a string. It shall be the edition of the book.
+
+editor
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the editor or the list of editors of the book.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+number
+    The attribute value shall be a string. It shall be the issue number of the
+    journal, magazine, or tech-report.
+
+pages
+    The attribute value shall be a string. It shall be the page numbers,
+    separated either by commas or double-hyphens.
+
+publication-type
+    The attribute value shall be a string. If the attribute is present, it
+    shall be the publication type overriding the default.
+
+publisher
+    The attribute value shall be a string. It shall be the name of the
+    publisher.
+
+series
+    The attribute value shall be a string. It shall be the series of books the
+    book was published.
+
+volume
+    The attribute value shall be a string. It shall be the volume of a
+    multi-volume book.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeInConferenceProceedingsReference:
+
+In Conference Proceedings Reference
+===================================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``inproceedings``. This set of attributes specifies a
+reference to an article in a conference proceedings. The following explicit
+attributes are mandatory:
+
+- ``author``
+
+- ``booktitle``
+
+- ``year``
+
+The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the article.
+
+booktitle
+    The attribute value shall be a string. It shall be the title of the
+    conference proceedings.
+
+doi
+    The attribute value shall be a string. It shall be the digital object
+    identifier (DOI) of the article.
+
+editor
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the editor or the list of editors of the article.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+number
+    The attribute value shall be a string. It shall be the issue number of the
+    conference proceedings.
+
+organization
+    The attribute value shall be a string. It shall be the associated
+    organization.
+
+pages
+    The attribute value shall be a string. It shall be the page numbers,
+    separated either by commas or double-hyphens.
+
+publisher
+    The attribute value shall be a string. It shall be the name of the
+    publisher.
+
+series
+    The attribute value shall be a string. It shall be the series of the
+    conference proceedings the article was published.
+
+volume
+    The attribute value shall be a string. It shall be the volume of the
+    conference proceedings.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeManualReference:
+
+Manual Reference
+================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``manual``. This set of attributes specifies a
+reference to a manual. None of the explicit attributes is mandatory, they are
+all optional. The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the manual.
+
+edition
+    The attribute value shall be a string. It shall be the edition of the
+    manual.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+organization
+    The attribute value shall be a string. It shall be the associated
+    organization.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeMastersOrPhDThesisReference:
+
+Masters or Ph.D. Thesis Reference
+=================================
+
+This type refines the following types:
+
+- :ref:`SpecTypeReference` through the ``reference-type`` attribute if the
+  value is ``mastersthesis``
+
+- :ref:`SpecTypeReference` through the ``reference-type`` attribute if the
+  value is ``phdthesis``
+
+This set of attributes specifies a reference to a masters or Ph.D. thesis. The
+following explicit attributes are mandatory:
+
+- ``author``
+
+- ``school``
+
+- ``year``
+
+The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the thesis.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+publication-type
+    The attribute value shall be a string. If the attribute is present, it
+    shall be the publication type overriding the default.
+
+school
+    The attribute value shall be a string. It shall be the school where the
+    thesis was written.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeMiscellaneousReference:
+
+Miscellaneous Reference
+=======================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``misc``. This set of attributes specifies a
+reference to a work. None of the explicit attributes is mandatory, they are all
+optional. The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the work.
+
+howpublished
+    The attribute value shall be a string. It shall be the publishing method.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
+.. _SpecTypeTechnicalReportReference:
+
+Technical Report Reference
+==========================
+
+This type refines the :ref:`SpecTypeReference` through the ``reference-type``
+attribute if the value is ``techreport``. This set of attributes specifies a
+reference to a technical report. The following explicit attributes are
+mandatory:
+
+- ``author``
+
+- ``institution``
+
+- ``year``
+
+The explicit attributes for this type are:
+
+author
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. It shall
+    be the author or the list of authors of the technical report.
+
+institution
+    The attribute value shall be a string. It shall be the institution that was
+    involved in the publishing.
+
+month
+    The attribute value shall be a :ref:`SpecTypeMonth`. It shall be the month
+    of publication.
+
+note
+    The attribute value shall be a string. It shall be associated miscellaneous
+    information.
+
+number
+    The attribute value shall be a string. It shall be the issue number of the
+    technical report.
+
+publication-type
+    The attribute value shall be a string. If the attribute is present, it
+    shall be the publication type overriding the default.
+
+year
+    The attribute value shall be a string. It shall be the year of publication.
+
 .. _SpecTypeRequirementItemType:
 
 Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^
+=====================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``requirement``. This set of attributes specifies a
@@ -1738,9 +2431,9 @@ text
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeFunctionalRequirementItemType`
+- :ref:`SpecTypeFunctionalRequirementItemType`
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType`
+- :ref:`SpecTypeNonFunctionalRequirementItemType`
 
 Please have a look at the following example:
 
@@ -1762,7 +2455,7 @@ Please have a look at the following example:
 .. _SpecTypeFunctionalRequirementItemType:
 
 Functional Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 This type refines the :ref:`SpecTypeRequirementItemType` through the
 ``requirement-type`` attribute if the value is ``functional``. This set of
@@ -1775,14 +2468,16 @@ functional-type
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeActionRequirementItemType`
+- :ref:`SpecTypeActionRequirementItemType`
 
-* :ref:`SpecTypeGenericFunctionalRequirementItemType`
+- :ref:`SpecTypeFatalErrorRequirementItemType`
+
+- :ref:`SpecTypeGenericFunctionalRequirementItemType`
 
 .. _SpecTypeActionRequirementItemType:
 
 Action Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 This type refines the :ref:`SpecTypeFunctionalRequirementItemType` through the
 ``functional-type`` attribute if the value is ``action``. This set of
@@ -2013,29 +2708,70 @@ Please have a look at the following example:
       ${.:/text-template}
     type: requirement
 
+.. _SpecTypeFatalErrorRequirementItemType:
+
+Fatal Error Requirement Item Type
+=================================
+
+This type refines the :ref:`SpecTypeFunctionalRequirementItemType` through the
+``functional-type`` attribute if the value is ``fatal-error``. This set of
+attributes specifies a fatal error. All explicit attributes shall be specified.
+The explicit attributes for this type are:
+
+test-brief
+    The attribute value shall be a string. It shall be the test suite brief
+    description.
+
+test-case-code
+    The attribute value shall be a string. It shall be the test case code.  The
+    test case code is placed in a function which has two parameters.  The
+    ``source`` parameter contains the fatal source.  The ``code`` parameter
+    contains the fatal code.
+
+test-description
+    The attribute value shall be an optional string. It shall be the test suite
+    description.
+
+test-includes
+    The attribute value shall be a list of strings. It shall be a list of
+    header files included via ``#include <...>``.
+
+test-local-includes
+    The attribute value shall be a list of strings. It shall be a list of
+    header files included via ``#include "..."``.
+
+test-support
+    The attribute value shall be an optional string. If the value is present,
+    then it shall be the test case support code. The support code is placed at
+    file scope before the test case code.
+
+test-target
+    The attribute value shall be a string. It shall be the path to the
+    generated target test suite source file.
+
 .. _SpecTypeGenericFunctionalRequirementItemType:
 
 Generic Functional Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+========================================
 
 This type refines the following types:
 
-* :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
+- :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
   attribute if the value is ``capability``
 
-* :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
+- :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
   attribute if the value is ``dependability-function``
 
-* :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
+- :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
   attribute if the value is ``function``
 
-* :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
+- :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
   attribute if the value is ``interface-define-not-defined``
 
-* :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
+- :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
   attribute if the value is ``operational``
 
-* :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
+- :ref:`SpecTypeFunctionalRequirementItemType` through the ``functional-type``
   attribute if the value is ``safety-function``
 
 Items of this type state a functional requirement with the functional type
@@ -2044,7 +2780,7 @@ defined by the specification type refinement.
 .. _SpecTypeNonFunctionalRequirementItemType:
 
 Non-Functional Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+====================================
 
 This type refines the :ref:`SpecTypeRequirementItemType` through the
 ``requirement-type`` attribute if the value is ``non-functional``. This set of
@@ -2057,20 +2793,24 @@ non-functional-type
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeDesignGroupRequirementItemType`
+- :ref:`SpecTypeDesignGroupRequirementItemType`
 
-* :ref:`SpecTypeDesignTargetItemType`
+- :ref:`SpecTypeDesignTargetItemType`
 
-* :ref:`SpecTypeGenericNonFunctionalRequirementItemType`
+- :ref:`SpecTypeECSSRequirementItemType`
 
-* :ref:`SpecTypeRuntimeMeasurementEnvironmentItemType`
+- :ref:`SpecTypeGenericNonFunctionalRequirementItemType`
 
-* :ref:`SpecTypeRuntimePerformanceRequirementItemType`
+- :ref:`SpecTypeRuntimeMeasurementEnvironmentItemType`
+
+- :ref:`SpecTypeRuntimePerformanceRequirementItemType`
+
+- :ref:`SpecTypeStandardItemType`
 
 .. _SpecTypeDesignGroupRequirementItemType:
 
 Design Group Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This type refines the :ref:`SpecTypeNonFunctionalRequirementItemType` through
 the ``non-functional-type`` attribute if the value is ``design-group``. This
@@ -2089,12 +2829,24 @@ identifier
 .. _SpecTypeDesignTargetItemType:
 
 Design Target Item Type
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 This type refines the :ref:`SpecTypeNonFunctionalRequirementItemType` through
 the ``non-functional-type`` attribute if the value is ``design-target``. This
-set of attributes specifies a design :term:`target`. All explicit attributes
-shall be specified. The explicit attributes for this type are:
+set of attributes specifies a design :term:`target`. Targets shall provide
+
+- runtime performance limits through
+  :ref:`SpecTypeRuntimePerformanceLimitsProviderLinkRole` links to
+  :ref:`SpecTypeRuntimePerformanceLimitsProviderItemType` items,
+
+- test timeouts through :ref:`SpecTypeTestTimeoutsLinkRole` links to
+  :ref:`SpecTypeTestTimeoutsItemType` items, and
+
+- test failure and code coverage gap verifications through
+  :ref:`SpecTypeVerificationProviderLinkRole` links to
+  :ref:`SpecTypeDesignTargetItemType`, :ref:`SpecTypeVerificationItemType`, or
+  :ref:`SpecTypeVerificationGroup` items. All explicit attributes shall be
+  specified. The explicit attributes for this type are:
 
 brief
     The attribute value shall be an optional string. If the value is present,
@@ -2104,58 +2856,96 @@ description
     The attribute value shall be an optional string. If the value is present,
     then it shall thoroughly describe the target.
 
+key
+    The attribute value shall be a string. It shall be the target key.
+
 name
     The attribute value shall be a string. It shall be the target name.
+
+target-hash
+    The attribute value shall be a string. It shall be the target hash.
+
+.. _SpecTypeECSSRequirementItemType:
+
+ECSS Requirement Item Type
+==========================
+
+This type refines the :ref:`SpecTypeNonFunctionalRequirementItemType` through
+the ``non-functional-type`` attribute if the value is ``ecss``. This set of
+attributes specifies an :term:`ECSS` requirement. All explicit attributes shall
+be specified. The explicit attributes for this type are:
+
+aim
+    The attribute value shall be an optional string. If the value is present,
+    it shall be the aim.
+
+bullet
+    The attribute value shall be a string. It shall be the requirement clause
+    bullet.
+
+expected-output
+    The attribute value shall be an optional string. If the value is present,
+    it shall be the expected output.
+
+name
+    The attribute value shall be a string. It shall be the requirement subject.
+
+notes
+    The attribute value shall be a list of strings. It shall be the list of
+    notes.
+
+section
+    The attribute value shall be a string. It shall be the requirement section
+    number.
 
 .. _SpecTypeGenericNonFunctionalRequirementItemType:
 
 Generic Non-Functional Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================================
 
 This type refines the following types:
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``build-configuration``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``constraint``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``design``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``documentation``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``interface``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``interface-requirement``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``maintainability``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``performance``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
-  ``non-functional-type`` attribute if the value is
-  ``performance-runtime-limits``
-
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``portability``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``quality``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``reliability``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``resource``
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
   ``non-functional-type`` attribute if the value is ``safety``
+
+- :ref:`SpecTypeNonFunctionalRequirementItemType` through the
+  ``non-functional-type`` attribute if the value is ``sow``
 
 Items of this type state a non-functional requirement with the non-functional
 type defined by the specification type refinement.
@@ -2163,7 +2953,7 @@ type defined by the specification type refinement.
 .. _SpecTypeRuntimeMeasurementEnvironmentItemType:
 
 Runtime Measurement Environment Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================================
 
 This type refines the :ref:`SpecTypeNonFunctionalRequirementItemType` through
 the ``non-functional-type`` attribute if the value is
@@ -2179,7 +2969,7 @@ name
 .. _SpecTypeRuntimePerformanceRequirementItemType:
 
 Runtime Performance Requirement Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================================
 
 This type refines the :ref:`SpecTypeNonFunctionalRequirementItemType` through
 the ``non-functional-type`` attribute if the value is ``performance-runtime``.
@@ -2299,10 +3089,24 @@ Please have a look at the following example:
     requirement-type: non-functional
     type: requirement
 
+.. _SpecTypeStandardItemType:
+
+Standard Item Type
+==================
+
+This type refines the :ref:`SpecTypeNonFunctionalRequirementItemType` through
+the ``non-functional-type`` attribute if the value is ``standard``. This set of
+attributes specifies a standard. All explicit attributes shall be specified.
+The explicit attributes for this type are:
+
+name
+    The attribute value shall be a string. It shall be the name of the
+    standard.
+
 .. _SpecTypeRequirementValidationItemType:
 
 Requirement Validation Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``validation``. This set of attributes provides a
@@ -2335,28 +3139,28 @@ text
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeRequirementValidationMethod`
+- :ref:`SpecTypeRequirementValidationMethod`
 
 .. _SpecTypeRequirementValidationMethod:
 
 Requirement Validation Method
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================
 
 This type refines the following types:
 
-* :ref:`SpecTypeRequirementValidationItemType` through the ``method`` attribute
+- :ref:`SpecTypeRequirementValidationItemType` through the ``method`` attribute
   if the value is ``by-analysis``
 
-* :ref:`SpecTypeRequirementValidationItemType` through the ``method`` attribute
+- :ref:`SpecTypeRequirementValidationItemType` through the ``method`` attribute
   if the value is ``by-inspection``
 
-* :ref:`SpecTypeRequirementValidationItemType` through the ``method`` attribute
+- :ref:`SpecTypeRequirementValidationItemType` through the ``method`` attribute
   if the value is ``by-review-of-design``
 
 .. _SpecTypeRuntimeMeasurementTestItemType:
 
 Runtime Measurement Test Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``runtime-measurement-test``. This set of attributes
@@ -2423,10 +3227,21 @@ test-teardown
     The attribute value shall be a :ref:`SpecTypeTestSupportMethod`. If the
     value is present, then it shall be the test case teardown fixture method.
 
+.. _SpecTypeRuntimePerformanceLimitsProviderItemType:
+
+Runtime Performance Limits Provider Item Type
+=============================================
+
+This type refines the :ref:`SpecTypeRootItemType` through the ``type``
+attribute if the value is ``performance-runtime-limits-provider``. This set of
+attributes specifies a set of runtime performance limits through
+:ref:`SpecTypeRuntimePerformanceLimitsLinkRole` links to
+:ref:`SpecTypeRuntimePerformanceRequirementItemType` items.
+
 .. _SpecTypeSpecificationItemType:
 
 Specification Item Type
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``spec``. This set of attributes specifies
@@ -2487,10 +3302,24 @@ Please have a look at the following example:
     spec-type: spec
     type: spec
 
+.. _SpecTypeStatementOfCompliance:
+
+Statement of Compliance
+=======================
+
+This type refines the :ref:`SpecTypeRootItemType` through the ``type``
+attribute if the value is ``statement-of-compliance``. This set of attributes
+provides a statement of compliance. All explicit attributes shall be specified.
+The explicit attributes for this type are:
+
+text
+    The attribute value shall be a string. It shall provide the statement of
+    compliance with respect to a requirement.
+
 .. _SpecTypeTestCaseItemType:
 
 Test Case Item Type
-^^^^^^^^^^^^^^^^^^^
+===================
 
 This type refines the :ref:`SpecTypeRootItemType` through the ``type``
 attribute if the value is ``test-case``. This set of attributes specifies a
@@ -2547,67 +3376,17 @@ test-target
 test-teardown
     The attribute value shall be a :ref:`SpecTypeTestSupportMethod`.
 
-.. _SpecTypeTestPlatformItemType:
-
-Test Platform Item Type
-^^^^^^^^^^^^^^^^^^^^^^^
-
-This type refines the :ref:`SpecTypeRootItemType` through the ``type``
-attribute if the value is ``test-platform``. Please note:
-
-.. warning::
-
-     This item type is work in progress.
-
-This set of attributes specifies a test platform. All explicit attributes shall
-be specified. The explicit attributes for this type are:
-
-description
-    The attribute value shall be a string. It shall be the description of the
-    test platform.
-
-name
-    The attribute value shall be a string. It shall be the human readable name
-    of the test platform.
-
-.. _SpecTypeTestProcedureItemType:
-
-Test Procedure Item Type
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-This type refines the :ref:`SpecTypeRootItemType` through the ``type``
-attribute if the value is ``test-procedure``. Please note:
-
-.. warning::
-
-     This item type is work in progress.
-
-This set of attributes specifies a test procedure. All explicit attributes
-shall be specified. The explicit attributes for this type are:
-
-name
-    The attribute value shall be a string. It shall be the human readable name
-    of the test procedure.
-
-purpose
-    The attribute value shall be a string. It shall state the purpose of the
-    test procedure.
-
-steps
-    The attribute value shall be a string. It shall describe the steps of the
-    test procedure execution.
-
 .. _SpecTypeTestSuiteItemType:
 
 Test Suite Item Type
-^^^^^^^^^^^^^^^^^^^^
+====================
 
 This type refines the following types:
 
-* :ref:`SpecTypeRootItemType` through the ``type`` attribute if the value is
+- :ref:`SpecTypeRootItemType` through the ``type`` attribute if the value is
   ``memory-benchmark``
 
-* :ref:`SpecTypeRootItemType` through the ``type`` attribute if the value is
+- :ref:`SpecTypeRootItemType` through the ``type`` attribute if the value is
   ``test-suite``
 
 This set of attributes specifies a test suite. All explicit attributes shall be
@@ -2637,71 +3416,209 @@ test-target
     The attribute value shall be a string. It shall be the path to the
     generated target test suite source file.
 
+.. _SpecTypeTestTimeoutsItemType:
+
+Test Timeouts Item Type
+=======================
+
+This type refines the :ref:`SpecTypeRootItemType` through the ``type``
+attribute if the value is ``test-timeouts``. This set of attributes specifies a
+set of test timeouts. All explicit attributes shall be specified. The explicit
+attributes for this type are:
+
+time-of-last-update
+    The attribute value shall be a string. It shall be the time of the last
+    update in ISO 8601 format.
+
+timeouts
+    The attribute value shall be a
+    :ref:`SpecTypeTestTimeoutsByBuildConfiguration`.
+
+.. _SpecTypeVerificationGroup:
+
+Verification Group
+==================
+
+This type refines the :ref:`SpecTypeRootItemType` through the ``type``
+attribute if the value is ``verification-group``. This set of attributes
+specifies a group of verifications.  The group members are the child items
+using :ref:`SpecTypeVerificationMemberLinkRole` links.
+
+.. _SpecTypeVerificationItemType:
+
+Verification Item Type
+======================
+
+This type refines the :ref:`SpecTypeRootItemType` through the ``type``
+attribute if the value is ``verification``. This set of attributes specifies a
+verification.  The item shall have at least one link to the verified item with
+the :ref:`SpecTypeVerificationLinkRole`. All explicit attributes shall be
+specified. The explicit attributes for this type are:
+
+text
+    The attribute value shall be a string. It shall state the verification.
+
+verification-type
+    The attribute value shall be a :ref:`SpecTypeName`. It shall be the
+    verification item type.
+
+This type is refined by the following types:
+
+- :ref:`SpecTypeCodeCoverageGapVerification`
+
+- :ref:`SpecTypeTestFailureVerification`
+
+.. _SpecTypeCodeCoverageGapVerification:
+
+Code Coverage Gap Verification
+==============================
+
+This type refines the :ref:`SpecTypeVerificationItemType` through the
+``verification-type`` attribute if the value is ``code-coverage-gap``. All
+explicit attributes shall be specified. The explicit attributes for this type
+are:
+
+areas
+    The attribute value shall be a :ref:`SpecTypeCodeCoverageScopeByName`. It
+    shall be the description of applicable code areas.
+
+.. _SpecTypeTestFailureVerification:
+
+Test Failure Verification
+=========================
+
+This type refines the :ref:`SpecTypeVerificationItemType` through the
+``verification-type`` attribute if the value is ``test-failure``. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+acceptable-test-errors
+    The attribute value shall be a list. Each list element shall be an
+    :ref:`SpecTypeAcceptableTestErrors`. It shall be the list of acceptable
+    test errors.
+
 .. _ReqEngSpecificationAttributeSetsAndValueTypes:
 
 Specification Attribute Sets and Value Types
---------------------------------------------
+********************************************
+
+.. _SpecTypeAcceptableTestErrors:
+
+Acceptable Test Errors
+======================
+
+The value shall be a string. It specifies acceptable test errors. The value
+shall be an element of
+
+- "``no-begin-of-test-message``",
+
+- "``no-end-of-test-message``",
+
+- "``no-runtime-limits``",
+
+- "``no-test-results``",
+
+- "``unexpected-bsp``",
+
+- "``unexpected-build``",
+
+- "``unexpected-build-label``",
+
+- "``unexpected-compiler``",
+
+- "``unexpected-duration``",
+
+- "``unexpected-failed-steps-count``",
+
+- "``unexpected-report-hash``",
+
+- "``unexpected-rtems-debug``",
+
+- "``unexpected-rtems-multiprocessing``",
+
+- "``unexpected-rtems-posix-api``",
+
+- "``unexpected-rtems-profiling``",
+
+- "``unexpected-rtems-smp``",
+
+- "``unexpected-runtime-maximum``",
+
+- "``unexpected-runtime-median``",
+
+- "``unexpected-runtime-minimum``",
+
+- "``unexpected-step-count``",
+
+- "``unexpected-target-hash``",
+
+- "``unexpected-tools``", and
+
+- "``unexpected-version``".
+
+This type is used by the following types:
+
+- :ref:`SpecTypeTestFailureVerification`
 
 .. _SpecTypeActionRequirementBooleanExpression:
 
 Action Requirement Boolean Expression
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=====================================
 
 A value of this type is a boolean expression.
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. Each attribute defines an operator.
+- The value may be a set of attributes. Each attribute defines an operator.
   Exactly one of the explicit attributes shall be specified. The explicit
   attributes for this type are:
 
   and
       The attribute value shall be a list. Each list element shall be an
-      :ref:`SpecTypeActionRequirementBooleanExpression`. The *and* operator
-      evaluates to the *logical and* of the evaluation results of the
+      :ref:`SpecTypeActionRequirementBooleanExpression`. The **and** operator
+      evaluates to the **logical and** of the evaluation results of the
       expressions in the list.
 
   not
       The attribute value shall be an
-      :ref:`SpecTypeActionRequirementBooleanExpression`. The *not* operator
-      evaluates to the *logical not* of the evaluation results of the
+      :ref:`SpecTypeActionRequirementBooleanExpression`. The **not** operator
+      evaluates to the **logical not** of the evaluation results of the
       expression.
 
   or
       The attribute value shall be a list. Each list element shall be an
-      :ref:`SpecTypeActionRequirementBooleanExpression`. The *or* operator
-      evaluates to the *logical or* of the evaluation results of the
+      :ref:`SpecTypeActionRequirementBooleanExpression`. The **or** operator
+      evaluates to the **logical or** of the evaluation results of the
       expressions in the list.
 
   post-conditions
       The attribute value shall be an
       :ref:`SpecTypeActionRequirementExpressionConditionSet`. The
-      *post-conditions* operator evaluates to true, if the post-condition
+      **post-conditions** operator evaluates to true, if the post-condition
       states of the associated transition are contained in the specified
       post-condition set, otherwise to false.
 
   pre-conditions
       The attribute value shall be an
       :ref:`SpecTypeActionRequirementExpressionConditionSet`. The
-      *pre-conditions* operator evaluates to true, if the pre-condition states
-      of the associated transition are contained in the specified pre-condition
-      set, otherwise to false.
+      **pre-conditions** operator evaluates to true, if the pre-condition
+      states of the associated transition are contained in the specified
+      pre-condition set, otherwise to false.
 
-* The value may be a list. Each list element shall be an
+- The value may be a list. Each list element shall be an
   :ref:`SpecTypeActionRequirementBooleanExpression`. This list of expressions
-  evaluates to the *logical or* of the evaluation results of the expressions in
-  the list.
+  evaluates to the **logical or** of the evaluation results of the expressions
+  in the list.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementBooleanExpression`
+- :ref:`SpecTypeActionRequirementBooleanExpression`
 
-* :ref:`SpecTypeActionRequirementExpression`
+- :ref:`SpecTypeActionRequirementExpression`
 
 .. _SpecTypeActionRequirementCondition:
 
 Action Requirement Condition
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 This set of attributes defines an action pre-condition or post-condition. All
 explicit attributes shall be specified. The explicit attributes for this type
@@ -2730,12 +3647,12 @@ test-prologue
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementItemType`
+- :ref:`SpecTypeActionRequirementItemType`
 
 .. _SpecTypeActionRequirementExpression:
 
 Action Requirement Expression
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================
 
 This set of attributes defines an expression which may define the state of a
 post-condition.  The ``else`` and ``specified-by`` shall be used individually.
@@ -2774,7 +3691,7 @@ then-specified-by
 .. _SpecTypeActionRequirementExpressionConditionSet:
 
 Action Requirement Expression Condition Set
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================================
 
 This set of attributes defines for the specified conditions a set of states.
 Generic attributes may be specified. Each generic attribute key shall be an
@@ -2786,50 +3703,52 @@ condition.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementBooleanExpression`
+- :ref:`SpecTypeActionRequirementBooleanExpression`
+
+- :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`
 
 .. _SpecTypeActionRequirementExpressionStateName:
 
 Action Requirement Expression State Name
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+========================================
 
 The value shall be a string. It shall be the name of a state of the condition
 or ``N/A`` if the condition is not applicable. The value
 
-* shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
+- shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
 
-* or, shall be equal to "``N/A``".
+- or, shall be equal to "``N/A``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementExpression`
+- :ref:`SpecTypeActionRequirementExpression`
 
 .. _SpecTypeActionRequirementExpressionStateSet:
 
 Action Requirement Expression State Set
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=======================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a list. Each list element shall be an
+- The value may be a list. Each list element shall be an
   :ref:`SpecTypeActionRequirementExpressionStateName`. The list defines a set
   of states of the condition.
 
-* The value may be a string. It shall be the name of a state of the condition
+- The value may be a string. It shall be the name of a state of the condition
   or ``N/A`` if the condition is not applicable. The value
 
-  * shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
+  - shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
 
-  * or, shall be equal to "``N/A``".
+  - or, shall be equal to "``N/A``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementExpressionConditionSet`
+- :ref:`SpecTypeActionRequirementExpressionConditionSet`
 
 .. _SpecTypeActionRequirementName:
 
 Action Requirement Name
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 The value shall be a string. It shall be the name of a condition or a state of
 a condition used to define pre-conditions and post-conditions of an action
@@ -2839,30 +3758,103 @@ the horizontal space is limited by the page width.  The more conditions you
 have in an action requirement, the shorter the names should be.  The name
 ``NA`` is reserved and indicates that a condition is not applicable. The value
 
-* shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
+- shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
 
-* and, shall be not equal to "``NA``".
+- and, shall be not equal to "``NA``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementCondition`
+- :ref:`SpecTypeActionRequirementCondition`
 
-* :ref:`SpecTypeActionRequirementExpressionConditionSet`
+- :ref:`SpecTypeActionRequirementExpressionConditionSet`
 
-* :ref:`SpecTypeActionRequirementExpression`
+- :ref:`SpecTypeActionRequirementExpression`
 
-* :ref:`SpecTypeActionRequirementSkipReasons`
+- :ref:`SpecTypeActionRequirementSkipReasons`
 
-* :ref:`SpecTypeActionRequirementState`
+- :ref:`SpecTypeActionRequirementState`
 
-* :ref:`SpecTypeActionRequirementTransitionPostConditions`
+- :ref:`SpecTypeActionRequirementTransitionPostConditions`
 
-* :ref:`SpecTypeActionRequirementTransitionPreConditions`
+- :ref:`SpecTypeActionRequirementTransitionPreConditions`
+
+.. _SpecTypeActionRequirementPreConditionStatesBooleanExpression:
+
+Action Requirement Pre-Condition States Boolean Expression
+==========================================================
+
+A value of this type is a boolean expression.
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a set of attributes. Each attribute defines an operator.
+  Exactly one of the explicit attributes shall be specified. The explicit
+  attributes for this type are:
+
+  and
+      The attribute value shall be a list. Each list element shall be an
+      :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. The
+      **and** operator evaluates to the **logical and** of the evaluation
+      results of the expressions in the list.
+
+  not
+      The attribute value shall be an
+      :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. The
+      **not** operator evaluates to the **logical not** of the evaluation
+      results of the expression.
+
+  or
+      The attribute value shall be a list. Each list element shall be an
+      :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. The
+      **or** operator evaluates to the **logical or** of the evaluation results
+      of the expressions in the list.
+
+  pre-conditions
+      The attribute value shall be an
+      :ref:`SpecTypeActionRequirementExpressionConditionSet`. The
+      **pre-conditions** operator evaluates to true, if the pre-condition
+      states of the associated transition are contained in the specified
+      pre-condition set, otherwise to false.
+
+- The value may be a list. Each list element shall be an
+  :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. This
+  list of expressions evaluates to the **logical or** of the evaluation results
+  of the expressions in the list.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`
+
+- :ref:`SpecTypeActionRequirementPreConditionStatesSkipDefinition`
+
+- :ref:`SpecTypeActionRequirementTransitionPreConditionStateSet`
+
+.. _SpecTypeActionRequirementPreConditionStatesSkipDefinition:
+
+Action Requirement Pre-Condition States Skip Definition
+=======================================================
+
+This set of attributes defines the condition and reason why a transition shall
+be skipped. All explicit attributes shall be specified. The explicit attributes
+for this type are:
+
+condition
+    The attribute value shall be an
+    :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. This
+    expression defines if a transition shall be skipped.
+
+reason
+    The attribute value shall be a string. It shall be the name of a skip
+    reason.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeActionRequirementTransitionPreConditionStateSet`
 
 .. _SpecTypeActionRequirementSkipReasons:
 
 Action Requirement Skip Reasons
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===============================
 
 This set of attributes specifies skip reasons used to justify why transitions
 in the transition map are skipped. Generic attributes may be specified. Each
@@ -2875,12 +3867,12 @@ are skipped.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementItemType`
+- :ref:`SpecTypeActionRequirementItemType`
 
 .. _SpecTypeActionRequirementState:
 
 Action Requirement State
-^^^^^^^^^^^^^^^^^^^^^^^^
+========================
 
 This set of attributes defines an action pre-condition or post-condition state.
 All explicit attributes shall be specified. The explicit attributes for this
@@ -2901,12 +3893,12 @@ text
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementCondition`
+- :ref:`SpecTypeActionRequirementCondition`
 
 .. _SpecTypeActionRequirementTransition:
 
 Action Requirement Transition
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================
 
 This set of attributes defines the transition from multiple sets of states of
 pre-conditions to a set of states of post-conditions through an action in an
@@ -2936,39 +3928,39 @@ pre-conditions
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementItemType`
+- :ref:`SpecTypeActionRequirementItemType`
 
 .. _SpecTypeActionRequirementTransitionPostConditionState:
 
 Action Requirement Transition Post-Condition State
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a list. Each list element shall be an
+- The value may be a list. Each list element shall be an
   :ref:`SpecTypeActionRequirementExpression`. The list contains expressions to
   define the state of the corresponding post-condition.
 
-* The value may be a string. It shall be the name of a state of the
+- The value may be a string. It shall be the name of a state of the
   corresponding post-condition or ``N/A`` if the post-condition is not
   applicable. The value
 
-  * shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
+  - shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
 
-  * or, shall be equal to "``N/A``".
+  - or, shall be equal to "``N/A``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementTransitionPostConditions`
+- :ref:`SpecTypeActionRequirementTransitionPostConditions`
 
 .. _SpecTypeActionRequirementTransitionPostConditions:
 
 Action Requirement Transition Post-Conditions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes defines for each
+- The value may be a set of attributes. This set of attributes defines for each
   post-condition the state after the action for a transition in an action
   requirement. Generic attributes may be specified. Each generic attribute key
   shall be an :ref:`SpecTypeActionRequirementName`. Each generic attribute
@@ -2979,49 +3971,77 @@ A value of this type shall be of one of the following variants:
   be the state of the post-condition or ``N/A`` if the post-condition is not
   applicable.
 
-* The value may be a string. It shall be the name of a skip reason.  If a skip
+- The value may be a string. It shall be the name of a skip reason.  If a skip
   reason is given instead of a listing of post-condition states, then this
   transition is skipped and no test code runs for this transition. The value
 
-  * shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
+  - shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``",
 
-  * and, shall be not equal to "``NA``".
+  - and, shall be not equal to "``NA``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementTransition`
+- :ref:`SpecTypeActionRequirementTransition`
 
 .. _SpecTypeActionRequirementTransitionPreConditionStateSet:
 
 Action Requirement Transition Pre-Condition State Set
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=====================================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a list. Each list element shall be an
+- The value may be a set of attributes. This set of attributes represents all
+  states of the pre-condition in the transition descriptor through
+  pre-condition state expressions.  If none of the expressions evaluate to
+  true, then the state is defined as not applicable in the transition. None of
+  the explicit attributes is mandatory, they are all optional. The explicit
+  attributes for this type are:
+
+  applicable
+      The attribute value shall be an
+      :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. If
+      the state is not already defined as not applicable by the
+      ``not-applicable`` attribute, then the expression defines if a
+      pre-condition state is applicable for a transition.  If the expression
+      evaluates to true, then the state is applicable.
+
+  not-applicable
+      The attribute value shall be an
+      :ref:`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. This
+      expression defines if a pre-condition state is not applicable for a
+      transition.  If the expression evaluates to true, then the state is not
+      applicable.
+
+  skip
+      The attribute value shall be an
+      :ref:`SpecTypeActionRequirementPreConditionStatesSkipDefinition`. This
+      attribute defines if a transition shall be skipped.
+
+- The value may be a list. Each list element shall be an
   :ref:`SpecTypeActionRequirementName`. The list defines the set of states of
   the pre-condition in the transition.
 
-* The value may be a string. The value ``all`` represents all states of the
-  pre-condition in this transition.  The value ``N/A`` marks the pre-condition
-  as not applicable in this transition. The value shall be an element of
+- The value may be a string. The value ``all`` represents all states of the
+  pre-condition in the transition descriptor.  The value ``N/A`` marks the
+  pre-condition as not applicable in the transition descriptor. The value shall
+  be an element of
 
-  * "``all``", and
+  - "``all``", and
 
-  * "``N/A``".
+  - "``N/A``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementTransitionPreConditions`
+- :ref:`SpecTypeActionRequirementTransitionPreConditions`
 
 .. _SpecTypeActionRequirementTransitionPreConditions:
 
 Action Requirement Transition Pre-Conditions
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes defines for each
+- The value may be a set of attributes. This set of attributes defines for each
   pre-condition the set of states before the action for a transition in an
   action requirement. Generic attributes may be specified. Each generic
   attribute key shall be an :ref:`SpecTypeActionRequirementName`. Each generic
@@ -3031,19 +4051,19 @@ A value of this type shall be of one of the following variants:
   shall be the pre-condition name.  The value of each generic attribute shall
   be a set of states of the pre-condition.
 
-* The value may be a string. If this name is specified instead of explicit
+- The value may be a string. If this name is specified instead of explicit
   pre-condition states, then the post-condition states of this entry are used
   to define all remaining transitions of the map. The value shall be equal to
   "``default``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementTransition`
+- :ref:`SpecTypeActionRequirementTransition`
 
 .. _SpecTypeApplicationConfigurationOptionName:
 
 Application Configuration Option Name
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=====================================
 
 The value shall be a string. It shall be the name of an application
 configuration option. The value shall match with the regular expression
@@ -3051,31 +4071,31 @@ configuration option. The value shall match with the regular expression
 
 This type is used by the following types:
 
-* :ref:`SpecTypeApplicationConfigurationOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationOptionItemType`
 
 .. _SpecTypeBooleanOrIntegerOrString:
 
 Boolean or Integer or String
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a boolean.
+- The value may be a boolean.
 
-* The value may be an integer number.
+- The value may be an integer number.
 
-* The value may be a string.
+- The value may be a string.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionAction`
+- :ref:`SpecTypeBuildOptionAction`
 
-* :ref:`SpecTypeInterfaceReturnValue`
+- :ref:`SpecTypeInterfaceReturnValue`
 
 .. _SpecTypeBuildAssemblerOption:
 
 Build Assembler Option
-^^^^^^^^^^^^^^^^^^^^^^
+======================
 
 The value shall be a string. It shall be an option for the assembler.  The
 options are used to assemble the sources of this item.  The options defined by
@@ -3084,14 +4104,14 @@ context.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildStartFileItemType`
+- :ref:`SpecTypeBuildStartFileItemType`
 
 .. _SpecTypeBuildCCompilerOption:
 
 Build C Compiler Option
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 The value shall be a string. It shall be an option for the C compiler.  The
 options are used to compile the sources of this item.  The options defined by
@@ -3100,26 +4120,26 @@ context.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildBSPItemType`
+- :ref:`SpecTypeBuildBSPItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildObjectsItemType`
+- :ref:`SpecTypeBuildObjectsItemType`
 
-* :ref:`SpecTypeBuildOptionCCompilerCheckAction`
+- :ref:`SpecTypeBuildOptionCCompilerCheckAction`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildCPreprocessorOption:
 
 Build C Preprocessor Option
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 The value shall be a string. It shall be an option for the C preprocessor.  The
 options are used to preprocess the sources of this item.  The options defined
@@ -3128,26 +4148,26 @@ context.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildBSPItemType`
+- :ref:`SpecTypeBuildBSPItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildObjectsItemType`
+- :ref:`SpecTypeBuildObjectsItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildStartFileItemType`
+- :ref:`SpecTypeBuildStartFileItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildCXXCompilerOption:
 
 Build C++ Compiler Option
-^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================
 
 The value shall be a string. It shall be an option for the C++ compiler.  The
 options are used to compile the sources of this item.  The options defined by
@@ -3156,38 +4176,24 @@ context.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildObjectsItemType`
+- :ref:`SpecTypeBuildObjectsItemType`
 
-* :ref:`SpecTypeBuildOptionCXXCompilerCheckAction`
+- :ref:`SpecTypeBuildOptionCXXCompilerCheckAction`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
-
-.. _SpecTypeBuildDependencyConditionalLinkRole:
-
-Build Dependency Conditional Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
-value is ``build-dependency-conditional``. It defines the build dependency
-conditional role of links. All explicit attributes shall be specified. The
-explicit attributes for this type are:
-
-enabled-by
-    The attribute value shall be an :ref:`SpecTypeEnabledByExpression`. It
-    shall define under which conditions the build dependency is enabled.
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildDependencyLinkRole:
 
 Build Dependency Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``build-dependency``. It defines the build dependency role of links.
@@ -3195,7 +4201,7 @@ value is ``build-dependency``. It defines the build dependency role of links.
 .. _SpecTypeBuildIncludePath:
 
 Build Include Path
-^^^^^^^^^^^^^^^^^^
+==================
 
 The value shall be a string. It shall be a path to header files.  The path is
 used by the C preprocessor to search for header files.  It succeeds the
@@ -3210,75 +4216,106 @@ referenced items.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildBSPItemType`
+- :ref:`SpecTypeBuildBSPItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildObjectsItemType`
+- :ref:`SpecTypeBuildObjectsItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildStartFileItemType`
+- :ref:`SpecTypeBuildStartFileItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildInstallDirective:
 
 Build Install Directive
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
-This set of attributes specifies files installed by a build item. All explicit
-attributes shall be specified. The explicit attributes for this type are:
+This set of attributes specifies files installed by a build item. The following
+explicit attributes are mandatory:
+
+- ``destination``
+
+- ``source``
+
+The explicit attributes for this type are:
 
 destination
     The attribute value shall be a string. It shall be the install destination
     directory.
 
+glob
+    The attribute value shall be a string. If the attribute is present, it
+    shall be the Python glob pattern defining the source files installed in the
+    destination directory. The pattern shall be relative to the base source
+    directory specified by the ``source`` attribute.  The relative path is
+    preserved in the installation destination.
+
 source
-    The attribute value shall be a list of strings. It shall be the list of
-    source files to be installed in the destination directory.  The path to a
+    The attribute value shall be a :ref:`SpecTypeBuildInstallationSource`. If
+    the ``glob`` attribute is present, then it shall be the source base
+    directory used to glob the source files for installation in the destination
+    directory, otherwise it shall be the list of source files to be installed
+    in the destination directory.  The path to the base source directory or a
     source file shall be relative to the directory of the :file:`wscript`.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildBSPItemType`
+- :ref:`SpecTypeBuildBSPItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildObjectsItemType`
+- :ref:`SpecTypeBuildObjectsItemType`
 
 .. _SpecTypeBuildInstallPath:
 
 Build Install Path
-^^^^^^^^^^^^^^^^^^
+==================
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string. It shall be the installation path of a
+- The value may be a string. It shall be the installation path of a
   :ref:`SpecTypeBuildTarget`.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildConfigurationFileItemType`
+- :ref:`SpecTypeBuildConfigurationFileItemType`
 
-* :ref:`SpecTypeBuildConfigurationHeaderItemType`
+- :ref:`SpecTypeBuildConfigurationHeaderItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildStartFileItemType`
+- :ref:`SpecTypeBuildStartFileItemType`
+
+.. _SpecTypeBuildInstallationSource:
+
+Build Installation Source
+=========================
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a list. Each list element shall be a string.
+
+- The value may be a string.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeBuildInstallDirective`
 
 .. _SpecTypeBuildLinkStaticLibraryDirective:
 
 Build Link Static Library Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===================================
 
 The value shall be a string. It shall be an external static library identifier.
 The library is used to link programs referenced by this item, e.g. ``m`` for
@@ -3289,16 +4326,16 @@ attributes to enable a proper build dependency tracking.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildLinkerOption:
 
 Build Linker Option
-^^^^^^^^^^^^^^^^^^^
+===================
 
 The value shall be a string. It shall be an option for the linker.  The options
 are used to link executables.  The options defined by this attribute succeed
@@ -3306,16 +4343,16 @@ the options presented to the item by the build item context.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildOptionAction:
 
 Build Option Action
-^^^^^^^^^^^^^^^^^^^
+===================
 
 This set of attributes specifies a build option action. Exactly one of the
 explicit attributes shall be specified. The explicit attributes for this type
@@ -3496,6 +4533,10 @@ get-string-command-line
     items ``name`` attribute. If no such command line option is present, then
     the attribute value is used.  The value is converted to a string.
 
+run
+    The attribute value shall be a list of strings. The action executes the
+    action value as a subprocess command.
+
 script
     The attribute value shall be a string. The action executes the attribute
     value with the Python ``eval()`` function in the context of the script
@@ -3506,13 +4547,13 @@ set-test-state
     :ref:`SpecTypeBuildOptionSetTestStateAction`.
 
 set-value
-    The attribute value may have any type. The action sets the action value for
-    subsequent actions to the attribute value.
+    The attribute value shall be a :ref:`SpecTypeBuildOptionValue`. The action
+    sets the action value for subsequent actions to the attribute value.
 
 set-value-enabled-by
     The attribute value shall be a list. Each list element shall be a
-    :ref:`SpecTypeBuildOptionValue`. The action sets the action value for
-    subsequent actions to the first enabled attribute value.
+    :ref:`SpecTypeBuildOptionDefaultValue`. The action sets the action value
+    for subsequent actions to the first enabled attribute value.
 
 split
     The attribute shall have no value. The action splits the action value.
@@ -3523,12 +4564,12 @@ substitute
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionItemType`
+- :ref:`SpecTypeBuildOptionItemType`
 
 .. _SpecTypeBuildOptionCCompilerCheckAction:
 
 Build Option C Compiler Check Action
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+====================================
 
 This set of attributes specifies a check done using the C compiler. All
 explicit attributes shall be specified. The explicit attributes for this type
@@ -3549,12 +4590,12 @@ message
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionAction`
+- :ref:`SpecTypeBuildOptionAction`
 
 .. _SpecTypeBuildOptionCXXCompilerCheckAction:
 
 Build Option C++ Compiler Check Action
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+======================================
 
 This set of attributes specifies a check done using the C++ compiler. All
 explicit attributes shall be specified. The explicit attributes for this type
@@ -3575,24 +4616,45 @@ message
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionAction`
+- :ref:`SpecTypeBuildOptionAction`
+
+.. _SpecTypeBuildOptionDefaultValue:
+
+Build Option Default Value
+==========================
+
+This set of attributes specifies a build option default value. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+enabled-by
+    The attribute value shall be an :ref:`SpecTypeEnabledByExpression`.
+
+value
+    The attribute value shall be a :ref:`SpecTypeBuildOptionValue`. Its value
+    shall be the default value for the associated enabled-by expression.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeBuildOptionAction`
+
+- :ref:`SpecTypeBuildOptionItemType`
 
 .. _SpecTypeBuildOptionName:
 
 Build Option Name
-^^^^^^^^^^^^^^^^^
+=================
 
 The value shall be a string. It shall be the name of the build option. The
-value shall match with the regular expression "``^[a-zA-Z_][a-zA-Z0-9_]*$``".
+value shall match with the regular expression "``^[a-zA-Z_][a-zA-Z0-9_()]*$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionItemType`
+- :ref:`SpecTypeBuildOptionItemType`
 
 .. _SpecTypeBuildOptionSetTestStateAction:
 
 Build Option Set Test State Action
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This set of attributes specifies the test state for a set of test programs with
 an optional reason. All explicit attributes shall be specified. The explicit
@@ -3616,56 +4678,57 @@ tests
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionAction`
+- :ref:`SpecTypeBuildOptionAction`
 
 .. _SpecTypeBuildOptionValue:
 
 Build Option Value
-^^^^^^^^^^^^^^^^^^
+==================
 
-This set of attributes specifies an optional build option value. All explicit
-attributes shall be specified. The explicit attributes for this type are:
+A value of this type shall be of one of the following variants:
 
-enabled-by
-    The attribute value shall be an :ref:`SpecTypeEnabledByExpression`.
+- The value may be a boolean.
 
-value
-    The attribute value may have any type. If the associated enabled-by
-    expression evaluates to true for the current enabled set, then the
-    attribute value is active and may get selected.
+- The value may be an integer number.
+
+- The value may be a list. Each list element shall be a string.
+
+- There may be no value (null).
+
+- The value may be a string.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionAction`
+- :ref:`SpecTypeBuildOptionAction`
 
-* :ref:`SpecTypeBuildOptionItemType`
+- :ref:`SpecTypeBuildOptionDefaultValue`
 
 .. _SpecTypeBuildSource:
 
 Build Source
-^^^^^^^^^^^^
+============
 
 The value shall be a string. It shall be a source file.  The path to a source
 file shall be relative to the directory of the :file:`wscript`.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildBSPItemType`
+- :ref:`SpecTypeBuildBSPItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildObjectsItemType`
+- :ref:`SpecTypeBuildObjectsItemType`
 
-* :ref:`SpecTypeBuildStartFileItemType`
+- :ref:`SpecTypeBuildStartFileItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildTarget:
 
 Build Target
-^^^^^^^^^^^^
+============
 
 The value shall be a string. It shall be the target file path.  The path to the
 target file shall be relative to the directory of the :file:`wscript`.  The
@@ -3673,46 +4736,46 @@ target file is located in the build tree.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildConfigurationFileItemType`
+- :ref:`SpecTypeBuildConfigurationFileItemType`
 
-* :ref:`SpecTypeBuildConfigurationHeaderItemType`
+- :ref:`SpecTypeBuildConfigurationHeaderItemType`
 
-* :ref:`SpecTypeBuildLibraryItemType`
+- :ref:`SpecTypeBuildLibraryItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildStartFileItemType`
+- :ref:`SpecTypeBuildStartFileItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildTestState:
 
 Build Test State
-^^^^^^^^^^^^^^^^
+================
 
 The value shall be a string. This string defines a test state. The value shall
 be an element of
 
-* "``benchmark``",
+- "``benchmark``",
 
-* "``exclude``",
+- "``exclude``",
 
-* "``expected-fail``",
+- "``expected-fail``",
 
-* "``indeterminate``", and
+- "``indeterminate``", and
 
-* "``user-input``".
+- "``user-input``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildOptionSetTestStateAction`
+- :ref:`SpecTypeBuildOptionSetTestStateAction`
 
 .. _SpecTypeBuildUseAfterDirective:
 
 Build Use After Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================
 
 The value shall be a string. It shall be an internal static library identifier.
 The library is used to link programs referenced by this item, e.g. ``z`` for
@@ -3721,18 +4784,18 @@ context.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
 
 .. _SpecTypeBuildUseBeforeDirective:
 
 Build Use Before Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 The value shall be a string. It shall be an internal static library identifier.
 The library is used to link programs referenced by this item, e.g. ``z`` for
@@ -3741,18 +4804,139 @@ context.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeBuildAdaTestProgramItemType`
+- :ref:`SpecTypeBuildAdaTestProgramItemType`
 
-* :ref:`SpecTypeBuildGroupItemType`
+- :ref:`SpecTypeBuildGroupItemType`
 
-* :ref:`SpecTypeBuildScriptItemType`
+- :ref:`SpecTypeBuildScriptItemType`
 
-* :ref:`SpecTypeBuildTestProgramItemType`
+- :ref:`SpecTypeBuildTestProgramItemType`
+
+.. _SpecTypeCitationGroupMemberLinkRole:
+
+Citation Group Member Link Role
+===============================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``citation-group-member``. This set of attributes specifies a citation
+group membership role of links.  A group citation lists citations for all group
+members with the associated group key. All explicit attributes shall be
+specified. The explicit attributes for this type are:
+
+citation-group-key
+    The attribute value shall be a string. It shall be the citation group key.
+
+.. _SpecTypeCodeCoverageBranches:
+
+Code Coverage Branches
+======================
+
+For a code coverage gap verification, this set of attributes specifies
+applicable branches of a file. All explicit attributes shall be specified. The
+explicit attributes for this type are:
+
+branches
+    The attribute value shall be a list. Each list element shall be an integer
+    number. It shall be the list of applicable branches.  Branch numbers start
+    with the number zero.  Since GCC 14, the JSON gcov output is used by gcovr
+    coverage aggregation and reporting tool.  In this case, branches are
+    identified by a ``source_block_id`` and ``destination_block_id`` pair.  The
+    ``source_block_id`` is the same for all branches of a line.  In GCC 13 or
+    earlier, a ``branchno`` is used to identify branches.  This means that the
+    branch identification depends on the target GCC version.
+
+line
+    The attribute value shall be an integer number. It shall be the source code
+    line number of the branches.  Line numbers start with the number one.
+
+md5
+    The attribute value shall be a :ref:`SpecTypeMD5HexDigest`. It shall be the
+    MD5 digest of the source code line.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeCodeCoverageFile`
+
+.. _SpecTypeCodeCoverageFile:
+
+Code Coverage File
+==================
+
+For a code coverage gap verification, this set of attributes specifies the
+applicable branches, function names, and lines of a file. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+branches
+    The attribute value shall be a list. Each list element shall be a
+    :ref:`SpecTypeCodeCoverageBranches`. It shall be the list of applicable
+    branches.
+
+functions
+    The attribute value shall be a list of strings. It shall be the list of
+    applicable function names.
+
+lines
+    The attribute value shall be a list. Each list element shall be a
+    :ref:`SpecTypeCodeCoverageLine`. It shall be the list of applicable line
+    numbers.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeCodeCoverageFileByScope`
+
+.. _SpecTypeCodeCoverageFileByScope:
+
+Code Coverage File by Scope
+===========================
+
+For a code coverage gap verification, this set of attributes specifies for each
+code coverage scope the applicable file areas. Generic attributes may be
+specified. Each generic attribute key shall be a string. Each generic attribute
+value shall be a :ref:`SpecTypeCodeCoverageFile`.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeCodeCoverageScopeByName`
+
+.. _SpecTypeCodeCoverageLine:
+
+Code Coverage Line
+==================
+
+For a code coverage gap verification, this set of attributes specifies an
+applicable line of a file. All explicit attributes shall be specified. The
+explicit attributes for this type are:
+
+line
+    The attribute value shall be an integer number. It shall be the source code
+    line number.  Line numbers start with the number one.
+
+md5
+    The attribute value shall be a :ref:`SpecTypeMD5HexDigest`. It shall be the
+    MD5 digest of the source code line.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeCodeCoverageFile`
+
+.. _SpecTypeCodeCoverageScopeByName:
+
+Code Coverage Scope by Name
+===========================
+
+For a code coverage gap verification, this set of attributes specifies for each
+name the applicable code coverage scope. Generic attributes may be specified.
+Each generic attribute key shall be a string. Each generic attribute value
+shall be a :ref:`SpecTypeCodeCoverageFileByScope`.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeCodeCoverageGapVerification`
 
 .. _SpecTypeConstraintLinkRole:
 
 Constraint Link Role
-^^^^^^^^^^^^^^^^^^^^
+====================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``constraint``. It defines the constraint role of links.  The link
@@ -3761,28 +4945,67 @@ target shall be a constraint.
 .. _SpecTypeCopyright:
 
 Copyright
-^^^^^^^^^
+=========
 
 The value shall be a string. It shall be a copyright statement of a copyright
 holder of the specification item. The value
 
-* shall match with the regular expression
+- shall match with the regular expression
   "``^\s*Copyright\s+\(C\)\s+[0-9]+,\s*[0-9]+\s+.+\s*$``",
 
-* or, shall match with the regular expression
+- or, shall match with the regular expression
   "``^\s*Copyright\s+\(C\)\s+[0-9]+\s+.+\s*$``",
 
-* or, shall match with the regular expression
+- or, shall match with the regular expression
   "``^\s*Copyright\s+\(C\)\s+.+\s*$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRootItemType`
+- :ref:`SpecTypeRootItemType`
+
+.. _SpecTypeEnabledSetAction:
+
+Enabled Set Action
+==================
+
+This set of attributes specifies an action to alter the enabled set. All
+explicit attributes shall be specified. The explicit attributes for this type
+are:
+
+action
+    The attribute value shall be an :ref:`SpecTypeEnabledSetActions`. It shall
+    be the enabled set action.
+
+enabled-by
+    The attribute value shall be an :ref:`SpecTypeEnabledByExpression`. It
+    shall define the conditions under which the action is enabled.
+
+value
+    The attribute value shall be a :ref:`SpecTypeStringOrStringList`. If shall
+    be the action value.
+
+.. _SpecTypeEnabledSetActions:
+
+Enabled Set Actions
+===================
+
+The value shall be a string. It specifies the enabled set actions. The value
+shall be an element of
+
+- "``add``",
+
+- "``remove``", and
+
+- "``set``".
+
+This type is used by the following types:
+
+- :ref:`SpecTypeEnabledSetAction`
 
 .. _SpecTypeEnabledByExpression:
 
 Enabled-By Expression
-^^^^^^^^^^^^^^^^^^^^^
+=====================
 
 A value of this type shall be an expression which defines under which
 conditions the specification item or parts of it are enabled.  The expression
@@ -3791,48 +5014,53 @@ indicate enabled features.
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a boolean. This expression evaluates directly to the boolean
+- The value may be a boolean. This expression evaluates directly to the boolean
   value.
 
-* The value may be a set of attributes. Each attribute defines an operator.
+- The value may be a set of attributes. Each attribute defines an operator.
   Exactly one of the explicit attributes shall be specified. The explicit
   attributes for this type are:
 
   and
       The attribute value shall be a list. Each list element shall be an
-      :ref:`SpecTypeEnabledByExpression`. The *and* operator evaluates to the
-      *logical and* of the evaluation results of the expressions in the list.
+      :ref:`SpecTypeEnabledByExpression`. The **and** operator evaluates to the
+      **logical and** of the evaluation results of the expressions in the list.
+
+  eq
+      The attribute value shall be a list of strings. The **eq** operator
+      evaluates a list of strings with at least one element.  If all strings
+      are equal, then the evaluation result is true, otherwise false.
 
   not
       The attribute value shall be an :ref:`SpecTypeEnabledByExpression`. The
-      *not* operator evaluates to the *logical not* of the evaluation results
-      of the expression.
+      **not** operator evaluates to the **logical not** of the evaluation
+      results of the expression.
 
   or
       The attribute value shall be a list. Each list element shall be an
-      :ref:`SpecTypeEnabledByExpression`. The *or* operator evaluates to the
-      *logical or* of the evaluation results of the expressions in the list.
+      :ref:`SpecTypeEnabledByExpression`. The **or** operator evaluates to the
+      **logical or** of the evaluation results of the expressions in the list.
 
-* The value may be a list. Each list element shall be an
+- The value may be a list. Each list element shall be an
   :ref:`SpecTypeEnabledByExpression`. This list of expressions evaluates to the
-  *logical or* of the evaluation results of the expressions in the list.
+  **logical or** of the evaluation results of the expressions in the list.
 
-* The value may be a string. If the value is in the *enabled set*, this
+- The value may be a string. If the value is in the *enabled set*, this
   expression evaluates to true, otherwise to false.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementTransition`
+- :ref:`SpecTypeActionRequirementTransition`
 
-* :ref:`SpecTypeBuildDependencyConditionalLinkRole`
+- :ref:`SpecTypeBuildOptionDefaultValue`
 
-* :ref:`SpecTypeBuildOptionValue`
+- :ref:`SpecTypeEnabledByExpression`
 
-* :ref:`SpecTypeEnabledByExpression`
+- :ref:`SpecTypeEnabledSetAction`
 
-* :ref:`SpecTypeInterfaceIncludeLinkRole`
+- :ref:`SpecTypeInterfaceIncludeLinkRole`
 
-* :ref:`SpecTypeRootItemType`
+- :ref:`SpecTypeRootItemType`
 
 Please have a look at the following example:
 
@@ -3840,13 +5068,13 @@ Please have a look at the following example:
 
     enabled-by:
       and:
-      - RTEMS_NETWORKING
-      - not: RTEMS_SMP
+      - SOME_FEATURE
+      - not: ANOTHER_FEATURE
 
 .. _SpecTypeExternalDocumentReference:
 
 External Document Reference
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 This type refines the :ref:`SpecTypeExternalReference` through the ``type``
 attribute if the value is ``document``. It specifies a reference to a document.
@@ -3861,7 +5089,7 @@ name
 .. _SpecTypeExternalFileReference:
 
 External File Reference
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 This type refines the :ref:`SpecTypeExternalReference` through the ``type``
 attribute if the value is ``file``. It specifies a reference to a file.
@@ -3870,13 +5098,13 @@ All explicit attributes shall be specified. The explicit attributes for this
 type are:
 
 hash
-    The attribute value shall be a :ref:`SpecTypeSHA256HashValue`. It shall be
-    the SHA256 hash value of the content of the referenced file.
+    The attribute value shall be a :ref:`SpecTypeSHA256Digest`. It shall be the
+    SHA256 hash value of the content of the referenced file.
 
 .. _SpecTypeExternalReference:
 
 External Reference
-^^^^^^^^^^^^^^^^^^
+==================
 
 This set of attributes specifies a reference to some object external to the
 specification. All explicit attributes shall be specified. The explicit
@@ -3884,9 +5112,9 @@ attributes for this type are:
 
 identifier
     The attribute value shall be a string. It shall be the type-specific
-    identifier of the referenced object. For *group* references use the Doxygen
-    group identifier.  For *file* references use a file system path to the
-    file.
+    identifier of the referenced object. For **group** references use the
+    Doxygen group identifier.  For **file** references use a file system path
+    to the file.
 
 type
     The attribute value shall be a :ref:`SpecTypeName`. It shall be the type of
@@ -3894,26 +5122,26 @@ type
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeExternalDocumentReference`
+- :ref:`SpecTypeExternalDocumentReference`
 
-* :ref:`SpecTypeExternalFileReference`
+- :ref:`SpecTypeExternalFileReference`
 
-* :ref:`SpecTypeGenericExternalReference`
+- :ref:`SpecTypeGenericExternalReference`
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceUnspecifiedHeaderFileItemType`
+- :ref:`SpecTypeInterfaceUnspecifiedHeaderFileItemType`
 
-* :ref:`SpecTypeInterfaceUnspecifiedItemType`
+- :ref:`SpecTypeInterfaceUnspecifiedItemType`
 
-* :ref:`SpecTypeRequirementItemType`
+- :ref:`SpecTypeRequirementItemType`
 
-* :ref:`SpecTypeRequirementValidationItemType`
+- :ref:`SpecTypeRequirementValidationItemType`
 
 .. _SpecTypeFunctionImplementationLinkRole:
 
 Function Implementation Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=================================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``function-implementation``. It defines the function implementation
@@ -3924,130 +5152,147 @@ function.
 .. _SpecTypeGenericExternalReference:
 
 Generic External Reference
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 This type refines the following types:
 
-* :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
+- :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
   is ``define``
 
-* :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
+- :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
   is ``function``
 
-* :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
+- :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
   is ``group``
 
-* :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
+- :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
   is ``macro``
 
-* :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
+- :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
   is ``url``
 
-* :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
+- :ref:`SpecTypeExternalReference` through the ``type`` attribute if the value
   is ``variable``
 
 It specifies a reference to an object of the specified type.
 
+.. _SpecTypeGlossaryLinkRole:
+
+Glossary Link Role
+==================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``glossary``. Items may link to a glossary group using this role.
+
 .. _SpecTypeGlossaryMembershipLinkRole:
 
 Glossary Membership Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``glossary-member``. It defines the glossary membership role of links.
 
+.. _SpecTypeGlossaryRefinementLinkRole:
+
+Glossary Refinement Link Role
+=============================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``glossary-refinement``. It defines the glossary refinement role of
+links.
+
 .. _SpecTypeIntegerOrString:
 
 Integer or String
-^^^^^^^^^^^^^^^^^
+=================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be an integer number.
+- The value may be an integer number.
 
-* The value may be a string.
+- The value may be a string.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeApplicationConfigurationValueOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationValueOptionItemType`
 
-* :ref:`SpecTypeBuildOptionAction`
+- :ref:`SpecTypeBuildOptionAction`
 
 .. _SpecTypeInterfaceBriefDescription:
 
 Interface Brief Description
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string. It shall be the brief description of the
+- The value may be a string. It shall be the brief description of the
   interface.  It should be a single sentence. The value shall not match with
   the regular expression "``\n\n``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceCompoundItemType`
+- :ref:`SpecTypeInterfaceCompoundItemType`
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinition`
+- :ref:`SpecTypeInterfaceCompoundMemberDefinition`
 
-* :ref:`SpecTypeInterfaceDefineItemType`
+- :ref:`SpecTypeInterfaceDefineItemType`
 
-* :ref:`SpecTypeInterfaceEnumItemType`
+- :ref:`SpecTypeInterfaceEnumItemType`
 
-* :ref:`SpecTypeInterfaceEnumeratorItemType`
+- :ref:`SpecTypeInterfaceEnumeratorItemType`
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+- :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
-* :ref:`SpecTypeInterfaceGroupItemType`
+- :ref:`SpecTypeInterfaceGroupItemType`
 
-* :ref:`SpecTypeInterfaceHeaderFileItemType`
+- :ref:`SpecTypeInterfaceHeaderFileItemType`
 
-* :ref:`SpecTypeInterfaceTypedefItemType`
+- :ref:`SpecTypeInterfaceTypedefItemType`
 
-* :ref:`SpecTypeInterfaceVariableItemType`
+- :ref:`SpecTypeInterfaceVariableItemType`
 
-* :ref:`SpecTypeRegisterBitsDefinition`
+- :ref:`SpecTypeRegisterBitsDefinition`
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
 
-* :ref:`SpecTypeRegisterDefinition`
+- :ref:`SpecTypeRegisterDefinition`
 
 .. _SpecTypeInterfaceCompoundDefinitionKind:
 
 Interface Compound Definition Kind
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 The value shall be a string. It specifies how the interface compound is
 defined.  It may be a typedef only, the struct or union only, or a typedef with
 a struct or union definition. The value shall be an element of
 
-* "``struct-only``",
+- "``struct-only``",
 
-* "``typedef-and-struct``",
+- "``typedef-and-struct``",
 
-* "``typedef-and-union``",
+- "``typedef-and-union``",
 
-* "``typedef-only``", and
+- "``typedef-only``", and
 
-* "``union-only``".
+- "``union-only``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceCompoundItemType`
+- :ref:`SpecTypeInterfaceCompoundItemType`
 
 .. _SpecTypeInterfaceCompoundMemberCompound:
 
 Interface Compound Member Compound
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This type refines the following types:
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinition` through the ``kind``
+- :ref:`SpecTypeInterfaceCompoundMemberDefinition` through the ``kind``
   attribute if the value is ``struct``
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinition` through the ``kind``
+- :ref:`SpecTypeInterfaceCompoundMemberDefinition` through the ``kind``
   attribute if the value is ``union``
 
 This set of attributes specifies an interface compound member compound. All
@@ -4061,7 +5306,7 @@ definition
 .. _SpecTypeInterfaceCompoundMemberDeclaration:
 
 Interface Compound Member Declaration
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=====================================
 
 This type refines the :ref:`SpecTypeInterfaceCompoundMemberDefinition` through
 the ``kind`` attribute if the value is ``member``. This set of attributes
@@ -4076,11 +5321,11 @@ definition
 .. _SpecTypeInterfaceCompoundMemberDefinition:
 
 Interface Compound Member Definition
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+====================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes specifies an
+- The value may be a set of attributes. This set of attributes specifies an
   interface compound member definition. All explicit attributes shall be
   specified. The explicit attributes for this type are:
 
@@ -4098,24 +5343,24 @@ A value of this type shall be of one of the following variants:
       The attribute value shall be a string. It shall be the interface compound
       member name.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeInterfaceCompoundMemberCompound`
+- :ref:`SpecTypeInterfaceCompoundMemberCompound`
 
-* :ref:`SpecTypeInterfaceCompoundMemberDeclaration`
+- :ref:`SpecTypeInterfaceCompoundMemberDeclaration`
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinitionDirective`
+- :ref:`SpecTypeInterfaceCompoundMemberDefinitionDirective`
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinitionVariant`
+- :ref:`SpecTypeInterfaceCompoundMemberDefinitionVariant`
 
 .. _SpecTypeInterfaceCompoundMemberDefinitionDirective:
 
 Interface Compound Member Definition Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================================
 
 This set of attributes specifies an interface compound member definition
 directive. All explicit attributes shall be specified. The explicit attributes
@@ -4132,14 +5377,14 @@ variants
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceCompoundItemType`
+- :ref:`SpecTypeInterfaceCompoundItemType`
 
-* :ref:`SpecTypeInterfaceCompoundMemberCompound`
+- :ref:`SpecTypeInterfaceCompoundMemberCompound`
 
 .. _SpecTypeInterfaceCompoundMemberDefinitionVariant:
 
 Interface Compound Member Definition Variant
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================================
 
 This set of attributes specifies an interface compound member definition
 variant. All explicit attributes shall be specified. The explicit attributes
@@ -4158,30 +5403,30 @@ enabled-by
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinitionDirective`
+- :ref:`SpecTypeInterfaceCompoundMemberDefinitionDirective`
 
 .. _SpecTypeInterfaceDefinition:
 
 Interface Definition
-^^^^^^^^^^^^^^^^^^^^
+====================
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string. It shall be the definition.  On the definition a
+- The value may be a string. It shall be the definition.  On the definition a
   context-sensitive substitution of item variables is performed.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceDefinitionDirective`
+- :ref:`SpecTypeInterfaceDefinitionDirective`
 
-* :ref:`SpecTypeInterfaceDefinitionVariant`
+- :ref:`SpecTypeInterfaceDefinitionVariant`
 
 .. _SpecTypeInterfaceDefinitionDirective:
 
 Interface Definition Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================
 
 This set of attributes specifies an interface definition directive. All
 explicit attributes shall be specified. The explicit attributes for this type
@@ -4198,18 +5443,18 @@ variants
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceDefineItemType`
+- :ref:`SpecTypeInterfaceDefineItemType`
 
-* :ref:`SpecTypeInterfaceEnumeratorItemType`
+- :ref:`SpecTypeInterfaceEnumeratorItemType`
 
-* :ref:`SpecTypeInterfaceTypedefItemType`
+- :ref:`SpecTypeInterfaceTypedefItemType`
 
-* :ref:`SpecTypeInterfaceVariableItemType`
+- :ref:`SpecTypeInterfaceVariableItemType`
 
 .. _SpecTypeInterfaceDefinitionVariant:
 
 Interface Definition Variant
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 This set of attributes specifies an interface definition variant. All explicit
 attributes shall be specified. The explicit attributes for this type are:
@@ -4226,18 +5471,18 @@ enabled-by
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceDefinitionDirective`
+- :ref:`SpecTypeInterfaceDefinitionDirective`
 
 .. _SpecTypeInterfaceDescription:
 
 Interface Description
-^^^^^^^^^^^^^^^^^^^^^
+=====================
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string. It shall be the description of the interface.  The
+- The value may be a string. It shall be the description of the interface.  The
   description should be short and concentrate on the average case.  All special
   cases, usage notes, constraints, error conditions, configuration
   dependencies, references, etc. should be described in the
@@ -4245,40 +5490,40 @@ A value of this type shall be of one of the following variants:
 
 This type is used by the following types:
 
-* :ref:`SpecTypeApplicationConfigurationOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationOptionItemType`
 
-* :ref:`SpecTypeInterfaceCompoundItemType`
+- :ref:`SpecTypeInterfaceCompoundItemType`
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinition`
+- :ref:`SpecTypeInterfaceCompoundMemberDefinition`
 
-* :ref:`SpecTypeInterfaceDefineItemType`
+- :ref:`SpecTypeInterfaceDefineItemType`
 
-* :ref:`SpecTypeInterfaceEnumItemType`
+- :ref:`SpecTypeInterfaceEnumItemType`
 
-* :ref:`SpecTypeInterfaceEnumeratorItemType`
+- :ref:`SpecTypeInterfaceEnumeratorItemType`
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+- :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
-* :ref:`SpecTypeInterfaceGroupItemType`
+- :ref:`SpecTypeInterfaceGroupItemType`
 
-* :ref:`SpecTypeInterfaceParameter`
+- :ref:`SpecTypeInterfaceParameter`
 
-* :ref:`SpecTypeInterfaceReturnValue`
+- :ref:`SpecTypeInterfaceReturnValue`
 
-* :ref:`SpecTypeInterfaceTypedefItemType`
+- :ref:`SpecTypeInterfaceTypedefItemType`
 
-* :ref:`SpecTypeInterfaceVariableItemType`
+- :ref:`SpecTypeInterfaceVariableItemType`
 
-* :ref:`SpecTypeRegisterBitsDefinition`
+- :ref:`SpecTypeRegisterBitsDefinition`
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
 
-* :ref:`SpecTypeRegisterDefinition`
+- :ref:`SpecTypeRegisterDefinition`
 
 .. _SpecTypeInterfaceEnabledByExpression:
 
 Interface Enabled-By Expression
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===============================
 
 A value of this type shall be an expression which defines under which
 conditions an interface definition is enabled.  In generated header files, the
@@ -4286,71 +5531,71 @@ expression is evaluated by the C preprocessor.
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a boolean. It is converted to 0 or 1.  It defines a symbol
+- The value may be a boolean. It is converted to 0 or 1.  It defines a symbol
   in the expression.
 
-* The value may be a set of attributes. Each attribute defines an operator.
+- The value may be a set of attributes. Each attribute defines an operator.
   Exactly one of the explicit attributes shall be specified. The explicit
   attributes for this type are:
 
   and
       The attribute value shall be a list. Each list element shall be an
-      :ref:`SpecTypeInterfaceEnabledByExpression`. The *and* operator defines a
-      *logical and* of the expressions in the list.
+      :ref:`SpecTypeInterfaceEnabledByExpression`. The **and** operator defines
+      a **logical and** of the expressions in the list.
 
   not
       The attribute value shall be an
-      :ref:`SpecTypeInterfaceEnabledByExpression`. The *not* operator defines a
-      *logical not* of the expression.
+      :ref:`SpecTypeInterfaceEnabledByExpression`. The **not** operator defines
+      a **logical not** of the expression.
 
   or
       The attribute value shall be a list. Each list element shall be an
-      :ref:`SpecTypeInterfaceEnabledByExpression`. The *or* operator defines a
-      *logical or* of the expressions in the list.
+      :ref:`SpecTypeInterfaceEnabledByExpression`. The **or** operator defines
+      a **logical or** of the expressions in the list.
 
-* The value may be a list. Each list element shall be an
-  :ref:`SpecTypeInterfaceEnabledByExpression`. It defines a *logical or* of the
-  expressions in the list.
+- The value may be a list. Each list element shall be an
+  :ref:`SpecTypeInterfaceEnabledByExpression`. It defines a **logical or** of
+  the expressions in the list.
 
-* The value may be a string. It defines a symbol in the expression.
+- The value may be a string. It defines a symbol in the expression.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceCompoundMemberDefinitionVariant`
+- :ref:`SpecTypeInterfaceCompoundMemberDefinitionVariant`
 
-* :ref:`SpecTypeInterfaceDefinitionVariant`
+- :ref:`SpecTypeInterfaceDefinitionVariant`
 
-* :ref:`SpecTypeInterfaceEnabledByExpression`
+- :ref:`SpecTypeInterfaceEnabledByExpression`
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionVariant`
+- :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionVariant`
 
-* :ref:`SpecTypeRegisterBitsDefinitionVariant`
+- :ref:`SpecTypeRegisterBitsDefinitionVariant`
 
-* :ref:`SpecTypeRegisterBlockMemberDefinitionVariant`
+- :ref:`SpecTypeRegisterBlockMemberDefinitionVariant`
 
 .. _SpecTypeInterfaceEnumDefinitionKind:
 
 Interface Enum Definition Kind
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================
 
 The value shall be a string. It specifies how the enum is defined.  It may be a
 typedef only, the enum only, or a typedef with an enum definition. The value
 shall be an element of
 
-* "``enum-only``",
+- "``enum-only``",
 
-* "``typedef-and-enum``", and
+- "``typedef-and-enum``", and
 
-* "``typedef-only``".
+- "``typedef-only``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceEnumItemType`
+- :ref:`SpecTypeInterfaceEnumItemType`
 
 .. _SpecTypeInterfaceEnumeratorLinkRole:
 
 Interface Enumerator Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``interface-enumerator``. It defines the interface enumerator role of
@@ -4359,7 +5604,7 @@ links.
 .. _SpecTypeInterfaceFunctionLinkRole:
 
 Interface Function Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``interface-function``. It defines the interface function role of
@@ -4370,11 +5615,11 @@ item specifies functional requirements of an
 .. _SpecTypeInterfaceFunctionOrMacroDefinition:
 
 Interface Function or Macro Definition
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+======================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes specifies a
+- The value may be a set of attributes. This set of attributes specifies a
   function definition. All explicit attributes shall be specified. The explicit
   attributes for this type are:
 
@@ -4403,18 +5648,18 @@ A value of this type shall be of one of the following variants:
       then it shall be the function return type. On the return type a
       context-sensitive substitution of item variables is performed.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionDirective`
+- :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionDirective`
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionVariant`
+- :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionVariant`
 
 .. _SpecTypeInterfaceFunctionOrMacroDefinitionDirective:
 
 Interface Function or Macro Definition Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================================
 
 This set of attributes specifies a function or macro definition directive. All
 explicit attributes shall be specified. The explicit attributes for this type
@@ -4431,12 +5676,12 @@ variants
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+- :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
 .. _SpecTypeInterfaceFunctionOrMacroDefinitionVariant:
 
 Interface Function or Macro Definition Variant
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================================
 
 This set of attributes specifies a function or macro definition variant. All
 explicit attributes shall be specified. The explicit attributes for this type
@@ -4455,26 +5700,26 @@ enabled-by
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionDirective`
+- :ref:`SpecTypeInterfaceFunctionOrMacroDefinitionDirective`
 
 .. _SpecTypeInterfaceGroupIdentifier:
 
 Interface Group Identifier
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 The value shall be a string. It shall be the identifier of the interface group.
 The value shall match with the regular expression "``^[A-Z][a-zA-Z0-9]*$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceGroupItemType`
+- :ref:`SpecTypeInterfaceGroupItemType`
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
 
 .. _SpecTypeInterfaceGroupMembershipLinkRole:
 
 Interface Group Membership Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+====================================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``interface-ingroup``. It defines the interface group membership role
@@ -4483,7 +5728,7 @@ of links.
 .. _SpecTypeInterfaceHiddenGroupMembershipLinkRole:
 
 Interface Hidden Group Membership Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``interface-ingroup-hidden``. It defines the interface hidden group
@@ -4495,7 +5740,7 @@ corresponding directive.
 .. _SpecTypeInterfaceIncludeLinkRole:
 
 Interface Include Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``interface-include``. It defines the interface include role of links
@@ -4511,36 +5756,36 @@ enabled-by
 .. _SpecTypeInterfaceNotes:
 
 Interface Notes
-^^^^^^^^^^^^^^^
+===============
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string. It shall be the notes for the interface.
+- The value may be a string. It shall be the notes for the interface.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeApplicationConfigurationOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationOptionItemType`
 
-* :ref:`SpecTypeInterfaceCompoundItemType`
+- :ref:`SpecTypeInterfaceCompoundItemType`
 
-* :ref:`SpecTypeInterfaceDefineItemType`
+- :ref:`SpecTypeInterfaceDefineItemType`
 
-* :ref:`SpecTypeInterfaceEnumeratorItemType`
+- :ref:`SpecTypeInterfaceEnumeratorItemType`
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+- :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
-* :ref:`SpecTypeInterfaceTypedefItemType`
+- :ref:`SpecTypeInterfaceTypedefItemType`
 
-* :ref:`SpecTypeInterfaceVariableItemType`
+- :ref:`SpecTypeInterfaceVariableItemType`
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
 
 .. _SpecTypeInterfaceParameter:
 
 Interface Parameter
-^^^^^^^^^^^^^^^^^^^
+===================
 
 This set of attributes specifies an interface parameter. All explicit
 attributes shall be specified. The explicit attributes for this type are:
@@ -4557,38 +5802,38 @@ name
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+- :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
-* :ref:`SpecTypeInterfaceTypedefItemType`
+- :ref:`SpecTypeInterfaceTypedefItemType`
 
 .. _SpecTypeInterfaceParameterDirection:
 
 Interface Parameter Direction
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string. It specifies the interface parameter direction.
+- The value may be a string. It specifies the interface parameter direction.
   The value shall be an element of
 
-  * "``in``",
+  - "``in``",
 
-  * "``out``", and
+  - "``out``", and
 
-  * "``inout``".
+  - "``inout``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceParameter`
+- :ref:`SpecTypeInterfaceParameter`
 
-* :ref:`SpecTypeTestRunParameter`
+- :ref:`SpecTypeTestRunParameter`
 
 .. _SpecTypeInterfacePlacementLinkRole:
 
 Interface Placement Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``interface-placement``. It defines the interface placement role of
@@ -4598,11 +5843,11 @@ interface container, for example a header file.
 .. _SpecTypeInterfaceReturnDirective:
 
 Interface Return Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes specifies an
+- The value may be a set of attributes. This set of attributes specifies an
   interface return. All explicit attributes shall be specified. The explicit
   attributes for this type are:
 
@@ -4614,18 +5859,18 @@ A value of this type shall be of one of the following variants:
       The attribute value shall be a list. Each list element shall be an
       :ref:`SpecTypeInterfaceReturnValue`.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
+- :ref:`SpecTypeInterfaceFunctionOrMacroItemType`
 
-* :ref:`SpecTypeInterfaceTypedefItemType`
+- :ref:`SpecTypeInterfaceTypedefItemType`
 
 .. _SpecTypeInterfaceReturnValue:
 
 Interface Return Value
-^^^^^^^^^^^^^^^^^^^^^^
+======================
 
 This set of attributes specifies an interface return value. All explicit
 attributes shall be specified. The explicit attributes for this type are:
@@ -4639,12 +5884,12 @@ value
 
 This type is used by the following types:
 
-* :ref:`SpecTypeInterfaceReturnDirective`
+- :ref:`SpecTypeInterfaceReturnDirective`
 
 .. _SpecTypeInterfaceTargetLinkRole:
 
 Interface Target Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``interface-target``. It defines the interface target role of links.
@@ -4653,7 +5898,7 @@ It is used for interface forward declarations.
 .. _SpecTypeLink:
 
 Link
-^^^^
+====
 
 This set of attributes specifies a link from one specification item to another
 specification item.  The links in a list are ordered.  The first link in the
@@ -4670,163 +5915,392 @@ uid
 
 This type is refined by the following types:
 
-* :ref:`SpecTypeBuildDependencyConditionalLinkRole`
+- :ref:`SpecTypeBuildDependencyLinkRole`
 
-* :ref:`SpecTypeBuildDependencyLinkRole`
+- :ref:`SpecTypeCitationGroupMemberLinkRole`
 
-* :ref:`SpecTypeConstraintLinkRole`
+- :ref:`SpecTypeConstraintLinkRole`
 
-* :ref:`SpecTypeFunctionImplementationLinkRole`
+- :ref:`SpecTypeFunctionImplementationLinkRole`
 
-* :ref:`SpecTypeGlossaryMembershipLinkRole`
+- :ref:`SpecTypeGlossaryLinkRole`
 
-* :ref:`SpecTypeInterfaceEnumeratorLinkRole`
+- :ref:`SpecTypeGlossaryMembershipLinkRole`
 
-* :ref:`SpecTypeInterfaceFunctionLinkRole`
+- :ref:`SpecTypeGlossaryRefinementLinkRole`
 
-* :ref:`SpecTypeInterfaceGroupMembershipLinkRole`
+- :ref:`SpecTypeInterfaceEnumeratorLinkRole`
 
-* :ref:`SpecTypeInterfaceHiddenGroupMembershipLinkRole`
+- :ref:`SpecTypeInterfaceFunctionLinkRole`
 
-* :ref:`SpecTypeInterfaceIncludeLinkRole`
+- :ref:`SpecTypeInterfaceGroupMembershipLinkRole`
 
-* :ref:`SpecTypeInterfacePlacementLinkRole`
+- :ref:`SpecTypeInterfaceHiddenGroupMembershipLinkRole`
 
-* :ref:`SpecTypeInterfaceTargetLinkRole`
+- :ref:`SpecTypeInterfaceIncludeLinkRole`
 
-* :ref:`SpecTypePerformanceRuntimeLimitsLinkRole`
+- :ref:`SpecTypeInterfacePlacementLinkRole`
 
-* :ref:`SpecTypePlacementOrderLinkRole`
+- :ref:`SpecTypeInterfaceTargetLinkRole`
 
-* :ref:`SpecTypeProxyMemberLinkRole`
+- :ref:`SpecTypePlacementOrderLinkRole`
 
-* :ref:`SpecTypeRegisterBlockIncludeRole`
+- :ref:`SpecTypeProxyMemberLinkRole`
 
-* :ref:`SpecTypeRequirementRefinementLinkRole`
+- :ref:`SpecTypeRegisterBlockIncludeRole`
 
-* :ref:`SpecTypeRequirementValidationLinkRole`
+- :ref:`SpecTypeRequirementRefinementLinkRole`
 
-* :ref:`SpecTypeRuntimeMeasurementRequestLinkRole`
+- :ref:`SpecTypeRequirementValidationLinkRole`
 
-* :ref:`SpecTypeSpecificationMemberLinkRole`
+- :ref:`SpecTypeRuntimeMeasurementRequestLinkRole`
 
-* :ref:`SpecTypeSpecificationRefinementLinkRole`
+- :ref:`SpecTypeRuntimePerformanceLimitsLinkRole`
 
-* :ref:`SpecTypeUnitTestLinkRole`
+- :ref:`SpecTypeRuntimePerformanceLimitsProviderLinkRole`
+
+- :ref:`SpecTypeSpecificationMemberLinkRole`
+
+- :ref:`SpecTypeSpecificationRefinementLinkRole`
+
+- :ref:`SpecTypeStandardTailoringLinkRole`
+
+- :ref:`SpecTypeStatementOfComplianceLinkRole`
+
+- :ref:`SpecTypeTestTimeoutsLinkRole`
+
+- :ref:`SpecTypeUnitTestLinkRole`
+
+- :ref:`SpecTypeVerificationLinkRole`
+
+- :ref:`SpecTypeVerificationMemberLinkRole`
+
+- :ref:`SpecTypeVerificationProviderLinkRole`
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRootItemType`
+- :ref:`SpecTypeRootItemType`
 
-* :ref:`SpecTypeTestCaseAction`
+- :ref:`SpecTypeTestCaseAction`
 
-* :ref:`SpecTypeTestCaseCheck`
+- :ref:`SpecTypeTestCaseCheck`
+
+.. _SpecTypeMD5Digest:
+
+MD5 Digest
+==========
+
+The value shall be a string. It shall be a MD5 digest encoded in base64url. The
+value shall match with the regular expression "``^[A-Za-z0-9+_=-]{24}$``".
+
+.. _SpecTypeMD5HexDigest:
+
+MD5 Hex Digest
+==============
+
+The value shall be a string. It shall be a MD5 digest encoded in hexadecimal
+digits. The value shall match with the regular expression
+"``^[A-Fa-f0-9]{32}$``".
+
+This type is used by the following types:
+
+- :ref:`SpecTypeCodeCoverageBranches`
+
+- :ref:`SpecTypeCodeCoverageLine`
+
+.. _SpecTypeMonth:
+
+Month
+=====
+
+The value shall be a string. It specifies a month. The value shall be an
+element of
+
+- "``January``",
+
+- "``February``",
+
+- "``March``",
+
+- "``April``",
+
+- "``May``",
+
+- "``June``",
+
+- "``July``",
+
+- "``August``",
+
+- "``September``",
+
+- "``October``",
+
+- "``November``", and
+
+- "``December``".
+
+This type is used by the following types:
+
+- :ref:`SpecTypeArticleReference`
+
+- :ref:`SpecTypeBookReference`
+
+- :ref:`SpecTypeBookletReference`
+
+- :ref:`SpecTypeConferenceProceedingsReference`
+
+- :ref:`SpecTypeInBookReference`
+
+- :ref:`SpecTypeInCollectionReference`
+
+- :ref:`SpecTypeInConferenceProceedingsReference`
+
+- :ref:`SpecTypeManualReference`
+
+- :ref:`SpecTypeMastersOrPhDThesisReference`
+
+- :ref:`SpecTypeMiscellaneousReference`
+
+- :ref:`SpecTypeTechnicalReportReference`
 
 .. _SpecTypeName:
 
 Name
-^^^^
+====
 
-The value shall be a string. A string is a valid name if it matches with the
-``^([a-z][a-z0-9-]*|SPDX-License-Identifier)$`` regular expression.
+The value shall be a string. It shall be an attribute name. The value shall
+match with the regular expression
+"``^([a-z][a-z0-9-]*|SPDX-License-Identifier)$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeApplicationConfigurationOptionItemType`
+- :ref:`SpecTypeApplicationConfigurationOptionItemType`
 
-* :ref:`SpecTypeBuildItemType`
+- :ref:`SpecTypeBuildItemType`
 
-* :ref:`SpecTypeExternalReference`
+- :ref:`SpecTypeExternalReference`
 
-* :ref:`SpecTypeFunctionalRequirementItemType`
+- :ref:`SpecTypeFunctionalRequirementItemType`
 
-* :ref:`SpecTypeGlossaryItemType`
+- :ref:`SpecTypeGlossaryItemType`
 
-* :ref:`SpecTypeInterfaceItemType`
+- :ref:`SpecTypeInterfaceItemType`
 
-* :ref:`SpecTypeLink`
+- :ref:`SpecTypeLink`
 
-* :ref:`SpecTypeNonFunctionalRequirementItemType`
+- :ref:`SpecTypeNonFunctionalRequirementItemType`
 
-* :ref:`SpecTypeRegisterDefinition`
+- :ref:`SpecTypeRegisterDefinition`
 
-* :ref:`SpecTypeRequirementItemType`
+- :ref:`SpecTypeRequirementItemType`
 
-* :ref:`SpecTypeRequirementValidationItemType`
+- :ref:`SpecTypeRequirementValidationItemType`
 
-* :ref:`SpecTypeRootItemType`
+- :ref:`SpecTypeRootItemType`
 
-* :ref:`SpecTypeRuntimeMeasurementParameterSet`
+- :ref:`SpecTypeRuntimeMeasurementParameterSet`
 
-* :ref:`SpecTypeRuntimePerformanceParameterSet`
+- :ref:`SpecTypeRuntimePerformanceParameterSet`
 
-* :ref:`SpecTypeSpecificationAttributeValue`
+- :ref:`SpecTypeSpecificationAttributeValue`
 
-* :ref:`SpecTypeSpecificationExplicitAttributes`
+- :ref:`SpecTypeSpecificationExplicitAttributes`
 
-* :ref:`SpecTypeSpecificationGenericAttributes`
+- :ref:`SpecTypeSpecificationGenericAttributes`
 
-* :ref:`SpecTypeSpecificationItemType`
+- :ref:`SpecTypeSpecificationItemType`
 
-* :ref:`SpecTypeSpecificationList`
+- :ref:`SpecTypeSpecificationList`
 
-* :ref:`SpecTypeSpecificationRefinementLinkRole`
+- :ref:`SpecTypeSpecificationRefinementLinkRole`
+
+- :ref:`SpecTypeVerificationItemType`
 
 .. _SpecTypeOptionalFloatingPointNumber:
 
 Optional Floating-Point Number
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a floating-point number.
+- The value may be a floating-point number.
 
-* There may be no value (null).
+- There may be no value (null).
 
 .. _SpecTypeOptionalInteger:
 
 Optional Integer
-^^^^^^^^^^^^^^^^
+================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be an integer number.
+- The value may be an integer number.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
+
+- :ref:`SpecTypeSubprocessAction`
+
+.. _SpecTypeOptionalIntegerOrString:
+
+Optional Integer or String
+==========================
+
+A value of this type shall be of one of the following variants:
+
+- The value may be an integer number.
+
+- There may be no value (null).
+
+- The value may be a string.
+
+.. _SpecTypeOptionalIntegerOrStringList:
+
+Optional Integer or String List
+===============================
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a list. Each list element shall be an
+  :ref:`SpecTypeIntegerOrString`.
+
+- There may be no value (null).
+
+.. _SpecTypeOptionalListOfStringLists:
+
+Optional List of String Lists
+=============================
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a list. Each list element shall be a list of strings.
+
+- There may be no value (null).
+
+.. _SpecTypeOptionalMD5Digest:
+
+Optional MD5 Digest
+===================
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. If the value is present, then it shall be a MD5
+  digest encoded in base64url. The value shall match with the regular
+  expression "``^[A-Za-z0-9+_=-]{24}$``".
+
+.. _SpecTypeOptionalMD5HexDigest:
+
+Optional MD5 Hex Digest
+=======================
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. If the value is present, then it shall be a MD5
+  digest encoded in hexadecimal digits. The value shall match with the regular
+  expression "``^[A-Fa-f0-9]{32}$``".
+
+.. _SpecTypeOptionalSHA256Digest:
+
+Optional SHA256 Digest
+======================
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. It shall be a SHA256 digest encoded in base64url.
+  The value shall match with the regular expression "``^[A-Za-z0-9+_=-]{44}$``".
+
+This type is used by the following types:
+
+- :ref:`SpecTypeReference`
+
+.. _SpecTypeOptionalSHA256HexDigest:
+
+Optional SHA256 Hex Digest
+==========================
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. It shall be a SHA256 digest encoded in hexadecimal
+  digits. The value shall match with the regular expression
+  "``^[A-Fa-f0-9]{64}$``".
+
+.. _SpecTypeOptionalSHA512Digest:
+
+Optional SHA512 Digest
+======================
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. If the value is present, then it shall be a SHA512
+  digest encoded in base64url. The value shall match with the regular
+  expression "``^[A-Za-z0-9+_=-]{88}$``".
+
+.. _SpecTypeOptionalSHA512HexDigest:
+
+Optional SHA512 Hex Digest
+==========================
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. If the value is present, then it shall be a SHA512
+  digest encoded in hexadecimal digits. The value shall match with the regular
+  expression "``^[A-Fa-f0-9]{128}$``".
 
 .. _SpecTypeOptionalString:
 
 Optional String
-^^^^^^^^^^^^^^^
+===============
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string.
+- The value may be a string.
 
-.. _SpecTypePerformanceRuntimeLimitsLinkRole:
+.. _SpecTypeOptionalStringList:
 
-Performance Runtime Limits Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Optional String List
+====================
 
-This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
-value is ``performance-runtime-limits``. It defines the performance runtime
-limits role of links. All explicit attributes shall be specified. The explicit
-attributes for this type are:
+A value of this type shall be of one of the following variants:
 
-limits
-    The attribute value shall be a
-    :ref:`SpecTypeRuntimeMeasurementEnvironmentTable`.
+- The value may be a list. Each list element shall be a string.
+
+- There may be no value (null).
+
+.. _SpecTypeOptionalStringOrStringList:
+
+Optional String or String List
+==============================
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a list. Each list element shall be a string.
+
+- There may be no value (null).
+
+- The value may be a string.
 
 .. _SpecTypePlacementOrderLinkRole:
 
 Placement Order Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``placement-order``. This link role defines the placement order of
@@ -4836,20 +6310,27 @@ or a documentation section).
 .. _SpecTypeProxyMemberLinkRole:
 
 Proxy Member Link Role
-^^^^^^^^^^^^^^^^^^^^^^
+======================
 
-This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
-value is ``proxy-member``. It defines the proxy member role of links.  Items
-may use this role to link to :ref:`SpecTypeProxyItemTypes` items.
+This type refines the following types:
+
+- :ref:`SpecTypeLink` through the ``role`` attribute if the value is
+  ``proxy-member``
+
+- :ref:`SpecTypeLink` through the ``role`` attribute if the value is
+  ``proxy-member-default``
+
+It defines the proxy member role of links.  Items may use this role to link to
+:ref:`SpecTypeProxyItemType` items.
 
 .. _SpecTypeRegisterBitsDefinition:
 
 Register Bits Definition
-^^^^^^^^^^^^^^^^^^^^^^^^
+========================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes specifies a
+- The value may be a set of attributes. This set of attributes specifies a
   register bit field.  Single bits are bit fields with a width of one. All
   explicit attributes shall be specified. The explicit attributes for this type
   are:
@@ -4877,18 +6358,18 @@ A value of this type shall be of one of the following variants:
       The attribute value shall be an integer number. It shall be the width in
       bits of the bit field.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBitsDefinitionDirective`
+- :ref:`SpecTypeRegisterBitsDefinitionDirective`
 
-* :ref:`SpecTypeRegisterBitsDefinitionVariant`
+- :ref:`SpecTypeRegisterBitsDefinitionVariant`
 
 .. _SpecTypeRegisterBitsDefinitionDirective:
 
 Register Bits Definition Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This set of attributes specifies a register bits directive. All explicit
 attributes shall be specified. The explicit attributes for this type are:
@@ -4904,12 +6385,12 @@ variants
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterDefinition`
+- :ref:`SpecTypeRegisterDefinition`
 
 .. _SpecTypeRegisterBitsDefinitionVariant:
 
 Register Bits Definition Variant
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 This set of attributes specifies a register bits variant. All explicit
 attributes shall be specified. The explicit attributes for this type are:
@@ -4926,12 +6407,12 @@ enabled-by
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBitsDefinitionDirective`
+- :ref:`SpecTypeRegisterBitsDefinitionDirective`
 
 .. _SpecTypeRegisterBlockIncludeRole:
 
 Register Block Include Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``register-block-include``. It defines the register block include role
@@ -4948,11 +6429,11 @@ name
 .. _SpecTypeRegisterBlockMemberDefinition:
 
 Register Block Member Definition
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes specifies a
+- The value may be a set of attributes. This set of attributes specifies a
   register block member definition. All explicit attributes shall be specified.
   The explicit attributes for this type are:
 
@@ -4963,18 +6444,18 @@ A value of this type shall be of one of the following variants:
   name
       The attribute value shall be a :ref:`SpecTypeRegisterName`.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBlockMemberDefinitionDirective`
+- :ref:`SpecTypeRegisterBlockMemberDefinitionDirective`
 
-* :ref:`SpecTypeRegisterBlockMemberDefinitionVariant`
+- :ref:`SpecTypeRegisterBlockMemberDefinitionVariant`
 
 .. _SpecTypeRegisterBlockMemberDefinitionDirective:
 
 Register Block Member Definition Directive
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================================
 
 This set of attributes specifies a register block member definition directive.
 All explicit attributes shall be specified. The explicit attributes for this
@@ -4996,12 +6477,12 @@ variants
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
 
 .. _SpecTypeRegisterBlockMemberDefinitionVariant:
 
 Register Block Member Definition Variant
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+========================================
 
 This set of attributes specifies a register block member definition variant.
 All explicit attributes shall be specified. The explicit attributes for this
@@ -5020,12 +6501,12 @@ enabled-by
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBlockMemberDefinitionDirective`
+- :ref:`SpecTypeRegisterBlockMemberDefinitionDirective`
 
 .. _SpecTypeRegisterDefinition:
 
 Register Definition
-^^^^^^^^^^^^^^^^^^^
+===================
 
 This set of attributes specifies a register. All explicit attributes shall be
 specified. The explicit attributes for this type are:
@@ -5056,12 +6537,12 @@ may have any type.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBlockItemType`
+- :ref:`SpecTypeRegisterBlockItemType`
 
 .. _SpecTypeRegisterName:
 
 Register Name
-^^^^^^^^^^^^^
+=============
 
 The value shall be a string. The name consists either of an identifier, or an
 identifier and an alias. The identifier and alias are separated by a colon
@@ -5076,29 +6557,29 @@ regular expression "``^[a-zA-Z_][a-zA-Z0-9_]*(:[a-zA-Z_][a-zA-Z0-9_]*)?$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRegisterBlockMemberDefinition`
+- :ref:`SpecTypeRegisterBlockMemberDefinition`
 
 .. _SpecTypeRequirementDesignGroupIdentifier:
 
 Requirement Design Group Identifier
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===================================
 
 A value of this type shall be of one of the following variants:
 
-* There may be no value (null).
+- There may be no value (null).
 
-* The value may be a string. It shall be the identifier of the requirement
+- The value may be a string. It shall be the identifier of the requirement
   design group. The value shall match with the regular expression
   "``^[a-zA-Z0-9_]*$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeDesignGroupRequirementItemType`
+- :ref:`SpecTypeDesignGroupRequirementItemType`
 
 .. _SpecTypeRequirementRefinementLinkRole:
 
 Requirement Refinement Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``requirement-refinement``. It defines the requirement refinement role
@@ -5107,7 +6588,7 @@ of links.
 .. _SpecTypeRequirementText:
 
 Requirement Text
-^^^^^^^^^^^^^^^^
+================
 
 The value shall be a string. It shall state a requirement or constraint.  The
 text should not use one of the following words or phrases:
@@ -5236,20 +6717,20 @@ text should not use one of the following words or phrases:
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementState`
+- :ref:`SpecTypeActionRequirementState`
 
-* :ref:`SpecTypeApplicationConfigurationGroupItemType`
+- :ref:`SpecTypeApplicationConfigurationGroupItemType`
 
-* :ref:`SpecTypeConstraintItemType`
+- :ref:`SpecTypeConstraintItemType`
 
-* :ref:`SpecTypeInterfaceGroupItemType`
+- :ref:`SpecTypeInterfaceGroupItemType`
 
-* :ref:`SpecTypeRequirementItemType`
+- :ref:`SpecTypeRequirementItemType`
 
 .. _SpecTypeRequirementValidationLinkRole:
 
 Requirement Validation Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``validation``. It defines the requirement validation role of links.
@@ -5257,29 +6738,29 @@ value is ``validation``. It defines the requirement validation role of links.
 .. _SpecTypeRuntimeMeasurementEnvironmentName:
 
 Runtime Measurement Environment Name
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+====================================
 
 The value shall be a string. It specifies the runtime measurement environment
 name. The value
 
-* shall be an element of
+- shall be an element of
 
-  * "``FullCache``",
+  - "``FullCache``",
 
-  * "``HotCache``", and
+  - "``HotCache``", and
 
-  * "``DirtyCache``",
+  - "``DirtyCache``",
 
-* or, shall match with the regular expression "``^Load/[1-9][0-9]*$``".
+- or, shall match with the regular expression "``^Load/[1-9][0-9]*$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRuntimeMeasurementEnvironmentTable`
+- :ref:`SpecTypeRuntimeMeasurementEnvironmentTable`
 
 .. _SpecTypeRuntimeMeasurementEnvironmentTable:
 
 Runtime Measurement Environment Table
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=====================================
 
 This set of attributes provides runtime performance limits for a set of runtime
 measurement environments. Generic attributes may be specified. Each generic
@@ -5288,12 +6769,12 @@ generic attribute value shall be a :ref:`SpecTypeRuntimeMeasurementValueTable`.
 
 This type is used by the following types:
 
-* :ref:`SpecTypePerformanceRuntimeLimitsLinkRole`
+- :ref:`SpecTypeRuntimePerformanceLimitsLinkRole`
 
 .. _SpecTypeRuntimeMeasurementParameterSet:
 
 Runtime Measurement Parameter Set
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=================================
 
 This set of attributes defines parameters of the runtime measurement test case.
 All explicit attributes shall be specified. The explicit attributes for this
@@ -5309,12 +6790,12 @@ may have any type.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRuntimeMeasurementTestItemType`
+- :ref:`SpecTypeRuntimeMeasurementTestItemType`
 
 .. _SpecTypeRuntimeMeasurementRequestLinkRole:
 
 Runtime Measurement Request Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=====================================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``runtime-measurement-request``. It defines the runtime measurement
@@ -5324,35 +6805,35 @@ request role of links.  The link target shall be a
 .. _SpecTypeRuntimeMeasurementValueKind:
 
 Runtime Measurement Value Kind
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================
 
 The value shall be a string. It specifies the kind of a runtime measurement
 value. The value shall be an element of
 
-* "``max-lower-bound``",
+- "``max-lower-bound``",
 
-* "``max-upper-bound``",
+- "``max-upper-bound``",
 
-* "``mean-lower-bound``",
+- "``mean-lower-bound``",
 
-* "``mean-upper-bound``",
+- "``mean-upper-bound``",
 
-* "``median-lower-bound``",
+- "``median-lower-bound``",
 
-* "``median-upper-bound``",
+- "``median-upper-bound``",
 
-* "``min-lower-bound``", and
+- "``min-lower-bound``", and
 
-* "``min-upper-bound``".
+- "``min-upper-bound``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRuntimeMeasurementValueTable`
+- :ref:`SpecTypeRuntimeMeasurementValueTable`
 
 .. _SpecTypeRuntimeMeasurementValueTable:
 
 Runtime Measurement Value Table
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===============================
 
 This set of attributes provides a set of runtime measurement values each of a
 specified kind.  The unit of the values shall be one second. Generic attributes
@@ -5362,12 +6843,37 @@ be a floating-point number.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRuntimeMeasurementEnvironmentTable`
+- :ref:`SpecTypeRuntimeMeasurementEnvironmentTable`
+
+.. _SpecTypeRuntimePerformanceLimitsLinkRole:
+
+Runtime Performance Limits Link Role
+====================================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``performance-runtime-limits``. It defines the runtime performance
+limits role of links.  Links of this role shall reference
+:ref:`SpecTypeRuntimePerformanceRequirementItemType` items. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+limits
+    The attribute value shall be a
+    :ref:`SpecTypeRuntimeMeasurementEnvironmentTable`.
+
+.. _SpecTypeRuntimePerformanceLimitsProviderLinkRole:
+
+Runtime Performance Limits Provider Link Role
+=============================================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``performance-runtime-limits-provider``. It defines the runtime
+performance limits provider role of links.  Links of this role shall reference
+:ref:`SpecTypeRuntimePerformanceLimitsProviderItemType` items.
 
 .. _SpecTypeRuntimePerformanceParameterSet:
 
 Runtime Performance Parameter Set
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=================================
 
 This set of attributes defines parameters of the runtime performance
 requirement. Generic attributes may be specified. Each generic attribute key
@@ -5375,52 +6881,89 @@ shall be a :ref:`SpecTypeName`. The attribute value may have any type.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRuntimePerformanceRequirementItemType`
+- :ref:`SpecTypeRuntimePerformanceRequirementItemType`
 
-.. _SpecTypeSHA256HashValue:
+.. _SpecTypeSHA256Digest:
 
-SHA256 Hash Value
-^^^^^^^^^^^^^^^^^
+SHA256 Digest
+=============
 
-The value shall be a string. It shall be a SHA256 hash value encoded in
-base64url. The value shall match with the regular expression
-"``^[A-Za-z0-9+_=-]{44}$``".
+The value shall be a string. It shall be a SHA256 digest encoded in base64url.
+The value shall match with the regular expression "``^[A-Za-z0-9+_=-]{44}$``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeExternalFileReference`
+- :ref:`SpecTypeExternalFileReference`
+
+.. _SpecTypeSHA256HexDigest:
+
+SHA256 Hex Digest
+=================
+
+The value shall be a string. It shall be a SHA256 digest encoded in hexadecimal
+digits. The value shall match with the regular expression
+"``^[A-Fa-f0-9]{64}$``".
+
+.. _SpecTypeSHA512Digest:
+
+SHA512 Digest
+=============
+
+The value shall be a string. It shall be a SHA512 digest encoded in base64url.
+The value shall match with the regular expression "``^[A-Za-z0-9+_=-]{88}$``".
+
+.. _SpecTypeSHA512HexDigest:
+
+SHA512 Hex Digest
+=================
+
+The value shall be a string. It shall be a SHA512 digest encoded in hexadecimal
+digits. The value shall match with the regular expression
+"``^[A-Fa-f0-9]{128}$``".
 
 .. _SpecTypeSPDXLicenseIdentifier:
 
 SPDX License Identifier
-^^^^^^^^^^^^^^^^^^^^^^^
+=======================
 
 The value shall be a string. It defines the license of the item expressed
 though an SPDX License Identifier. The value
 
-* shall be equal to "``CC-BY-SA-4.0 OR BSD-2-Clause``",
+- shall be equal to "``CC-BY-SA-4.0``",
 
-* or, shall be equal to "``BSD-2-Clause``",
+- or, shall be equal to "``CC-BY-SA-4.0 OR BSD-2-Clause``",
 
-* or, shall be equal to "``CC-BY-SA-4.0``".
+- or, shall be equal to "``CC-BY-SA-4.0 OR BSD-2-Clause OR MIT``",
+
+- or, shall be equal to "``CC-BY-SA-4.0 OR MIT``",
+
+- or, shall be equal to "``BSD-2-Clause``",
+
+- or, shall be equal to "``BSD-2-Clause OR MIT``",
+
+- or, shall be equal to "``ECSS``",
+
+- or, shall be equal to "``ESA UNCLASSIFIED - For Official Use``",
+
+- or, shall be equal to "``MIT``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeRootItemType`
+- :ref:`SpecTypeRootItemType`
 
 .. _SpecTypeSpecificationAttributeSet:
 
 Specification Attribute Set
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 This set of attributes specifies a set of attributes. The following explicit
 attributes are mandatory:
 
-* ``attributes``
+- ``attributes``
 
-* ``description``
+- ``description``
 
-* ``mandatory-attributes``
+- ``mandatory-attributes``
 
 The explicit attributes for this type are:
 
@@ -5445,12 +6988,12 @@ mandatory-attributes
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationInformation`
+- :ref:`SpecTypeSpecificationInformation`
 
 .. _SpecTypeSpecificationAttributeValue:
 
 Specification Attribute Value
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=============================
 
 This set of attributes specifies an attribute value. All explicit attributes
 shall be specified. The explicit attributes for this type are:
@@ -5465,12 +7008,12 @@ spec-type
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationExplicitAttributes`
+- :ref:`SpecTypeSpecificationExplicitAttributes`
 
 .. _SpecTypeSpecificationBooleanValue:
 
 Specification Boolean Value
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 This attribute set specifies a boolean value. Only the ``description``
 attribute is mandatory. The explicit attributes for this type are:
@@ -5490,12 +7033,12 @@ description
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationInformation`
+- :ref:`SpecTypeSpecificationInformation`
 
 .. _SpecTypeSpecificationExplicitAttributes:
 
 Specification Explicit Attributes
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=================================
 
 Generic attributes may be specified. Each generic attribute key shall be a
 :ref:`SpecTypeName`. Each generic attribute value shall be a
@@ -5505,12 +7048,12 @@ defines the attribute key of the explicit attribute.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationAttributeSet`
+- :ref:`SpecTypeSpecificationAttributeSet`
 
 .. _SpecTypeSpecificationFloatingPointAssert:
 
 Specification Floating-Point Assert
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===================================
 
 A value of this type shall be an expression which asserts that the
 floating-point value of the specified attribute satisfies the required
@@ -5518,73 +7061,73 @@ constraints.
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. Each attribute defines an operator.
+- The value may be a set of attributes. Each attribute defines an operator.
   Exactly one of the explicit attributes shall be specified. The explicit
   attributes for this type are:
 
   and
       The attribute value shall be a list. Each list element shall be a
-      :ref:`SpecTypeSpecificationFloatingPointAssert`. The *and* operator
-      evaluates to the *logical and* of the evaluation results of the
+      :ref:`SpecTypeSpecificationFloatingPointAssert`. The **and** operator
+      evaluates to the **logical and** of the evaluation results of the
       expressions in the list.
 
   eq
-      The attribute value shall be a floating-point number. The *eq* operator
+      The attribute value shall be a floating-point number. The **eq** operator
       evaluates to true, if the value to check is equal to the value of this
       attribute, otherwise to false.
 
   ge
-      The attribute value shall be a floating-point number. The *ge* operator
+      The attribute value shall be a floating-point number. The **ge** operator
       evaluates to true, if the value to check is greater than or equal to the
       value of this attribute, otherwise to false.
 
   gt
-      The attribute value shall be a floating-point number. The *gt* operator
+      The attribute value shall be a floating-point number. The **gt** operator
       evaluates to true, if the value to check is greater than the value of
       this attribute, otherwise to false.
 
   le
-      The attribute value shall be a floating-point number. The *le* operator
+      The attribute value shall be a floating-point number. The **le** operator
       evaluates to true, if the value to check is less than or equal to the
       value of this attribute, otherwise to false.
 
   lt
-      The attribute value shall be a floating-point number. The *lt* operator
+      The attribute value shall be a floating-point number. The **lt** operator
       evaluates to true, if the value to check is less than the value of this
       attribute, otherwise to false.
 
   ne
-      The attribute value shall be a floating-point number. The *ne* operator
+      The attribute value shall be a floating-point number. The **ne** operator
       evaluates to true, if the value to check is not equal to the value of
       this attribute, otherwise to false.
 
   not
       The attribute value shall be a
-      :ref:`SpecTypeSpecificationFloatingPointAssert`. The *not* operator
-      evaluates to the *logical not* of the evaluation results of the
+      :ref:`SpecTypeSpecificationFloatingPointAssert`. The **not** operator
+      evaluates to the **logical not** of the evaluation results of the
       expression.
 
   or
       The attribute value shall be a list. Each list element shall be a
-      :ref:`SpecTypeSpecificationFloatingPointAssert`. The *or* operator
-      evaluates to the *logical or* of the evaluation results of the
+      :ref:`SpecTypeSpecificationFloatingPointAssert`. The **or** operator
+      evaluates to the **logical or** of the evaluation results of the
       expressions in the list.
 
-* The value may be a list. Each list element shall be a
+- The value may be a list. Each list element shall be a
   :ref:`SpecTypeSpecificationFloatingPointAssert`. This list of expressions
-  evaluates to the *logical or* of the evaluation results of the expressions in
-  the list.
+  evaluates to the **logical or** of the evaluation results of the expressions
+  in the list.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationFloatingPointAssert`
+- :ref:`SpecTypeSpecificationFloatingPointAssert`
 
-* :ref:`SpecTypeSpecificationFloatingPointValue`
+- :ref:`SpecTypeSpecificationFloatingPointValue`
 
 .. _SpecTypeSpecificationFloatingPointValue:
 
 Specification Floating-Point Value
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This set of attributes specifies a floating-point value. Only the
 ``description`` attribute is mandatory. The explicit attributes for this type
@@ -5603,12 +7146,12 @@ description
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationInformation`
+- :ref:`SpecTypeSpecificationInformation`
 
 .. _SpecTypeSpecificationGenericAttributes:
 
 Specification Generic Attributes
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+================================
 
 This set of attributes specifies generic attributes.  Generic attributes are
 attributes which are not explicitly specified by
@@ -5630,12 +7173,12 @@ value-spec-type
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationAttributeSet`
+- :ref:`SpecTypeSpecificationAttributeSet`
 
 .. _SpecTypeSpecificationInformation:
 
 Specification Information
-^^^^^^^^^^^^^^^^^^^^^^^^^
+=========================
 
 This set of attributes specifies attribute values. At least one of the explicit
 attributes shall be specified. The explicit attributes for this type are:
@@ -5670,83 +7213,84 @@ str
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationItemType`
+- :ref:`SpecTypeSpecificationItemType`
 
 .. _SpecTypeSpecificationIntegerAssert:
 
 Specification Integer Assert
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+============================
 
 A value of this type shall be an expression which asserts that the integer
 value of the specified attribute satisfies the required constraints.
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. Each attribute defines an operator.
+- The value may be a set of attributes. Each attribute defines an operator.
   Exactly one of the explicit attributes shall be specified. The explicit
   attributes for this type are:
 
   and
       The attribute value shall be a list. Each list element shall be a
-      :ref:`SpecTypeSpecificationIntegerAssert`. The *and* operator evaluates
-      to the *logical and* of the evaluation results of the expressions in the
-      list.
+      :ref:`SpecTypeSpecificationIntegerAssert`. The **and** operator evaluates
+      to the **logical and** of the evaluation results of the expressions in
+      the list.
 
   eq
-      The attribute value shall be an integer number. The *eq* operator
+      The attribute value shall be an integer number. The **eq** operator
       evaluates to true, if the value to check is equal to the value of this
       attribute, otherwise to false.
 
   ge
-      The attribute value shall be an integer number. The *ge* operator
+      The attribute value shall be an integer number. The **ge** operator
       evaluates to true, if the value to check is greater than or equal to the
       value of this attribute, otherwise to false.
 
   gt
-      The attribute value shall be an integer number. The *gt* operator
+      The attribute value shall be an integer number. The **gt** operator
       evaluates to true, if the value to check is greater than the value of
       this attribute, otherwise to false.
 
   le
-      The attribute value shall be an integer number. The *le* operator
+      The attribute value shall be an integer number. The **le** operator
       evaluates to true, if the value to check is less than or equal to the
       value of this attribute, otherwise to false.
 
   lt
-      The attribute value shall be an integer number. The *lt* operator
+      The attribute value shall be an integer number. The **lt** operator
       evaluates to true, if the value to check is less than the value of this
       attribute, otherwise to false.
 
   ne
-      The attribute value shall be an integer number. The *ne* operator
+      The attribute value shall be an integer number. The **ne** operator
       evaluates to true, if the value to check is not equal to the value of
       this attribute, otherwise to false.
 
   not
       The attribute value shall be a :ref:`SpecTypeSpecificationIntegerAssert`.
-      The *not* operator evaluates to the *logical not* of the evaluation
+      The **not** operator evaluates to the **logical not** of the evaluation
       results of the expression.
 
   or
       The attribute value shall be a list. Each list element shall be a
-      :ref:`SpecTypeSpecificationIntegerAssert`. The *or* operator evaluates to
-      the *logical or* of the evaluation results of the expressions in the
+      :ref:`SpecTypeSpecificationIntegerAssert`. The **or** operator evaluates
+      to the **logical or** of the evaluation results of the expressions in the
       list.
 
-* The value may be a list. Each list element shall be a
+- The value may be a list. Each list element shall be a
   :ref:`SpecTypeSpecificationIntegerAssert`. This list of expressions evaluates
-  to the *logical or* of the evaluation results of the expressions in the list.
+  to the **logical or** of the evaluation results of the expressions in the
+  list.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationIntegerAssert`
+- :ref:`SpecTypeSpecificationIntegerAssert`
 
-* :ref:`SpecTypeSpecificationIntegerValue`
+- :ref:`SpecTypeSpecificationIntegerValue`
 
 .. _SpecTypeSpecificationIntegerValue:
 
 Specification Integer Value
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 This set of attributes specifies an integer value. Only the ``description``
 attribute is mandatory. The explicit attributes for this type are:
@@ -5763,12 +7307,12 @@ description
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationInformation`
+- :ref:`SpecTypeSpecificationInformation`
 
 .. _SpecTypeSpecificationList:
 
 Specification List
-^^^^^^^^^^^^^^^^^^
+==================
 
 This set of attributes specifies a list of attributes or values. All explicit
 attributes shall be specified. The explicit attributes for this type are:
@@ -5783,42 +7327,42 @@ spec-type
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationInformation`
+- :ref:`SpecTypeSpecificationInformation`
 
 .. _SpecTypeSpecificationMandatoryAttributes:
 
 Specification Mandatory Attributes
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 It defines which explicit attributes are mandatory.
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a list. Each list element shall be a :ref:`SpecTypeName`.
+- The value may be a list. Each list element shall be a :ref:`SpecTypeName`.
   The list defines the mandatory attributes through their key names.
 
-* The value may be a string. It defines how many explicit attributes are
-  mandatory.  If `none` is used, then none of the explicit attributes is
+- The value may be a string. It defines how many explicit attributes are
+  mandatory.  If ``none`` is used, then none of the explicit attributes is
   mandatory, they are all optional. The value shall be an element of
 
-  * "``all``",
+  - "``all``",
 
-  * "``at-least-one``",
+  - "``at-least-one``",
 
-  * "``at-most-one``",
+  - "``at-most-one``",
 
-  * "``exactly-one``", and
+  - "``exactly-one``", and
 
-  * "``none``".
+  - "``none``".
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationAttributeSet`
+- :ref:`SpecTypeSpecificationAttributeSet`
 
 .. _SpecTypeSpecificationMemberLinkRole:
 
 Specification Member Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==============================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``spec-member``. It defines the specification membership role of
@@ -5827,7 +7371,7 @@ links.
 .. _SpecTypeSpecificationRefinementLinkRole:
 
 Specification Refinement Link Role
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+==================================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``spec-refinement``. It defines the specification refinement role of
@@ -5847,98 +7391,99 @@ spec-value
 .. _SpecTypeSpecificationStringAssert:
 
 Specification String Assert
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
+===========================
 
 A value of this type shall be an expression which asserts that the string of
 the specified attribute satisfies the required constraints.
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. Each attribute defines an operator.
+- The value may be a set of attributes. Each attribute defines an operator.
   Exactly one of the explicit attributes shall be specified. The explicit
   attributes for this type are:
 
   and
       The attribute value shall be a list. Each list element shall be a
-      :ref:`SpecTypeSpecificationStringAssert`. The *and* operator evaluates to
-      the *logical and* of the evaluation results of the expressions in the
-      list.
+      :ref:`SpecTypeSpecificationStringAssert`. The **and** operator evaluates
+      to the **logical and** of the evaluation results of the expressions in
+      the list.
 
   contains
-      The attribute value shall be a list of strings. The *contains* operator
+      The attribute value shall be a list of strings. The **contains** operator
       evaluates to true, if the string to check converted to lower case with
       all white space characters converted to a single space character contains
       a string of the list of strings of this attribute, otherwise to false.
 
   eq
-      The attribute value shall be a string. The *eq* operator evaluates to
+      The attribute value shall be a string. The **eq** operator evaluates to
       true, if the string to check is equal to the value of this attribute,
       otherwise to false.
 
   ge
-      The attribute value shall be a string. The *ge* operator evaluates to
+      The attribute value shall be a string. The **ge** operator evaluates to
       true, if the string to check is greater than or equal to the value of
       this attribute, otherwise to false.
 
   gt
-      The attribute value shall be a string. The *gt* operator evaluates to
+      The attribute value shall be a string. The **gt** operator evaluates to
       true, if the string to check is greater than the value of this attribute,
       otherwise to false.
 
   in
-      The attribute value shall be a list of strings. The *in* operator
+      The attribute value shall be a list of strings. The **in** operator
       evaluates to true, if the string to check is contained in the list of
       strings of this attribute, otherwise to false.
 
   le
-      The attribute value shall be a string. The *le* operator evaluates to
+      The attribute value shall be a string. The **le** operator evaluates to
       true, if the string to check is less than or equal to the value of this
       attribute, otherwise to false.
 
   lt
-      The attribute value shall be a string. The *lt* operator evaluates to
+      The attribute value shall be a string. The **lt** operator evaluates to
       true, if the string to check is less than the value of this attribute,
       otherwise to false.
 
   ne
-      The attribute value shall be a string. The *ne* operator evaluates to
+      The attribute value shall be a string. The **ne** operator evaluates to
       true, if the string to check is not equal to the value of this attribute,
       otherwise to false.
 
   not
       The attribute value shall be a :ref:`SpecTypeSpecificationStringAssert`.
-      The *not* operator evaluates to the *logical not* of the evaluation
+      The **not** operator evaluates to the **logical not** of the evaluation
       results of the expression.
 
   or
       The attribute value shall be a list. Each list element shall be a
-      :ref:`SpecTypeSpecificationStringAssert`. The *or* operator evaluates to
-      the *logical or* of the evaluation results of the expressions in the
+      :ref:`SpecTypeSpecificationStringAssert`. The **or** operator evaluates
+      to the **logical or** of the evaluation results of the expressions in the
       list.
 
   re
-      The attribute value shall be a string. The *re* operator evaluates to
+      The attribute value shall be a string. The **re** operator evaluates to
       true, if the string to check matches with the regular expression of this
       attribute, otherwise to false.
 
   uid
-      The attribute shall have no value. The *uid* operator evaluates to true,
-      if the string is a valid UID, otherwise to false.
+      The attribute shall have no value. The **uid** operator evaluates to
+      true, if the string is a valid UID, otherwise to false.
 
-* The value may be a list. Each list element shall be a
+- The value may be a list. Each list element shall be a
   :ref:`SpecTypeSpecificationStringAssert`. This list of expressions evaluates
-  to the *logical or* of the evaluation results of the expressions in the list.
+  to the **logical or** of the evaluation results of the expressions in the
+  list.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationStringAssert`
+- :ref:`SpecTypeSpecificationStringAssert`
 
-* :ref:`SpecTypeSpecificationStringValue`
+- :ref:`SpecTypeSpecificationStringValue`
 
 .. _SpecTypeSpecificationStringValue:
 
 Specification String Value
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+==========================
 
 This set of attributes specifies a string. Only the ``description`` attribute
 is mandatory. The explicit attributes for this type are:
@@ -5955,12 +7500,186 @@ description
 
 This type is used by the following types:
 
-* :ref:`SpecTypeSpecificationInformation`
+- :ref:`SpecTypeSpecificationInformation`
+
+.. _SpecTypeStandardTailoringLinkRole:
+
+Standard Tailoring Link Role
+============================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``standard-tailoring``. It defines the standard tailoring role of
+links.  The link target shall be a :ref:`SpecTypeStandardItemType` item.
+
+.. _SpecTypeStatementOfComplianceLinkRole:
+
+Statement of Compliance Link Role
+=================================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``statement-of-compliance``. It defines the statement of compliance
+role of links.  The link target shall be an
+:ref:`SpecTypeECSSRequirementItemType` item. All explicit attributes shall be
+specified. The explicit attributes for this type are:
+
+customer-status
+    The attribute value shall be a :ref:`SpecTypeStatementOfComplianceStatus`.
+    It shall be the status of compliance requested by the customer.
+
+supplier-status
+    The attribute value shall be a :ref:`SpecTypeStatementOfComplianceStatus`.
+    It shall be the status of compliance offered by the supplier.
+
+.. _SpecTypeStatementOfComplianceStatus:
+
+Statement of Compliance Status
+==============================
+
+The value shall be a string. It specifies the status of a statement of
+compliance. The value shall be an element of
+
+- "``N``",
+
+- "``Y``",
+
+- "``N/A``",
+
+- "``US``", and
+
+- "``Ye``".
+
+This type is used by the following types:
+
+- :ref:`SpecTypeStatementOfComplianceLinkRole`
+
+.. _SpecTypeStringOrStringList:
+
+String or String List
+=====================
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a list. Each list element shall be a string.
+
+- The value may be a string.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeArticleReference`
+
+- :ref:`SpecTypeBookReference`
+
+- :ref:`SpecTypeBookletReference`
+
+- :ref:`SpecTypeConferenceProceedingsReference`
+
+- :ref:`SpecTypeEnabledSetAction`
+
+- :ref:`SpecTypeInBookReference`
+
+- :ref:`SpecTypeInCollectionReference`
+
+- :ref:`SpecTypeInConferenceProceedingsReference`
+
+- :ref:`SpecTypeManualReference`
+
+- :ref:`SpecTypeMastersOrPhDThesisReference`
+
+- :ref:`SpecTypeMiscellaneousReference`
+
+- :ref:`SpecTypeStringToStringOrListOfStringsMapping`
+
+- :ref:`SpecTypeTechnicalReportReference`
+
+.. _SpecTypeStringToStringMapping:
+
+String to String Mapping
+========================
+
+This set of attributes specifies a mapping from one string to another string.
+Generic attributes may be specified. Each generic attribute key shall be a
+string. Each generic attribute value shall be a string.
+
+.. _SpecTypeStringToStringOrListOfStringsMapping:
+
+String to String or List of Strings Mapping
+===========================================
+
+This set of attributes specifies a mapping from one string to another string or
+a list of strings. Generic attributes may be specified. Each generic attribute
+key shall be a string. Each generic attribute value shall be a
+:ref:`SpecTypeStringOrStringList`.
+
+.. _SpecTypeSubprocessAction:
+
+Subprocess Action
+=================
+
+This set of attributes specifies a subprocess to run. The following explicit
+attributes are mandatory:
+
+- ``command``
+
+- ``env``
+
+- ``expected-return-code``
+
+- ``working-directory``
+
+The explicit attributes for this type are:
+
+command
+    The attribute value shall be a list of strings. It shall be the command and
+    argument list to run as a subprocess.  A variable substitution is performed
+    on the list elements.  For example, you can use ``${.:/input-file}.bin`` or
+    `${.:/output-file}`.
+
+env
+    The attribute value shall be a list. Each list element shall be a
+    :ref:`SpecTypeSubprocessEnvironmentAction`.
+
+expected-return-code
+    The attribute value shall be an :ref:`SpecTypeOptionalInteger`. If the
+    value is present, then it shall be the expected return code of the
+    subprocess.
+
+stdout
+    The attribute value shall be an optional string. It the value is present,
+    then it shall be the target file of the standard output stream.
+
+working-directory
+    The attribute value shall be a string. It shall be the working directory of
+    the subprocess.
+
+.. _SpecTypeSubprocessEnvironmentAction:
+
+Subprocess Environment Action
+=============================
+
+This set of attributes specifies an action to alter the subprocess execution
+environment. All explicit attributes shall be specified. The explicit
+attributes for this type are:
+
+action
+    The attribute value shall be a string. It shall be the subprocess execution
+    environment modification action.
+
+name
+    The attribute value shall be an optional string. If the value is present,
+    then it shall be the environment variable name.
+
+value
+    The attribute value shall be an optional string. If the value is present,
+    then it shall be the environment variable value.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeSubprocessAction`
 
 .. _SpecTypeTestCaseAction:
 
 Test Case Action
-^^^^^^^^^^^^^^^^
+================
 
 This set of attributes specifies a test case action. All explicit attributes
 shall be specified. The explicit attributes for this type are:
@@ -5985,12 +7704,12 @@ links
 
 This type is used by the following types:
 
-* :ref:`SpecTypeTestCaseItemType`
+- :ref:`SpecTypeTestCaseItemType`
 
 .. _SpecTypeTestCaseCheck:
 
 Test Case Check
-^^^^^^^^^^^^^^^
+===============
 
 This set of attributes specifies a test case check. All explicit attributes
 shall be specified. The explicit attributes for this type are:
@@ -6011,16 +7730,16 @@ links
 
 This type is used by the following types:
 
-* :ref:`SpecTypeTestCaseAction`
+- :ref:`SpecTypeTestCaseAction`
 
 .. _SpecTypeTestContextMember:
 
 Test Context Member
-^^^^^^^^^^^^^^^^^^^
+===================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes defines an
+- The value may be a set of attributes. This set of attributes defines an
   action requirement test context member. All explicit attributes shall be
   specified. The explicit attributes for this type are:
 
@@ -6037,24 +7756,24 @@ A value of this type shall be of one of the following variants:
       member definition.  It shall be a valid C structure member definition
       without a trailing ``;``.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementItemType`
+- :ref:`SpecTypeActionRequirementItemType`
 
-* :ref:`SpecTypeRuntimeMeasurementTestItemType`
+- :ref:`SpecTypeRuntimeMeasurementTestItemType`
 
-* :ref:`SpecTypeTestCaseItemType`
+- :ref:`SpecTypeTestCaseItemType`
 
 .. _SpecTypeTestHeader:
 
 Test Header
-^^^^^^^^^^^
+===========
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes specifies a test
+- The value may be a set of attributes. This set of attributes specifies a test
   header.  In case a test header is specified, then instead of a test case a
   test run function will be generated.  The test run function will be declared
   in the test header target file and defined in the test source target file.
@@ -6091,18 +7810,18 @@ A value of this type shall be of one of the following variants:
       The attribute value shall be a string. It shall be the path to the
       generated test header file.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementItemType`
+- :ref:`SpecTypeActionRequirementItemType`
 
-* :ref:`SpecTypeTestCaseItemType`
+- :ref:`SpecTypeTestCaseItemType`
 
 .. _SpecTypeTestRunParameter:
 
 Test Run Parameter
-^^^^^^^^^^^^^^^^^^
+==================
 
 This set of attributes specifies a parameter for the test run function. In case
 this parameter is used in an :ref:`SpecTypeActionRequirementItemType` item,
@@ -6127,16 +7846,16 @@ specifier
 
 This type is used by the following types:
 
-* :ref:`SpecTypeTestHeader`
+- :ref:`SpecTypeTestHeader`
 
 .. _SpecTypeTestSupportMethod:
 
 Test Support Method
-^^^^^^^^^^^^^^^^^^^
+===================
 
 A value of this type shall be of one of the following variants:
 
-* The value may be a set of attributes. This set of attributes defines an
+- The value may be a set of attributes. This set of attributes defines an
   action requirement test support method. All explicit attributes shall be
   specified. The explicit attributes for this type are:
 
@@ -6153,34 +7872,69 @@ A value of this type shall be of one of the following variants:
       The attribute value shall be an optional string. It shall be the test
       support method description.
 
-* There may be no value (null).
+- There may be no value (null).
 
 This type is used by the following types:
 
-* :ref:`SpecTypeActionRequirementItemType`
+- :ref:`SpecTypeActionRequirementItemType`
 
-* :ref:`SpecTypeRuntimeMeasurementTestItemType`
+- :ref:`SpecTypeRuntimeMeasurementTestItemType`
 
-* :ref:`SpecTypeRuntimePerformanceRequirementItemType`
+- :ref:`SpecTypeRuntimePerformanceRequirementItemType`
 
-* :ref:`SpecTypeTestCaseItemType`
+- :ref:`SpecTypeTestCaseItemType`
+
+.. _SpecTypeTestTimeoutsLinkRole:
+
+Test Timeouts Link Role
+=======================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``test-timeouts``. It defines the test timeouts role of links.
+
+.. _SpecTypeTestTimeoutsByBuildConfiguration:
+
+Test Timeouts by Build Configuration
+====================================
+
+This set of attributes specifies for each build configuration, the test run
+timeouts. Generic attributes may be specified. Each generic attribute key shall
+be a string. Each generic attribute value shall be a
+:ref:`SpecTypeTestTimeoutsByName`.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeTestTimeoutsItemType`
+
+.. _SpecTypeTestTimeoutsByName:
+
+Test Timeouts by Name
+=====================
+
+This set of attributes specifies for each test executable name, the test run
+timeout in seconds. Generic attributes may be specified. Each generic attribute
+key shall be a string. Each generic attribute value shall be a list. Each list
+element shall be a floating-point number.
+
+This type is used by the following types:
+
+- :ref:`SpecTypeTestTimeoutsByBuildConfiguration`
 
 .. _SpecTypeUID:
 
 UID
-^^^
+===
 
-The value shall be a string. The string shall be a valid absolute or relative
-item UID.
+The value shall be a string. It shall be a valid absolute or relative item UID.
 
 This type is used by the following types:
 
-* :ref:`SpecTypeLink`
+- :ref:`SpecTypeLink`
 
 .. _SpecTypeUnitTestLinkRole:
 
 Unit Test Link Role
-^^^^^^^^^^^^^^^^^^^
+===================
 
 This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
 value is ``unit-test``. It defines the unit test role of links.  For unit tests
@@ -6191,3 +7945,41 @@ attributes for this type are:
 name
     The attribute value shall be a string. It shall be the name of the tested
     software unit.
+
+.. _SpecTypeVerificationLinkRole:
+
+Verification Link Role
+======================
+
+This type refines the following types:
+
+- :ref:`SpecTypeLink` through the ``role`` attribute if the value is
+  ``verification``
+
+- :ref:`SpecTypeLink` through the ``role`` attribute if the value is
+  ``verification-by``
+
+It defines the verification role of links.  The ``verification`` role is
+intended for links from a :ref:`SpecTypeVerificationItemType` item to a
+verified item.  The ``verification-by`` role is intended for links from a
+verified item to a :ref:`SpecTypeVerificationItemType` item.
+
+.. _SpecTypeVerificationMemberLinkRole:
+
+Verification Member Link Role
+=============================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``verification-member``. It defines the verification member role of
+links.  Links of this role shall reference :ref:`SpecTypeDesignTargetItemType`
+or :ref:`SpecTypeVerificationGroup` items.
+
+.. _SpecTypeVerificationProviderLinkRole:
+
+Verification Provider Link Role
+===============================
+
+This type refines the :ref:`SpecTypeLink` through the ``role`` attribute if the
+value is ``verification-provider``. It defines the verification provider role
+of links.  Links of this role shall reference
+:ref:`SpecTypeVerificationItemType` or :ref:`SpecTypeVerificationGroup` items.

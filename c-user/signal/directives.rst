@@ -21,7 +21,7 @@
 .. _SignalManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Signal Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -40,7 +40,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsSignalCatch:
 
 rtems_signal_catch()
---------------------
+********************
 
 Establishes an asynchronous signal routine (ASR) for the calling task.
 
@@ -106,9 +106,9 @@ processing, it may be protected by disabled interrupts.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/signal/if/send
 
@@ -122,7 +122,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsSignalSend:
 
 rtems_signal_send()
--------------------
+*******************
 
 Sends the signal set to the task.
 
@@ -184,15 +184,15 @@ specified task.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* When the directive operates on a local object, the directive will not cause
+- When the directive operates on a local object, the directive will not cause
   the calling task to be preempted.
 
-* When the directive operates on a remote object, the directive sends a message
+- When the directive operates on a remote object, the directive sends a message
   to the remote node and waits for a reply.  This will preempt the calling
   task.

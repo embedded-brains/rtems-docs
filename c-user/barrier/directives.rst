@@ -21,7 +21,7 @@
 .. _BarrierManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Barrier Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -39,7 +39,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsBarrierCreate:
 
 rtems_barrier_create()
-----------------------
+**********************
 
 Creates a barrier.
 
@@ -80,12 +80,12 @@ specified in ``attribute_set``.  The assigned object identifier is returned in
 related directives.
 
 The **attribute set** specified in ``attribute_set`` is built through a
-*bitwise or* of the attribute constants described below.  Not all combinations
-of attributes are allowed.  Some attributes are mutually exclusive.  If
-mutually exclusive attributes are combined, the behaviour is undefined.
-Attributes not mentioned below are not evaluated by this directive and have no
-effect.  Default attributes can be selected by using the
-:c:macro:`RTEMS_DEFAULT_ATTRIBUTES` constant.
+**bitwise or** of the attribute constants described below.  Not all
+combinations of attributes are allowed.  Some attributes are mutually
+exclusive. Combining mutually exclusive attributes may throw an error or run
+silently with unintended default values. Attributes not mentioned below are not
+evaluated by this directive and have no effect.  Default attributes can be
+selected by using the :c:macro:`RTEMS_DEFAULT_ATTRIBUTES` constant.
 
 The **barrier class** is selected by the mutually exclusive
 :c:macro:`RTEMS_BARRIER_MANUAL_RELEASE` and
@@ -134,17 +134,17 @@ the local BCB free pool and initializes it.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The number of barriers available to the application is configured through the
+- The number of barriers available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_BARRIERS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
@@ -159,7 +159,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsBarrierIdent:
 
 rtems_barrier_ident()
----------------------
+*********************
 
 Identifies a barrier by the object name.
 
@@ -215,9 +215,9 @@ the barrier.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/barrier/if/delete
 
@@ -231,7 +231,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsBarrierDelete:
 
 rtems_barrier_delete()
-----------------------
+**********************
 
 Deletes the barrier.
 
@@ -268,17 +268,17 @@ The :term:`BCB` for the deleted barrier is reclaimed by RTEMS.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The calling task does not have to be the task that created the object.  Any
+- The calling task does not have to be the task that created the object.  Any
   local task that knows the object identifier can delete the object.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may free memory to the RTEMS Workspace.
 
 .. Generated from spec:/rtems/barrier/if/wait
@@ -293,7 +293,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsBarrierWait:
 
 rtems_barrier_wait()
---------------------
+********************
 
 Waits at the barrier.
 
@@ -348,9 +348,9 @@ during barrier creation, see :ref:`InterfaceRtemsBarrierCreate`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The timeout functionality of the directive requires a :term:`clock tick`.
+- The timeout functionality of the directive requires a :term:`clock tick`.
 
 .. Generated from spec:/rtems/barrier/if/release
 
@@ -364,7 +364,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsBarrierRelease:
 
 rtems_barrier_release()
------------------------
+***********************
 
 Releases the barrier.
 
@@ -407,9 +407,9 @@ in ``released``.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.

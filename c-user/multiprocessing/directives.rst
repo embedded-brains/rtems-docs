@@ -21,7 +21,7 @@
 .. _MultiprocessingManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Multiprocessing Manager. A
 subsection is dedicated to each of this manager's directives and lists the
@@ -39,7 +39,7 @@ directive.
 .. _InterfaceRtemsMultiprocessingAnnounce:
 
 rtems_multiprocessing_announce()
---------------------------------
+********************************
 
 Announces the arrival of a packet.
 
@@ -65,11 +65,15 @@ This directive does not generate activity on remote nodes.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may be called from within task context.
+
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.

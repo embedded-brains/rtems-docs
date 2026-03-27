@@ -23,7 +23,7 @@
 .. _PartitionManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/part/if/create
@@ -35,15 +35,15 @@ Introduction
 The Partition Manager provides facilities to dynamically allocate memory in
 fixed-size units. The directives provided by the Partition Manager are:
 
-* :ref:`InterfaceRtemsPartitionCreate` - Creates a partition.
+- :ref:`InterfaceRtemsPartitionCreate` - Creates a partition.
 
-* :ref:`InterfaceRtemsPartitionIdent` - Identifies a partition by the object
+- :ref:`InterfaceRtemsPartitionIdent` - Identifies a partition by the object
   name.
 
-* :ref:`InterfaceRtemsPartitionDelete` - Deletes the partition.
+- :ref:`InterfaceRtemsPartitionDelete` - Deletes the partition.
 
-* :ref:`InterfaceRtemsPartitionGetBuffer` - Tries to get a buffer from the
+- :ref:`InterfaceRtemsPartitionGetBuffer` - Tries to get a buffer from the
   partition.
 
-* :ref:`InterfaceRtemsPartitionReturnBuffer` - Returns the buffer to the
+- :ref:`InterfaceRtemsPartitionReturnBuffer` - Returns the buffer to the
   partition.

@@ -21,7 +21,7 @@
 .. _IOManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the I/O Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -39,7 +39,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsIoRegisterDriver:
 
 rtems_io_register_driver()
---------------------------
+**************************
 
 Registers and initializes the device with the specified device driver address
 table and device major number in the Device Driver Table.
@@ -103,6 +103,14 @@ The device major number of the registered driver will be returned.
 After a successful registration, the :ref:`InterfaceRtemsIoInitialize`
 directive will be called to initialize the device.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/unregister-driver
 
 .. raw:: latex
@@ -115,7 +123,7 @@ directive will be called to initialize the device.
 .. _InterfaceRtemsIoUnregisterDriver:
 
 rtems_io_unregister_driver()
-----------------------------
+****************************
 
 Removes a device driver specified by the device major number from the Device
 Driver Table.
@@ -148,6 +156,14 @@ Driver Table.
 
 Currently no specific checks are made and the driver is not closed.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/initialize
 
 .. raw:: latex
@@ -160,7 +176,7 @@ Currently no specific checks are made and the driver is not closed.
 .. _InterfaceRtemsIoInitialize:
 
 rtems_io_initialize()
----------------------
+*********************
 
 Initializes the device specified by the device major and minor numbers.
 
@@ -211,6 +227,14 @@ A device driver initialization entry is responsible for initializing all
 hardware and data structures associated with a device.  If necessary, it can
 allocate memory to be used during other operations.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/register-name
 
 .. raw:: latex
@@ -223,7 +247,7 @@ allocate memory to be used during other operations.
 .. _InterfaceRtemsIoRegisterName:
 
 rtems_io_register_name()
-------------------------
+************************
 
 Registers the device specified by the device major and minor numbers in the
 file system under the specified name.
@@ -261,6 +285,14 @@ file system under the specified name.
 
 The device is registered as a character device.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/open
 
 .. raw:: latex
@@ -273,7 +305,7 @@ The device is registered as a character device.
 .. _InterfaceRtemsIoOpen:
 
 rtems_io_open()
----------------
+***************
 
 Opens the device specified by the device major and minor numbers.
 
@@ -318,6 +350,14 @@ Other status codes may be returned by the device driver open entry.
 The open entry point is commonly used by device drivers to provide exclusive
 access to a device.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/close
 
 .. raw:: latex
@@ -330,7 +370,7 @@ access to a device.
 .. _InterfaceRtemsIoClose:
 
 rtems_io_close()
-----------------
+****************
 
 Closes the device specified by the device major and minor numbers.
 
@@ -375,6 +415,14 @@ Other status codes may be returned by the device driver close entry.
 The close entry point is commonly used by device drivers to relinquish
 exclusive access to a device.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/read
 
 .. raw:: latex
@@ -387,7 +435,7 @@ exclusive access to a device.
 .. _InterfaceRtemsIoRead:
 
 rtems_io_read()
----------------
+***************
 
 Reads from the device specified by the device major and minor numbers.
 
@@ -433,6 +481,14 @@ Read operations typically require a buffer address as part of the argument
 parameter block.  The contents of this buffer will be replaced with data from
 the device.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/write
 
 .. raw:: latex
@@ -445,7 +501,7 @@ the device.
 .. _InterfaceRtemsIoWrite:
 
 rtems_io_write()
-----------------
+****************
 
 Writes to the device specified by the device major and minor numbers.
 
@@ -490,6 +546,14 @@ Other status codes may be returned by the device driver write entry.
 Write operations typically require a buffer address as part of the argument
 parameter block.  The contents of this buffer will be sent to the device.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/io/if/control
 
 .. raw:: latex
@@ -503,7 +567,7 @@ parameter block.  The contents of this buffer will be sent to the device.
 .. _InterfaceRtemsIoControl:
 
 rtems_io_control()
-------------------
+******************
 
 Controls the device specified by the device major and minor numbers.
 
@@ -551,3 +615,11 @@ dependent.  It should not be assumed that the control entries of two device
 drivers are compatible.  For example, an RS-232 driver I/O control operation
 may change the baud of a serial line, while an I/O control operation for a
 floppy disk driver may cause a seek operation.
+
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.

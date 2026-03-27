@@ -23,7 +23,7 @@
 .. _TimerManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/timer/if/create
@@ -41,26 +41,26 @@ Introduction
 The Timer Manager provides support for timer facilities. The directives
 provided by the Timer Manager are:
 
-* :ref:`InterfaceRtemsTimerCreate` - Creates a timer.
+- :ref:`InterfaceRtemsTimerCreate` - Creates a timer.
 
-* :ref:`InterfaceRtemsTimerIdent` - Identifies a timer by the object name.
+- :ref:`InterfaceRtemsTimerIdent` - Identifies a timer by the object name.
 
-* :ref:`InterfaceRtemsTimerCancel` - Cancels the timer.
+- :ref:`InterfaceRtemsTimerCancel` - Cancels the timer.
 
-* :ref:`InterfaceRtemsTimerDelete` - Deletes the timer.
+- :ref:`InterfaceRtemsTimerDelete` - Deletes the timer.
 
-* :ref:`InterfaceRtemsTimerFireAfter` - Fires the timer after the interval.
+- :ref:`InterfaceRtemsTimerFireAfter` - Fires the timer after the interval.
 
-* :ref:`InterfaceRtemsTimerFireWhen` - Fires the timer at the time of day.
+- :ref:`InterfaceRtemsTimerFireWhen` - Fires the timer at the time of day.
 
-* :ref:`InterfaceRtemsTimerInitiateServer` - Initiates the Timer Server.
+- :ref:`InterfaceRtemsTimerInitiateServer` - Initiates the Timer Server.
 
-* :ref:`InterfaceRtemsTimerServerFireAfter` - Fires the timer after the
+- :ref:`InterfaceRtemsTimerServerFireAfter` - Fires the timer after the
   interval using the Timer Server.
 
-* :ref:`InterfaceRtemsTimerServerFireWhen` - Fires the timer at the time of day
+- :ref:`InterfaceRtemsTimerServerFireWhen` - Fires the timer at the time of day
   using the Timer Server.
 
-* :ref:`InterfaceRtemsTimerReset` - Resets the timer.
+- :ref:`InterfaceRtemsTimerReset` - Resets the timer.
 
-* :ref:`InterfaceRtemsTimerGetInformation` - Gets information about the timer.
+- :ref:`InterfaceRtemsTimerGetInformation` - Gets information about the timer.

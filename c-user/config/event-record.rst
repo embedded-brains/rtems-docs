@@ -20,7 +20,7 @@
 .. Generated from spec:/acfg/if/group-eventrecord
 
 Event Recording Configuration
-=============================
+#############################
 
 This section describes configuration options related to the event recording.
 
@@ -35,7 +35,7 @@ This section describes configuration options related to the event recording.
 .. _CONFIGURE_RECORD_EXTENSIONS_ENABLED:
 
 CONFIGURE_RECORD_EXTENSIONS_ENABLED
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -65,6 +65,12 @@ then the event record extensions are enabled.
 The record extensions capture thread create, start, restart, delete, switch,
 begin, exitted and terminate events.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/record-fatal-dump-base64
 
 .. raw:: latex
@@ -76,7 +82,7 @@ begin, exitted and terminate events.
 .. _CONFIGURE_RECORD_FATAL_DUMP_BASE64:
 
 CONFIGURE_RECORD_FATAL_DUMP_BASE64
-----------------------------------
+**********************************
 
 .. rubric:: CONSTANT:
 
@@ -108,6 +114,12 @@ extension (see :ref:`Terminate`).
 
 This extension can be used to produce crash dumps.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/record-fatal-dump-base64-zlib
 
 .. raw:: latex
@@ -119,7 +131,7 @@ This extension can be used to produce crash dumps.
 .. _CONFIGURE_RECORD_FATAL_DUMP_BASE64_ZLIB:
 
 CONFIGURE_RECORD_FATAL_DUMP_BASE64_ZLIB
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -150,6 +162,12 @@ in a fatal error extension (see :ref:`Terminate`).
 The zlib compression needs about 512KiB of RAM.  This extension can be used
 to produce crash dumps.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/record-interrupts-enabled
 
 .. raw:: latex
@@ -161,7 +179,7 @@ to produce crash dumps.
 .. _CONFIGURE_RECORD_INTERRUPTS_ENABLED:
 
 CONFIGURE_RECORD_INTERRUPTS_ENABLED
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -191,6 +209,12 @@ then the interrupt event recording is enabled.
 The interrupt event recording generates interrupt entry and exit events when
 interrupt entries are dispatched.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/record-per-processor-items
 
 .. raw:: latex
@@ -202,7 +226,7 @@ interrupt entries are dispatched.
 .. _CONFIGURE_RECORD_PER_PROCESSOR_ITEMS:
 
 CONFIGURE_RECORD_PER_PROCESSOR_ITEMS
-------------------------------------
+************************************
 
 .. rubric:: CONSTANT:
 
@@ -231,13 +255,17 @@ configuration option is zero, then nothing is allocated.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to 16.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to 16.
+
+- The value of the configuration option shall be less than or equal to
   `SIZE_MAX <https://en.cppreference.com/w/c/types/limits>`_.
 
-* The value of the configuration option shall be a power of two.
+- The value of the configuration option shall be a power of two.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.

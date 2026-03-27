@@ -22,7 +22,7 @@
 .. Generated from spec:/acfg/if/group-schedgeneral
 
 General Scheduler Configuration
-===============================
+###############################
 
 This section describes configuration options related to selecting a
 scheduling algorithm for an application.  A scheduler configuration is optional
@@ -58,7 +58,7 @@ configuration option.
 .. _CONFIGURE_CBS_MAXIMUM_SERVERS:
 
 CONFIGURE_CBS_MAXIMUM_SERVERS
------------------------------
+*****************************
 
 .. rubric:: CONSTANT:
 
@@ -86,12 +86,16 @@ This configuration option is only evaluated if the configuration option
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `SIZE_MAX <https://en.cppreference.com/w/c/types/limits>`_.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
@@ -108,7 +112,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_PRIORITY:
 
 CONFIGURE_MAXIMUM_PRIORITY
---------------------------
+**************************
 
 .. rubric:: CONSTANT:
 
@@ -153,9 +157,9 @@ Reducing the number of priorities through this configuration option reduces
 the amount of memory allocated by the schedulers listed above.  These
 schedulers use a chain control structure per priority and this structure
 consists of three pointers.  On a 32-bit architecture, the allocated memory
-is 12 bytes * (``CONFIGURE_MAXIMUM_PRIORITY`` + 1), e.g. 3072 bytes for 256
+is 12 bytes * (`CONFIGURE_MAXIMUM_PRIORITY` + 1), e.g. 3072 bytes for 256
 priority levels (default), 48 bytes for 4 priority levels
-(``CONFIGURE_MAXIMUM_PRIORITY == 3``).
+(`CONFIGURE_MAXIMUM_PRIORITY == 3`).
 
 The default value is 255, because RTEMS shall support 256 priority levels to
 be compliant with various standards.  These priorities range from 0 to 255.
@@ -176,7 +180,7 @@ The value of the configuration option shall be equal to 3, 7, 31, 63, 127, or
 .. _CONFIGURE_SCHEDULER_ASSIGNMENTS:
 
 CONFIGURE_SCHEDULER_ASSIGNMENTS
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -208,7 +212,7 @@ This is an advanced configuration option, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be a list of the following
+- The value of the configuration option shall be a list of the following
   macros:
 
   * ``RTEMS_SCHEDULER_ASSIGN( scheduler_index, attributes )``
@@ -226,7 +230,7 @@ The following constraints apply to this configuration option:
 
   * ``RTEMS_SCHEDULER_ASSIGN_PROCESSOR_OPTIONAL``
 
-* The value of the configuration option shall be a list of exactly
+- The value of the configuration option shall be a list of exactly
   :ref:`CONFIGURE_MAXIMUM_PROCESSORS` elements.
 
 .. Generated from spec:/acfg/if/scheduler-cbs
@@ -240,7 +244,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_SCHEDULER_CBS:
 
 CONFIGURE_SCHEDULER_CBS
------------------------
+***********************
 
 .. rubric:: CONSTANT:
 
@@ -269,6 +273,12 @@ Think twice before you use it.
 In case no explicit :ref:`ConfigurationSchedulersClustered`
 is present, then it is used as the scheduler for exactly one processor.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/scheduler-edf
 
 .. raw:: latex
@@ -280,7 +290,7 @@ is present, then it is used as the scheduler for exactly one processor.
 .. _CONFIGURE_SCHEDULER_EDF:
 
 CONFIGURE_SCHEDULER_EDF
------------------------
+***********************
 
 .. rubric:: CONSTANT:
 
@@ -309,6 +319,12 @@ Think twice before you use it.
 In case no explicit :ref:`ConfigurationSchedulersClustered`
 is present, then it is used as the scheduler for exactly one processor.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/scheduler-edf-smp
 
 .. raw:: latex
@@ -320,7 +336,7 @@ is present, then it is used as the scheduler for exactly one processor.
 .. _CONFIGURE_SCHEDULER_EDF_SMP:
 
 CONFIGURE_SCHEDULER_EDF_SMP
----------------------------
+***************************
 
 .. rubric:: CONSTANT:
 
@@ -367,7 +383,7 @@ greater than one.
 .. _CONFIGURE_SCHEDULER_NAME:
 
 CONFIGURE_SCHEDULER_NAME
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -381,21 +397,21 @@ This configuration option is an integer define.
 
 The default value is
 
-* ``"MEDF"`` for the :ref:`SchedulerSMPEDF`,
+* `"MEDF"` for the :ref:`SchedulerSMPEDF`,
 
-* ``"MPA "`` for the :ref:`SchedulerSMPPriorityAffinity`,
+* `"MPA "` for the :ref:`SchedulerSMPPriorityAffinity`,
 
-* ``"MPD "`` for the :ref:`SchedulerSMPPriority`,
+* `"MPD "` for the :ref:`SchedulerSMPPriority`,
 
-* ``"MPS "`` for the :ref:`SchedulerSMPPrioritySimple`,
+* `"MPS "` for the :ref:`SchedulerSMPPrioritySimple`,
 
-* ``"UCBS"`` for the :ref:`SchedulerCBS`,
+* `"UCBS"` for the :ref:`SchedulerCBS`,
 
-* ``"UEDF"`` for the :ref:`SchedulerEDF`,
+* `"UEDF"` for the :ref:`SchedulerEDF`,
 
-* ``"UPD "`` for the :ref:`SchedulerPriority`, and
+* `"UPD "` for the :ref:`SchedulerPriority`, and
 
-* ``"UPS "`` for the :ref:`SchedulerPrioritySimple`.
+* `"UPS "` for the :ref:`SchedulerPrioritySimple`.
 
 .. rubric:: DESCRIPTION:
 
@@ -427,7 +443,7 @@ type :c:type:`rtems_name`.
 .. _CONFIGURE_SCHEDULER_PRIORITY:
 
 CONFIGURE_SCHEDULER_PRIORITY
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -474,7 +490,7 @@ The memory allocated for this scheduler depends on the
 .. _CONFIGURE_SCHEDULER_PRIORITY_AFFINITY_SMP:
 
 CONFIGURE_SCHEDULER_PRIORITY_AFFINITY_SMP
------------------------------------------
+*****************************************
 
 .. rubric:: CONSTANT:
 
@@ -509,6 +525,12 @@ is present, then it is used as the scheduler for up to 32 processors.
 The memory allocated for this scheduler depends on the
 :ref:`CONFIGURE_MAXIMUM_PRIORITY` configuration option.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/scheduler-priority-smp
 
 .. raw:: latex
@@ -520,7 +542,7 @@ The memory allocated for this scheduler depends on the
 .. _CONFIGURE_SCHEDULER_PRIORITY_SMP:
 
 CONFIGURE_SCHEDULER_PRIORITY_SMP
---------------------------------
+********************************
 
 .. rubric:: CONSTANT:
 
@@ -555,6 +577,12 @@ is present, then it is used as the scheduler for up to 32 processors.
 The memory allocated for this scheduler depends on the
 :ref:`CONFIGURE_MAXIMUM_PRIORITY` configuration option.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/scheduler-simple
 
 .. raw:: latex
@@ -566,7 +594,7 @@ The memory allocated for this scheduler depends on the
 .. _CONFIGURE_SCHEDULER_SIMPLE:
 
 CONFIGURE_SCHEDULER_SIMPLE
---------------------------
+**************************
 
 .. rubric:: CONSTANT:
 
@@ -595,6 +623,12 @@ Think twice before you use it.
 In case no explicit :ref:`ConfigurationSchedulersClustered`
 is present, then it is used as the scheduler for exactly one processor.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/scheduler-simple-smp
 
 .. raw:: latex
@@ -606,7 +640,7 @@ is present, then it is used as the scheduler for exactly one processor.
 .. _CONFIGURE_SCHEDULER_SIMPLE_SMP:
 
 CONFIGURE_SCHEDULER_SIMPLE_SMP
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -638,6 +672,12 @@ support enabled.
 In case no explicit :ref:`ConfigurationSchedulersClustered`
 is present, then it is used as the scheduler for up to 32 processors.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/scheduler-strong-apa
 
 .. raw:: latex
@@ -649,7 +689,7 @@ is present, then it is used as the scheduler for up to 32 processors.
 .. _CONFIGURE_SCHEDULER_STRONG_APA:
 
 CONFIGURE_SCHEDULER_STRONG_APA
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -679,6 +719,12 @@ support enabled.
 
 This scheduler algorithm is not correctly implemented.  Do not use it.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/scheduler-table-entries
 
 .. raw:: latex
@@ -690,7 +736,7 @@ This scheduler algorithm is not correctly implemented.  Do not use it.
 .. _CONFIGURE_SCHEDULER_TABLE_ENTRIES:
 
 CONFIGURE_SCHEDULER_TABLE_ENTRIES
----------------------------------
+*********************************
 
 .. rubric:: CONSTANT:
 
@@ -723,7 +769,7 @@ This is an advanced configuration option, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be a list of the following
+- The value of the configuration option shall be a list of the following
   macros:
 
   * ``RTEMS_SCHEDULER_TABLE_CBS( name, obj_name )``
@@ -751,7 +797,7 @@ The following constraints apply to this configuration option:
   recommended to define the scheduler object name through
   :ref:`InterfaceRtemsBuildName`.
 
-* Where the system was build with SMP support enabled, the table shall have one
+- Where the system was build with SMP support enabled, the table shall have one
   or more entries, otherwise it shall have exactly one entry.
 
 .. Generated from spec:/acfg/if/scheduler-user
@@ -765,7 +811,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_SCHEDULER_USER:
 
 CONFIGURE_SCHEDULER_USER
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -792,23 +838,29 @@ Think twice before you use it.
 
 RTEMS allows the application to provide its own task/thread scheduling
 algorithm. In order to do this, one shall define
-``CONFIGURE_SCHEDULER_USER`` to indicate the application provides its own
-scheduling algorithm. If ``CONFIGURE_SCHEDULER_USER`` is defined then the
+`CONFIGURE_SCHEDULER_USER` to indicate the application provides its own
+scheduling algorithm. If `CONFIGURE_SCHEDULER_USER` is defined then the
 following additional macros shall be defined:
 
-* ``CONFIGURE_SCHEDULER`` shall be defined to a static definition of
+* `CONFIGURE_SCHEDULER` shall be defined to a static definition of
   the scheduler data structures of the user scheduler.
 
-* ``CONFIGURE_SCHEDULER_TABLE_ENTRIES`` shall be defined to a scheduler
+* `CONFIGURE_SCHEDULER_TABLE_ENTRIES` shall be defined to a scheduler
   table entry initializer for the user scheduler.
 
-* ``CONFIGURE_SCHEDULER_USER_PER_THREAD`` shall be defined to the type of
+* `CONFIGURE_SCHEDULER_USER_PER_THREAD` shall be defined to the type of
   the per-thread information of the user scheduler.
 
 At this time, the mechanics and requirements for writing a new scheduler
 are evolving and not fully documented.  It is recommended that you look at
 the existing Deterministic Priority Scheduler in
-``cpukit/score/src/schedulerpriority*.c`` for guidance.  For guidance on
+`cpukit/score/src/schedulerpriority*.c` for guidance.  For guidance on
 the configuration macros, please examine
-``cpukit/include/rtems/confdefs/scheduler.h`` for how these are defined for
+`cpukit/include/rtems/confdefs/scheduler.h` for how these are defined for
 the Deterministic Priority Scheduler.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.

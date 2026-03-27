@@ -1,7 +1,7 @@
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. Copyright (C) 2016 Pavel Pisa
-.. Copyright (C) 2014, 2024 embedded brains GmbH & Co. KG
+.. Copyright (C) 2014, 2021 embedded brains GmbH & Co. KG
 .. Copyright (C) 2000, 2008 On-Line Applications Research Corporation (OAR)
 
 .. This file is part of the RTEMS quality process and was automatically
@@ -22,7 +22,7 @@
 .. _CacheManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Cache Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -39,7 +39,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsCacheFlushMultipleDataLines:
 
 rtems_cache_flush_multiple_data_lines()
----------------------------------------
+***************************************
 
 Flushes the data cache lines covering the memory area.
 
@@ -66,9 +66,9 @@ on the cache implementation this may mark the lines as invalid.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/invalidate-multiple-data-lines
 
@@ -81,7 +81,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheInvalidateMultipleDataLines:
 
 rtems_cache_invalidate_multiple_data_lines()
---------------------------------------------
+********************************************
 
 Invalidates the data cache lines covering the memory area.
 
@@ -118,9 +118,9 @@ On some systems, the cache lines may be flushed before they are invalidated.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/invalidate-multiple-instruction-lines
 
@@ -133,7 +133,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheInvalidateMultipleInstructionLines:
 
 rtems_cache_invalidate_multiple_instruction_lines()
----------------------------------------------------
+***************************************************
 
 Invalidates the instruction cache lines covering the memory area.
 
@@ -168,9 +168,9 @@ operation will invalidate the instruction cache lines on all processors.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/instruction-sync-after-code-change
 
@@ -183,7 +183,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheInstructionSyncAfterCodeChange:
 
 rtems_cache_instruction_sync_after_code_change()
-------------------------------------------------
+************************************************
 
 Ensures necessary synchronization required after code changes.
 
@@ -216,9 +216,9 @@ used by run time loader for example.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/get-maximal-line-size
 
@@ -231,7 +231,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheGetMaximalLineSize:
 
 rtems_cache_get_maximal_line_size()
------------------------------------
+***********************************
 
 Gets the maximal cache line size in bytes of all caches (data, instruction, or
 unified).
@@ -254,9 +254,9 @@ or unified).
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/get-data-line-size
 
@@ -269,7 +269,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheGetDataLineSize:
 
 rtems_cache_get_data_line_size()
---------------------------------
+********************************
 
 Gets the data cache line size in bytes.
 
@@ -291,9 +291,9 @@ maximum of the cache line sizes of all levels.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/get-instruction-line-size
 
@@ -306,7 +306,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheGetInstructionLineSize:
 
 rtems_cache_get_instruction_line_size()
----------------------------------------
+***************************************
 
 Gets the instruction cache line size in bytes.
 
@@ -328,9 +328,9 @@ is the maximum of the cache line sizes of all levels.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/get-data-size
 
@@ -343,7 +343,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheGetDataCacheSize:
 
 rtems_cache_get_data_cache_size()
----------------------------------
+*********************************
 
 Gets the data cache size in bytes for the cache level.
 
@@ -370,9 +370,9 @@ Returns the data cache size in bytes of the requested cache level.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/get-instruction-size
 
@@ -385,7 +385,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheGetInstructionCacheSize:
 
 rtems_cache_get_instruction_cache_size()
-----------------------------------------
+****************************************
 
 Gets the instruction cache size in bytes for the cache level.
 
@@ -412,9 +412,9 @@ Returns the instruction cache size in bytes of the requested cache level.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/flush-entire-data
 
@@ -427,7 +427,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheFlushEntireData:
 
 rtems_cache_flush_entire_data()
--------------------------------
+*******************************
 
 Flushes the entire data cache.
 
@@ -441,9 +441,9 @@ Flushes the entire data cache.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/invalidate-entire-data
 
@@ -456,7 +456,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheInvalidateEntireData:
 
 rtems_cache_invalidate_entire_data()
-------------------------------------
+************************************
 
 Invalidates the entire data cache.
 
@@ -470,9 +470,9 @@ Invalidates the entire data cache.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/invalidate-entire-instruction
 
@@ -485,7 +485,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheInvalidateEntireInstruction:
 
 rtems_cache_invalidate_entire_instruction()
--------------------------------------------
+*******************************************
 
 Invalidates the entire instruction cache.
 
@@ -499,9 +499,9 @@ Invalidates the entire instruction cache.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/enable-data
 
@@ -514,7 +514,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheEnableData:
 
 rtems_cache_enable_data()
--------------------------
+*************************
 
 Enables the data cache.
 
@@ -528,9 +528,9 @@ Enables the data cache.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/disable-data
 
@@ -543,7 +543,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheDisableData:
 
 rtems_cache_disable_data()
---------------------------
+**************************
 
 Disables the data cache.
 
@@ -553,23 +553,13 @@ Disables the data cache.
 
     void rtems_cache_disable_data( void );
 
-.. rubric:: NOTES:
-
-On some :term:`targets <target>` or configurations, calling this directive may
-cause a fatal error with a fatal source of :ref:`INTERNAL_ERROR_CORE
-<FatalErrorSources>` and fatal code of
-:ref:`INTERNAL_ERROR_CANNOT_DISABLE_DATA_CACHE <internal_errors>`.   The data
-cache may be necessary to provide :term:`atomic operations`. In SMP
-configurations, the data cache may be required to ensure data coherency.  See
-the BSP documentation in the *RTEMS User Manual* for more information.
-
 .. rubric:: CONSTRAINTS:
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/enable-instruction
 
@@ -582,7 +572,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheEnableInstruction:
 
 rtems_cache_enable_instruction()
---------------------------------
+********************************
 
 Enables the instruction cache.
 
@@ -596,9 +586,9 @@ Enables the instruction cache.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/disable-instruction
 
@@ -611,7 +601,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheDisableInstruction:
 
 rtems_cache_disable_instruction()
----------------------------------
+*********************************
 
 Disables the instruction cache.
 
@@ -625,9 +615,9 @@ Disables the instruction cache.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/cache/if/aligned-malloc
 
@@ -640,7 +630,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsCacheAlignedMalloc:
 
 rtems_cache_aligned_malloc()
-----------------------------
+****************************
 
 Allocates memory from the C Program Heap which begins at a cache line boundary.
 
@@ -667,9 +657,13 @@ cache line boundary.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.

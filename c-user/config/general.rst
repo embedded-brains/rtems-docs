@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-general
 
 General System Configuration
-============================
+############################
 
 This section describes general system configuration options.
 
@@ -36,7 +36,7 @@ This section describes general system configuration options.
 .. _CONFIGURE_DIRTY_MEMORY:
 
 CONFIGURE_DIRTY_MEMORY
-----------------------
+**********************
 
 .. rubric:: CONSTANT:
 
@@ -54,7 +54,7 @@ enabled.
 .. rubric:: DESCRIPTION:
 
 In case this configuration option is defined, then the memory areas used for
-the RTEMS Workspace and the C Program Heap are dirtied with a ``0xCF`` byte
+the RTEMS Workspace and the C Program Heap are dirtied with a `0xCF` byte
 pattern during system initialization.
 
 .. rubric:: NOTES:
@@ -67,6 +67,12 @@ memory is first dirtied and then zeroed.
 
 See also :ref:`CONFIGURE_MALLOC_DIRTY`.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/disable-bsp-settings
 
 .. raw:: latex
@@ -78,7 +84,7 @@ See also :ref:`CONFIGURE_MALLOC_DIRTY`.
 .. _CONFIGURE_DISABLE_BSP_SETTINGS:
 
 CONFIGURE_DISABLE_BSP_SETTINGS
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -127,7 +133,7 @@ the optional BSP provided settings.
 .. _CONFIGURE_DISABLE_NEWLIB_REENTRANCY:
 
 CONFIGURE_DISABLE_NEWLIB_REENTRANCY
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -149,10 +155,16 @@ support per thread is disabled and a global reentrancy structure is used.
 
 .. rubric:: NOTES:
 
-You can enable this option to reduce the size of the :term:`TCB`.  Use this
+You can enable this option to reduce the size of the {term}`TCB`.  Use this
 option with care, since it can lead to race conditions and undefined system
 behaviour.  For example, :c:macro:`errno` is no longer a thread-local
 variable if this option is enabled.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is mandatory for the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall define the configuration option.
 
 .. Generated from spec:/acfg/if/executive-ram-size
 
@@ -165,7 +177,7 @@ variable if this option is enabled.
 .. _CONFIGURE_EXECUTIVE_RAM_SIZE:
 
 CONFIGURE_EXECUTIVE_RAM_SIZE
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -195,12 +207,16 @@ what you are doing.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINTPTR_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
@@ -216,7 +232,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_EXTRA_TASK_STACKS:
 
 CONFIGURE_EXTRA_TASK_STACKS
----------------------------
+***************************
 
 .. rubric:: CONSTANT:
 
@@ -246,9 +262,13 @@ stacks larger then the minimum, then that memory is **not** accounted for by
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be small enough so that the task
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
@@ -264,7 +284,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_INIT:
 
 CONFIGURE_INIT
---------------
+**************
 
 .. rubric:: CONSTANT:
 
@@ -300,7 +320,7 @@ settings.
 .. _CONFIGURE_INITIAL_EXTENSIONS:
 
 CONFIGURE_INITIAL_EXTENSIONS
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -345,7 +365,7 @@ structures of type :ref:`InterfaceRtemsExtensionsTable`.
 .. _CONFIGURE_INTERRUPT_STACK_SIZE:
 
 CONFIGURE_INTERRUPT_STACK_SIZE
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -372,7 +392,7 @@ in bytes.
 
 There is one interrupt stack available for each configured processor
 (:ref:`CONFIGURE_MAXIMUM_PROCESSORS`).  The interrupt stack areas are
-statically allocated in a special linker section (``.rtemsstack.interrupt``).
+statically allocated in a special linker section (`.rtemsstack.interrupt`).
 The placement of this linker section is BSP-specific.
 
 Some BSPs use the interrupt stack as the initialization stack which is used
@@ -383,9 +403,6 @@ The interrupt stacks are covered by the stack checker, see
 :ref:`CONFIGURE_STACK_CHECKER_ENABLED`.  However, using a too small interrupt stack
 size may still result in undefined behaviour.
 
-The interrupt stack size may depend on the interrupt priority settings, see
-also :ref:`InterfaceRtemsInterruptSetPriority`.
-
 In releases before RTEMS 5.1 the default value was
 :ref:`CONFIGURE_MINIMUM_TASK_STACK_SIZE` instead of
 :c:macro:`CPU_STACK_MINIMUM_SIZE`.
@@ -394,15 +411,15 @@ In releases before RTEMS 5.1 the default value was
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to a
+- The value of the configuration option shall be greater than or equal to a
   BSP-specific and application-specific minimum value.
 
-* The value of the configuration option shall be small enough so that the
+- The value of the configuration option shall be small enough so that the
   interrupt stack area calculation carried out by ``<rtems/confdefs.h>`` does
   not overflow an integer of type `size_t
   <https://en.cppreference.com/w/c/types/size_t>`_.
 
-* The value of the configuration option shall be aligned according to
+- The value of the configuration option shall be aligned according to
   :c:macro:`CPU_INTERRUPT_STACK_ALIGNMENT`.
 
 .. Generated from spec:/acfg/if/malloc-dirty
@@ -416,7 +433,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MALLOC_DIRTY:
 
 CONFIGURE_MALLOC_DIRTY
-----------------------
+**********************
 
 .. rubric:: CONSTANT:
 
@@ -435,7 +452,7 @@ enabled.
 
 In case this configuration option is defined, then each memory area returned
 by C Program Heap allocator functions such as :c:func:`malloc` is dirtied
-with a ``0xCF`` byte pattern before it is handed over to the application.
+with a `0xCF` byte pattern before it is handed over to the application.
 
 .. rubric:: NOTES:
 
@@ -443,6 +460,12 @@ The dirtying performed by this option is carried out for each successful
 memory allocation from the C Program Heap in contrast to
 :ref:`CONFIGURE_DIRTY_MEMORY` which dirties the memory only once during the
 system initialization.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/max-file-descriptors
 
@@ -456,7 +479,7 @@ system initialization.
 .. _CONFIGURE_MAXIMUM_FILE_DESCRIPTORS:
 
 CONFIGURE_MAXIMUM_FILE_DESCRIPTORS
-----------------------------------
+**********************************
 
 .. rubric:: CONSTANT:
 
@@ -478,18 +501,23 @@ like objects that can be concurrently open.
 .. rubric:: NOTES:
 
 The default value of three file descriptors allows RTEMS to support standard
-input, output, and error I/O streams on :file:`/dev/console`.
+input, output, and error I/O streams on {file}`/dev/console`.
 
 .. rubric:: CONSTRAINTS:
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- A value of zero for the configuration option is mandatory for the
+  pre-qualified feature set of RTEMS.  Applications which are restricted to
+  only use interfaces of the pre-qualified feature set of RTEMS shall define
+  the configuration option to zero.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `SIZE_MAX <https://en.cppreference.com/w/c/types/limits>`_.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
@@ -504,7 +532,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_PROCESSORS:
 
 CONFIGURE_MAXIMUM_PROCESSORS
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -539,9 +567,9 @@ In all other configurations it has no effect.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to one.
+- The value of the configuration option shall be greater than or equal to one.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be less than or equal to
   :c:macro:`CPU_MAXIMUM_PROCESSORS`.
 
 .. Generated from spec:/acfg/if/max-thread-local-storage-size
@@ -555,7 +583,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_THREAD_LOCAL_STORAGE_SIZE:
 
 CONFIGURE_MAXIMUM_THREAD_LOCAL_STORAGE_SIZE
--------------------------------------------
+*******************************************
 
 .. rubric:: CONSTANT:
 
@@ -591,7 +619,7 @@ Use :c:func:`RTEMS_ALIGN_UP` and
 minimum alignment requirement of a thread-local storage area.
 
 The actual thread-local storage size is determined when the application
-executable is linked.  The ``rtems-exeinfo`` command line tool included in
+executable is linked.  The `rtems-exeinfo` command line tool included in
 the RTEMS Tools can be used to obtain the thread-local storage size and
 alignment of an application executable.
 
@@ -599,12 +627,12 @@ alignment of an application executable.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be less than or equal to
   `SIZE_MAX <https://en.cppreference.com/w/c/types/limits>`_.
 
-* The value of the configuration option shall be an integral multiple of
+- The value of the configuration option shall be an integral multiple of
   :c:macro:`RTEMS_TASK_STORAGE_ALIGNMENT`.
 
 .. Generated from spec:/acfg/if/max-thread-name-size
@@ -619,7 +647,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_THREAD_NAME_SIZE:
 
 CONFIGURE_MAXIMUM_THREAD_NAME_SIZE
-----------------------------------
+**********************************
 
 .. rubric:: CONSTANT:
 
@@ -636,7 +664,7 @@ The default value is 16.
 .. rubric:: DESCRIPTION:
 
 The value of this configuration option defines the maximum thread name size
-including the terminating ``NUL`` character.
+including the terminating `NUL` character.
 
 .. rubric:: NOTES:
 
@@ -652,12 +680,16 @@ This configuration option is available since RTEMS 5.1.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `SIZE_MAX <https://en.cppreference.com/w/c/types/limits>`_.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
@@ -672,7 +704,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MEMORY_OVERHEAD:
 
 CONFIGURE_MEMORY_OVERHEAD
--------------------------
+*************************
 
 .. rubric:: CONSTANT:
 
@@ -704,13 +736,17 @@ all message queue buffers or task stacks, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the RTEMS
+- The value of the configuration option shall be small enough so that the RTEMS
   Workspace size calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
@@ -729,7 +765,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MESSAGE_BUFFER_MEMORY:
 
 CONFIGURE_MESSAGE_BUFFER_MEMORY
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -756,57 +792,61 @@ queues can be created by the application.  The memory for the message
 buffers is configured by this option.  For each message queue you have to
 reserve some memory for the message buffers.  The size depends on the
 maximum number of pending messages and the maximum size of the messages of
-a message queue.  Use the ``CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE()`` macro
+a message queue.  Use the `CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE()` macro
 to specify the message buffer memory for each message queue and sum them up
-to define the value for ``CONFIGURE_MAXIMUM_MESSAGE_QUEUES``.
+to define the value for `CONFIGURE_MAXIMUM_MESSAGE_QUEUES`.
 
-The interface for the ``CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE()`` help
+The interface for the `CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE()` help
 macro is as follows:
 
-.. code-block:: c
+```c
+CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE( max_messages, max_msg_size )
+```
 
-    CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE( max_messages, max_msg_size )
-
-Where ``max_messages`` is the maximum number of pending messages and
-``max_msg_size`` is the maximum size in bytes of the messages of the
+Where `max_messages` is the maximum number of pending messages and
+`max_msg_size` is the maximum size in bytes of the messages of the
 corresponding message queue.  Both parameters shall be compile time
 constants.  Not using this help macro (e.g. just using
-``max_messages * max_msg_size``) may result in an underestimate of the
+`max_messages * max_msg_size`) may result in an underestimate of the
 RTEMS Workspace size.
 
 The following example illustrates how the
-``CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE()`` help macro can be used to assist in
+`CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE()` help macro can be used to assist in
 calculating the message buffer memory required.  In this example, there are
 two message queues used in this application.  The first message queue has a
 maximum of 24 pending messages with the message structure defined by the
-type ``one_message_type``.  The other message queue has a maximum of 500
+type `one_message_type`.  The other message queue has a maximum of 500
 pending messages with the message structure defined by the type
-``other_message_type``.
+`other_message_type`.
 
-.. code-block:: c
-
-    #define CONFIGURE_MESSAGE_BUFFER_MEMORY ( \
-        CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE( \
-          24, \
-          sizeof( one_message_type ) \
-        ) \
-        + CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE( \
-          500, \
-          sizeof( other_message_type ) \
-        ) \
-      )
+```c
+#define CONFIGURE_MESSAGE_BUFFER_MEMORY ( \
+    CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE( \
+      24, \
+      sizeof( one_message_type ) \
+    ) \
+    + CONFIGURE_MESSAGE_BUFFERS_FOR_QUEUE( \
+      500, \
+      sizeof( other_message_type ) \
+    ) \
+  )
+```
 
 .. rubric:: CONSTRAINTS:
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the RTEMS
+- The value of the configuration option shall be small enough so that the RTEMS
   Workspace size calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
@@ -824,7 +864,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MICROSECONDS_PER_TICK:
 
 CONFIGURE_MICROSECONDS_PER_TICK
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -870,13 +910,13 @@ of a clock tick quantum.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to a
+- The value of the configuration option shall be greater than or equal to a
   value defined by the :term:`Clock Driver`.
 
-* The value of the configuration option shall be less than or equal to a value
+- The value of the configuration option shall be less than or equal to a value
   defined by the :term:`Clock Driver`.
 
-* The resulting clock ticks per second should be an integer.
+- The resulting clock ticks per second should be an integer.
 
 .. Generated from spec:/acfg/if/min-task-stack-size
 
@@ -890,7 +930,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MINIMUM_TASK_STACK_SIZE:
 
 CONFIGURE_MINIMUM_TASK_STACK_SIZE
----------------------------------
+*********************************
 
 .. rubric:: CONSTANT:
 
@@ -929,19 +969,19 @@ size of POSIX threads.  This can be changed with the
 :ref:`CONFIGURE_MINIMUM_POSIX_THREAD_STACK_SIZE`
 configuration option.
 
-In releases before RTEMS 5.1 the ``CONFIGURE_MINIMUM_TASK_STACK_SIZE`` was
+In releases before RTEMS 5.1 the `CONFIGURE_MINIMUM_TASK_STACK_SIZE` was
 used to define the default value of :ref:`CONFIGURE_INTERRUPT_STACK_SIZE`.
 
 .. rubric:: CONSTRAINTS:
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be small enough so that the task
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option shall be greater than or equal to a
+- The value of the configuration option shall be greater than or equal to a
   BSP-specific and application-specific minimum value.
 
 .. Generated from spec:/acfg/if/stack-checker-enabled
@@ -955,7 +995,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_STACK_CHECKER_ENABLED:
 
 CONFIGURE_STACK_CHECKER_ENABLED
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -981,7 +1021,13 @@ The stack checker performs run-time stack bounds checking.  This increases
 the time required to create tasks as well as adding overhead to each context
 switch.
 
-In 4.9 and older, this configuration option was named ``STACK_CHECKER_ON``.
+In 4.9 and older, this configuration option was named `STACK_CHECKER_ON`.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/ticks-per-time-slice
 
@@ -995,7 +1041,7 @@ In 4.9 and older, this configuration option was named ``STACK_CHECKER_ON``.
 .. _CONFIGURE_TICKS_PER_TIMESLICE:
 
 CONFIGURE_TICKS_PER_TIMESLICE
------------------------------
+*****************************
 
 .. rubric:: CONSTANT:
 
@@ -1023,9 +1069,9 @@ configured, see :ref:`CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER`.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to one.
+- The value of the configuration option shall be greater than or equal to one.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/unified-work-areas
@@ -1043,7 +1089,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_UNIFIED_WORK_AREAS:
 
 CONFIGURE_UNIFIED_WORK_AREAS
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -1075,6 +1121,12 @@ In high memory environments, this is desirable when you want to use the
 until you run out of all available memory rather then just until you run out
 of RTEMS Workspace.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/unlimited-allocation-size
 
 .. raw:: latex
@@ -1086,7 +1138,7 @@ of RTEMS Workspace.
 .. _CONFIGURE_UNLIMITED_ALLOCATION_SIZE:
 
 CONFIGURE_UNLIMITED_ALLOCATION_SIZE
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -1105,7 +1157,7 @@ The default value is 8.
 If :ref:`CONFIGURE_UNLIMITED_OBJECTS` is defined, then the value of this
 configuration option defines the default objects maximum of all object
 classes supporting :ref:`ConfigUnlimitedObjects` to
-``rtems_resource_unlimited( CONFIGURE_UNLIMITED_ALLOCATION_SIZE )``.
+`rtems_resource_unlimited( CONFIGURE_UNLIMITED_ALLOCATION_SIZE )`.
 
 .. rubric:: NOTES:
 
@@ -1117,8 +1169,14 @@ the :ref:`InterfaceRtemsResourceUnlimited` macro.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall meet the constraints of all object
-classes to which it is applied.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall meet the constraints of all
+  object classes to which it is applied.
 
 .. Generated from spec:/acfg/if/unlimited-objects
 
@@ -1131,7 +1189,7 @@ classes to which it is applied.
 .. _CONFIGURE_UNLIMITED_OBJECTS:
 
 CONFIGURE_UNLIMITED_OBJECTS
----------------------------
+***************************
 
 .. rubric:: CONSTANT:
 
@@ -1162,6 +1220,12 @@ object class by the user.
 
 See also :ref:`CONFIGURE_UNLIMITED_ALLOCATION_SIZE`.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/verbose-system-init
 
 .. raw:: latex
@@ -1173,7 +1237,7 @@ See also :ref:`CONFIGURE_UNLIMITED_ALLOCATION_SIZE`.
 .. _CONFIGURE_VERBOSE_SYSTEM_INITIALIZATION:
 
 CONFIGURE_VERBOSE_SYSTEM_INITIALIZATION
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -1198,6 +1262,12 @@ is verbose.
 You may use this feature to debug system initialization issues.  The
 :ref:`InterfacePrintk` function is used to print the information.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/zero-workspace-automatically
 
 .. raw:: latex
@@ -1213,7 +1283,7 @@ You may use this feature to debug system initialization issues.  The
 .. _CONFIGURE_ZERO_WORKSPACE_AUTOMATICALLY:
 
 CONFIGURE_ZERO_WORKSPACE_AUTOMATICALLY
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -1231,7 +1301,7 @@ enabled.
 .. rubric:: DESCRIPTION:
 
 In case this configuration option is defined, then the memory areas used for
-the RTEMS Workspace and the C Program Heap are zeroed with a ``0x00`` byte
+the RTEMS Workspace and the C Program Heap are zeroed with a `0x00` byte
 pattern during system initialization.
 
 .. rubric:: NOTES:
@@ -1240,3 +1310,9 @@ Zeroing memory can add significantly to the system initialization time. It is
 not necessary for RTEMS but is often assumed by support libraries.  In case
 :ref:`CONFIGURE_DIRTY_MEMORY` is also defined, then the memory is first
 dirtied and then zeroed.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.

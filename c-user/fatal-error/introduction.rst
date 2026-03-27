@@ -23,7 +23,7 @@
 .. _FatalErrorManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/fatal/if/fatal
@@ -39,19 +39,19 @@ sources of system termination (for example after :c:func:`exit`).  Fatal errors
 are identified by the fatal source and code pair. The directives provided by
 the Fatal Error Manager are:
 
-* :ref:`InterfaceRtemsFatal` - Invokes the fatal error handler.
+- :ref:`InterfaceRtemsFatal` - Invokes the fatal error handler.
 
-* :ref:`InterfaceRtemsPanic` - Prints the message and invokes the fatal error
+- :ref:`InterfaceRtemsPanic` - Prints the message and invokes the fatal error
   handler.
 
-* :ref:`InterfaceRtemsShutdownExecutive` - Invokes the fatal error handler.
+- :ref:`InterfaceRtemsShutdownExecutive` - Invokes the fatal error handler.
 
-* :ref:`InterfaceRtemsExceptionFramePrint` - Prints the exception frame.
+- :ref:`InterfaceRtemsExceptionFramePrint` - Prints the exception frame.
 
-* :ref:`InterfaceRtemsFatalSourceText` - Returns a descriptive text for the
+- :ref:`InterfaceRtemsFatalSourceText` - Returns a descriptive text for the
   fatal source.
 
-* :ref:`InterfaceRtemsInternalErrorText` - Returns a descriptive text for the
+- :ref:`InterfaceRtemsInternalErrorText` - Returns a descriptive text for the
   internal error code.
 
-* :ref:`InterfaceRtemsFatalErrorOccurred` - Invokes the fatal error handler.
+- :ref:`InterfaceRtemsFatalErrorOccurred` - Invokes the fatal error handler.

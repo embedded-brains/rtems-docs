@@ -23,7 +23,7 @@
 .. _MessageManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/message/if/create
@@ -41,31 +41,31 @@ Introduction
 The Message Manager provides communication and synchronization capabilities
 using RTEMS message queues. The directives provided by the Message Manager are:
 
-* :ref:`InterfaceRtemsMessageQueueCreate` - Creates a message queue.
+- :ref:`InterfaceRtemsMessageQueueCreate` - Creates a message queue.
 
-* :ref:`InterfaceRtemsMessageQueueConstruct` - Constructs a message queue from
+- :ref:`InterfaceRtemsMessageQueueConstruct` - Constructs a message queue from
   the specified the message queue configuration.
 
-* :ref:`InterfaceRtemsMessageQueueIdent` - Identifies a message queue by the
+- :ref:`InterfaceRtemsMessageQueueIdent` - Identifies a message queue by the
   object name.
 
-* :ref:`InterfaceRtemsMessageQueueDelete` - Deletes the message queue.
+- :ref:`InterfaceRtemsMessageQueueDelete` - Deletes the message queue.
 
-* :ref:`InterfaceRtemsMessageQueueSend` - Puts the message at the rear of the
+- :ref:`InterfaceRtemsMessageQueueSend` - Puts the message at the rear of the
   queue.
 
-* :ref:`InterfaceRtemsMessageQueueUrgent` - Puts the message at the front of
+- :ref:`InterfaceRtemsMessageQueueUrgent` - Puts the message at the front of
   the queue.
 
-* :ref:`InterfaceRtemsMessageQueueBroadcast` - Broadcasts the messages to the
+- :ref:`InterfaceRtemsMessageQueueBroadcast` - Broadcasts the messages to the
   tasks waiting at the queue.
 
-* :ref:`InterfaceRtemsMessageQueueReceive` - Receives a message from the queue.
+- :ref:`InterfaceRtemsMessageQueueReceive` - Receives a message from the queue.
 
-* :ref:`InterfaceRtemsMessageQueueGetNumberPending` - Gets the number of
+- :ref:`InterfaceRtemsMessageQueueGetNumberPending` - Gets the number of
   messages pending on the queue.
 
-* :ref:`InterfaceRtemsMessageQueueFlush` - Flushes all messages on the queue.
+- :ref:`InterfaceRtemsMessageQueueFlush` - Flushes all messages on the queue.
 
-* :ref:`InterfaceRTEMSMESSAGEQUEUEBUFFER` - Defines a structure which can be
+- :ref:`InterfaceRTEMSMESSAGEQUEUEBUFFER` - Defines a structure which can be
   used as a message queue buffer for messages of the specified maximum size.

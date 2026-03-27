@@ -1,7 +1,7 @@
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
-.. Copyright (C) 1988, 2023 On-Line Applications Research Corporation (OAR)
+.. Copyright (C) 1988, 2008 On-Line Applications Research Corporation (OAR)
 
 .. This file is part of the RTEMS quality process and was automatically
 .. generated.  If you find something that needs to be fixed or
@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-filesystem
 
 Filesystem Configuration
-========================
+########################
 
 This section describes configuration options related to filesytems.
 By default, the In-Memory Filesystem (IMFS) is used as the base filesystem (also
@@ -76,7 +76,7 @@ configuration options:
 .. _CONFIGURE_APPLICATION_DISABLE_FILESYSTEM:
 
 CONFIGURE_APPLICATION_DISABLE_FILESYSTEM
-----------------------------------------
+****************************************
 
 .. rubric:: CONSTANT:
 
@@ -103,6 +103,12 @@ Filesystems shall be initialized to support file descriptor based device
 drivers and basic input/output functions such as :c:func:`printf`.
 Filesystems can be disabled to reduce the memory footprint of an application.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is mandatory for the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall define the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-all
 
 .. raw:: latex
@@ -114,7 +120,7 @@ Filesystems can be disabled to reduce the memory footprint of an application.
 .. _CONFIGURE_FILESYSTEM_ALL:
 
 CONFIGURE_FILESYSTEM_ALL
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -148,6 +154,12 @@ configuration options will be defined as well
 
 * :ref:`CONFIGURE_FILESYSTEM_TFTPFS`.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-dosfs
 
 .. raw:: latex
@@ -159,7 +171,7 @@ configuration options will be defined as well
 .. _CONFIGURE_FILESYSTEM_DOSFS:
 
 CONFIGURE_FILESYSTEM_DOSFS
---------------------------
+**************************
 
 .. rubric:: CONSTANT:
 
@@ -185,6 +197,12 @@ application.
 This filesystem requires a Block Device Cache configuration, see
 :ref:`CONFIGURE_APPLICATION_NEEDS_LIBBLOCK`.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-ftpfs
 
 .. raw:: latex
@@ -196,7 +214,7 @@ This filesystem requires a Block Device Cache configuration, see
 .. _CONFIGURE_FILESYSTEM_FTPFS:
 
 CONFIGURE_FILESYSTEM_FTPFS
---------------------------
+**************************
 
 .. rubric:: CONSTANT:
 
@@ -217,6 +235,12 @@ In case this configuration option is defined, then the FTP filesystem (FTP
 client) is registered, so that instances of this filesystem
 can be mounted by the application.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-imfs
 
 .. raw:: latex
@@ -228,7 +252,7 @@ can be mounted by the application.
 .. _CONFIGURE_FILESYSTEM_IMFS:
 
 CONFIGURE_FILESYSTEM_IMFS
--------------------------
+*************************
 
 .. rubric:: CONSTANT:
 
@@ -255,6 +279,12 @@ Applications will rarely need this configuration option.  This configuration
 option is intended for test programs.  You do not need to define this
 configuration option for the base filesystem (also known as root filesystem).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-jffs2
 
 .. raw:: latex
@@ -266,7 +296,7 @@ configuration option for the base filesystem (also known as root filesystem).
 .. _CONFIGURE_FILESYSTEM_JFFS2:
 
 CONFIGURE_FILESYSTEM_JFFS2
---------------------------
+**************************
 
 .. rubric:: CONSTANT:
 
@@ -287,6 +317,12 @@ In case this configuration option is defined, then the JFFS2 filesystem
 is registered, so that instances of this filesystem can be mounted by the
 application.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-nfs
 
 .. raw:: latex
@@ -298,7 +334,7 @@ application.
 .. _CONFIGURE_FILESYSTEM_NFS:
 
 CONFIGURE_FILESYSTEM_NFS
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -319,6 +355,12 @@ In case this configuration option is defined, then the Network Filesystem
 (NFS) client is registered, so that instances of this filesystem can be
 mounted by the application.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-rfs
 
 .. raw:: latex
@@ -330,7 +372,7 @@ mounted by the application.
 .. _CONFIGURE_FILESYSTEM_RFS:
 
 CONFIGURE_FILESYSTEM_RFS
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -356,6 +398,12 @@ application.
 This filesystem requires a Block Device Cache configuration, see
 :ref:`CONFIGURE_APPLICATION_NEEDS_LIBBLOCK`.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/filesystem-tftpfs
 
 .. raw:: latex
@@ -367,7 +415,7 @@ This filesystem requires a Block Device Cache configuration, see
 .. _CONFIGURE_FILESYSTEM_TFTPFS:
 
 CONFIGURE_FILESYSTEM_TFTPFS
----------------------------
+***************************
 
 .. rubric:: CONSTANT:
 
@@ -388,6 +436,12 @@ In case this configuration option is defined, then the TFTP filesystem (TFTP
 client) is registered, so that instances of this filesystem can be mounted by
 the application.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-chmod
 
 .. raw:: latex
@@ -399,7 +453,7 @@ the application.
 .. _CONFIGURE_IMFS_DISABLE_CHMOD:
 
 CONFIGURE_IMFS_DISABLE_CHMOD
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -419,6 +473,12 @@ changing the mode of files.
 In case this configuration option is defined, then the root IMFS does not
 support changing the mode of files (no support for :c:func:`chmod`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-chown
 
 .. raw:: latex
@@ -430,7 +490,7 @@ support changing the mode of files (no support for :c:func:`chmod`).
 .. _CONFIGURE_IMFS_DISABLE_CHOWN:
 
 CONFIGURE_IMFS_DISABLE_CHOWN
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -450,6 +510,12 @@ changing the ownership of files.
 In case this configuration option is defined, then the root IMFS does not
 support changing the ownership of files (no support for :c:func:`chown`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-link
 
 .. raw:: latex
@@ -461,7 +527,7 @@ support changing the ownership of files (no support for :c:func:`chown`).
 .. _CONFIGURE_IMFS_DISABLE_LINK:
 
 CONFIGURE_IMFS_DISABLE_LINK
----------------------------
+***************************
 
 .. rubric:: CONSTANT:
 
@@ -481,6 +547,12 @@ links.
 In case this configuration option is defined, then the root IMFS does not
 support hard links (no support for :c:func:`link`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-mknod
 
 .. raw:: latex
@@ -492,7 +564,7 @@ support hard links (no support for :c:func:`link`).
 .. _CONFIGURE_IMFS_DISABLE_MKNOD:
 
 CONFIGURE_IMFS_DISABLE_MKNOD
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -512,6 +584,12 @@ files.
 In case this configuration option is defined, then the root IMFS does not
 support making files (no support for :c:func:`mknod`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-mknod-device
 
 .. raw:: latex
@@ -523,7 +601,7 @@ support making files (no support for :c:func:`mknod`).
 .. _CONFIGURE_IMFS_DISABLE_MKNOD_DEVICE:
 
 CONFIGURE_IMFS_DISABLE_MKNOD_DEVICE
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -543,6 +621,12 @@ device files.
 In case this configuration option is defined, then the root IMFS does not
 support making device files.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-mknod-file
 
 .. raw:: latex
@@ -554,7 +638,7 @@ support making device files.
 .. _CONFIGURE_IMFS_DISABLE_MKNOD_FILE:
 
 CONFIGURE_IMFS_DISABLE_MKNOD_FILE
----------------------------------
+*********************************
 
 .. rubric:: CONSTANT:
 
@@ -574,6 +658,12 @@ regular files.
 In case this configuration option is defined, then the root IMFS does not
 support making regular files.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-mount
 
 .. raw:: latex
@@ -585,7 +675,7 @@ support making regular files.
 .. _CONFIGURE_IMFS_DISABLE_MOUNT:
 
 CONFIGURE_IMFS_DISABLE_MOUNT
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -606,6 +696,12 @@ In case this configuration option is defined, then the root IMFS does not
 support mounting other filesystems (no support for
 :c:func:`mount`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-readdir
 
 .. raw:: latex
@@ -617,7 +713,7 @@ support mounting other filesystems (no support for
 .. _CONFIGURE_IMFS_DISABLE_READDIR:
 
 CONFIGURE_IMFS_DISABLE_READDIR
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -638,6 +734,12 @@ In case this configuration option is defined, then the root IMFS does not
 support reading directories (no support for :c:func:`readdir`).  It is
 still possible to open files in a directory.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-readlink
 
 .. raw:: latex
@@ -649,7 +751,7 @@ still possible to open files in a directory.
 .. _CONFIGURE_IMFS_DISABLE_READLINK:
 
 CONFIGURE_IMFS_DISABLE_READLINK
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -669,6 +771,12 @@ reading symbolic links.
 In case this configuration option is defined, then the root IMFS does not
 support reading symbolic links (no support for :c:func:`readlink`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-rename
 
 .. raw:: latex
@@ -680,7 +788,7 @@ support reading symbolic links (no support for :c:func:`readlink`).
 .. _CONFIGURE_IMFS_DISABLE_RENAME:
 
 CONFIGURE_IMFS_DISABLE_RENAME
------------------------------
+*****************************
 
 .. rubric:: CONSTANT:
 
@@ -700,6 +808,12 @@ renaming files.
 In case this configuration option is defined, then the root IMFS does not
 support renaming files (no support for :c:func:`rename`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-rmnod
 
 .. raw:: latex
@@ -711,7 +825,7 @@ support renaming files (no support for :c:func:`rename`).
 .. _CONFIGURE_IMFS_DISABLE_RMNOD:
 
 CONFIGURE_IMFS_DISABLE_RMNOD
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -731,6 +845,12 @@ removing files.
 In case this configuration option is defined, then the root IMFS does not
 support removing files (no support for :c:func:`rmnod`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-symlink
 
 .. raw:: latex
@@ -742,7 +862,7 @@ support removing files (no support for :c:func:`rmnod`).
 .. _CONFIGURE_IMFS_DISABLE_SYMLINK:
 
 CONFIGURE_IMFS_DISABLE_SYMLINK
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -762,6 +882,12 @@ creating symbolic links.
 In case this configuration option is defined, then the root IMFS does not
 support creating symbolic links (no support for :c:func:`symlink`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-unmount
 
 .. raw:: latex
@@ -773,7 +899,7 @@ support creating symbolic links (no support for :c:func:`symlink`).
 .. _CONFIGURE_IMFS_DISABLE_UNMOUNT:
 
 CONFIGURE_IMFS_DISABLE_UNMOUNT
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -794,6 +920,12 @@ In case this configuration option is defined, then the root IMFS does not
 support unmounting other filesystems (no support for
 :c:func:`unmount`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-disable-utime
 
 .. raw:: latex
@@ -805,7 +937,7 @@ support unmounting other filesystems (no support for
 .. _CONFIGURE_IMFS_DISABLE_UTIME:
 
 CONFIGURE_IMFS_DISABLE_UTIME
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -825,6 +957,12 @@ changing file times.
 In case this configuration option is defined, then the root IMFS does not
 support changing file times (no support for :c:func:`utime`).
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-enable-mkfifo
 
 .. raw:: latex
@@ -836,7 +974,7 @@ support changing file times (no support for :c:func:`utime`).
 .. _CONFIGURE_IMFS_ENABLE_MKFIFO:
 
 CONFIGURE_IMFS_ENABLE_MKFIFO
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -856,6 +994,12 @@ support making FIFOs (no support for :c:func:`mkfifo`).
 In case this configuration option is defined, then the root IMFS supports
 making FIFOs.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/imfs-memfile-bytes-per-block
 
 .. raw:: latex
@@ -867,7 +1011,7 @@ making FIFOs.
 .. _CONFIGURE_IMFS_MEMFILE_BYTES_PER_BLOCK:
 
 CONFIGURE_IMFS_MEMFILE_BYTES_PER_BLOCK
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -916,43 +1060,14 @@ based on the configured block size:
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be equal to 16, 32, 64, 128, 256,
-or 512.
+The following constraints apply to this configuration option:
 
-.. Generated from spec:/acfg/if/jffs2-delayed-write-task-priority
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-.. raw:: latex
-
-    \clearpage
-
-.. index:: CONFIGURE_JFFS2_DELAYED_WRITE_TASK_PRIORITY
-
-.. _CONFIGURE_JFFS2_DELAYED_WRITE_TASK_PRIORITY:
-
-CONFIGURE_JFFS2_DELAYED_WRITE_TASK_PRIORITY
--------------------------------------------
-
-.. rubric:: CONSTANT:
-
-``CONFIGURE_JFFS2_DELAYED_WRITE_TASK_PRIORITY``
-
-.. rubric:: OPTION TYPE:
-
-This configuration option is an integer define.
-
-.. rubric:: DEFAULT VALUE:
-
-The default value is 15.
-
-.. rubric:: DESCRIPTION:
-
-The value of this configuration option defines the JFFS2 delayed write task priority.
-
-.. rubric:: CONSTRAINTS:
-
-The value of the configuration option shall be a valid Classic API task
-priority.  The set of valid task priorities depends on the scheduler
-configuration.
+- The value of the configuration option shall be equal to 16, 32, 64, 128, 256,
+  or 512.
 
 .. Generated from spec:/acfg/if/use-devfs-as-base-filesystem
 
@@ -965,7 +1080,7 @@ configuration.
 .. _CONFIGURE_USE_DEVFS_AS_BASE_FILESYSTEM:
 
 CONFIGURE_USE_DEVFS_AS_BASE_FILESYSTEM
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -1021,6 +1136,12 @@ This configuration of the IMFS is basically a device-only filesystem.  It is
 comparable in functionality to the pseudo-filesystem name space provided
 before RTEMS release 4.5.0.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/use-miniimfs-as-base-filesystem
 
 .. raw:: latex
@@ -1032,7 +1153,7 @@ before RTEMS release 4.5.0.
 .. _CONFIGURE_USE_MINIIMFS_AS_BASE_FILESYSTEM:
 
 CONFIGURE_USE_MINIIMFS_AS_BASE_FILESYSTEM
------------------------------------------
+*****************************************
 
 .. rubric:: CONSTANT:
 
@@ -1072,3 +1193,9 @@ configuration options will be defined as well
 * :ref:`CONFIGURE_IMFS_DISABLE_UTIME`, and
 
 * :ref:`CONFIGURE_IMFS_DISABLE_UNMOUNT`.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.

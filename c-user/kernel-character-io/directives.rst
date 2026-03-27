@@ -21,7 +21,7 @@
 .. _KernelCharacterIOSupportDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Kernel Character I/O Support. A
 subsection is dedicated to each of this manager's directives and lists the
@@ -39,7 +39,7 @@ directive.
 .. _InterfaceRtemsPutc:
 
 rtems_putc()
-------------
+************
 
 Outputs the character to the kernel character output device.
 
@@ -59,7 +59,7 @@ Outputs the character to the kernel character output device.
 The directive outputs the character specified by ``c`` to the kernel character
 output device using the polled character output implementation provided by
 BSP_output_char.  The directive performs a character translation from ``NL`` to
-``CR`` followed by ``NR``.
+``CR`` followed by `NR`.
 
 If the kernel character output device is concurrently accessed, then
 interleaved output may occur.
@@ -68,9 +68,9 @@ interleaved output may occur.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/io/if/put-char
 
@@ -83,7 +83,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsPutChar:
 
 rtems_put_char()
-----------------
+****************
 
 Puts the character using :ref:`InterfaceRtemsPutc`
 
@@ -109,9 +109,9 @@ The directive is provided to support the RTEMS Testing Framework.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/io/if/putk
 
@@ -124,7 +124,7 @@ The following constraints apply to this directive:
 .. _InterfacePutk:
 
 putk()
-------
+******
 
 Outputs the characters of the string and a newline character to the kernel
 character output device.
@@ -148,7 +148,7 @@ Returns the number of characters output to the kernel character output device.
 
 The directive may be used to print debug and test information.  It uses
 :ref:`InterfaceRtemsPutc` to output the characters.  This directive performs a
-character translation from ``NL`` to ``CR`` followed by ``NR``.
+character translation from ``NL`` to ``CR`` followed by `NR`.
 
 If the kernel character output device is concurrently accessed, then
 interleaved output may occur.
@@ -157,9 +157,13 @@ interleaved output may occur.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/io/if/printk
 
@@ -172,7 +176,7 @@ The following constraints apply to this directive:
 .. _InterfacePrintk:
 
 printk()
---------
+********
 
 Outputs the characters defined by the format string and the arguments to the
 kernel character output device.
@@ -200,7 +204,7 @@ Returns the number of characters output to the kernel character output device.
 
 The directive may be used to print debug and test information.  It uses
 :ref:`InterfaceRtemsPutc` to output the characters.  This directive performs a
-character translation from ``NL`` to ``CR`` followed by ``NR``.
+character translation from ``NL`` to ``CR`` followed by `NR`.
 
 If the kernel character output device is concurrently accessed, then
 interleaved output may occur.
@@ -209,11 +213,15 @@ interleaved output may occur.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* Formatting of floating point numbers is not supported.
+- The directive will not cause the calling task to be preempted.
+
+- Formatting of floating point numbers is not supported.
 
 .. Generated from spec:/rtems/io/if/vprintk
 
@@ -226,7 +234,7 @@ The following constraints apply to this directive:
 .. _InterfaceVprintk:
 
 vprintk()
----------
+*********
 
 Outputs the characters defined by the format string and the variable argument
 list to the kernel character output device.
@@ -253,7 +261,7 @@ Returns the number of characters output to the kernel character output device.
 
 The directive may be used to print debug and test information.  It uses
 :ref:`InterfaceRtemsPutc` to output the characters.  This directive performs a
-character translation from ``NL`` to ``CR`` followed by ``NR``.
+character translation from ``NL`` to ``CR`` followed by `NR`.
 
 If the kernel character output device is concurrently accessed, then
 interleaved output may occur.
@@ -262,11 +270,15 @@ interleaved output may occur.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* Formatting of floating point numbers is not supported.
+- The directive will not cause the calling task to be preempted.
+
+- Formatting of floating point numbers is not supported.
 
 .. Generated from spec:/rtems/io/if/printk-printer
 
@@ -279,7 +291,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsPrintkPrinter:
 
 rtems_printk_printer()
-----------------------
+**********************
 
 Outputs the characters defined by the format string and the variable argument
 list to the kernel character output device.
@@ -309,7 +321,7 @@ Returns the number of characters output to the kernel character output device.
 
 The directive may be used to print debug and test information.  It uses
 :ref:`InterfaceRtemsPutc` to output the characters.  This directive performs a
-character translation from ``NL`` to ``CR`` followed by ``NR``.
+character translation from ``NL`` to ``CR`` followed by `NR`.
 
 If the kernel character output device is concurrently accessed, then
 interleaved output may occur.
@@ -318,11 +330,15 @@ interleaved output may occur.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* Formatting of floating point numbers is not supported.
+- The directive will not cause the calling task to be preempted.
+
+- Formatting of floating point numbers is not supported.
 
 .. Generated from spec:/rtems/io/if/getchark
 
@@ -335,7 +351,7 @@ The following constraints apply to this directive:
 .. _InterfaceGetchark:
 
 getchark()
-----------
+**********
 
 Tries to dequeue a character from the kernel character input device.
 
@@ -367,6 +383,6 @@ device as an unsigned character value.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.

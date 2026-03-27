@@ -21,7 +21,7 @@
 .. _TimerManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Timer Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -39,7 +39,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsTimerCreate:
 
 rtems_timer_create()
---------------------
+********************
 
 Creates a timer.
 
@@ -95,17 +95,17 @@ the local TMCB free pool and initializes it.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The number of timers available to the application is configured through the
+- The number of timers available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_TIMERS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
@@ -121,7 +121,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerIdent:
 
 rtems_timer_ident()
--------------------
+*******************
 
 Identifies a timer by the object name.
 
@@ -177,9 +177,9 @@ timer.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/timer/if/cancel
 
@@ -193,7 +193,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerCancel:
 
 rtems_timer_cancel()
---------------------
+********************
 
 Cancels the timer.
 
@@ -228,13 +228,13 @@ reinitiated by the next invocation of :ref:`InterfaceRtemsTimerReset`,
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/timer/if/delete
 
@@ -248,7 +248,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerDelete:
 
 rtems_timer_delete()
---------------------
+********************
 
 Deletes the timer.
 
@@ -284,17 +284,17 @@ The :term:`TMCB` for the deleted timer is reclaimed by RTEMS.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The calling task does not have to be the task that created the object.  Any
+- The calling task does not have to be the task that created the object.  Any
   local task that knows the object identifier can delete the object.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may free memory to the RTEMS Workspace.
 
 .. Generated from spec:/rtems/timer/if/fire-after
@@ -309,7 +309,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerFireAfter:
 
 rtems_timer_fire_after()
-------------------------
+************************
 
 Fires the timer after the interval.
 
@@ -366,13 +366,13 @@ invoked with the argument ``user_data`` in the context of the clock tick
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/timer/if/fire-when
 
@@ -386,7 +386,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerFireWhen:
 
 rtems_timer_fire_when()
------------------------
+***********************
 
 Fires the timer at the time of day.
 
@@ -449,13 +449,13 @@ argument ``user_data`` in the context of the clock tick :term:`ISR`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/timer/if/initiate-server
 
@@ -469,7 +469,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerInitiateServer:
 
 rtems_timer_initiate_server()
------------------------------
+*****************************
 
 Initiates the Timer Server.
 
@@ -533,17 +533,17 @@ directive and must be accounted for when configuring the system.
 
 The following constraints apply to this directive:
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The number of timers available to the application is configured through the
+- The number of timers available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_TIMERS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
@@ -559,7 +559,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerServerFireAfter:
 
 rtems_timer_server_fire_after()
--------------------------------
+*******************************
 
 Fires the timer after the interval using the Timer Server.
 
@@ -619,13 +619,13 @@ task.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/timer/if/server-fire-when
 
@@ -639,7 +639,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerServerFireWhen:
 
 rtems_timer_server_fire_when()
-------------------------------
+******************************
 
 Fires the timer at the time of day using the Timer Server.
 
@@ -705,13 +705,13 @@ argument ``user_data`` in the context of the Timer Server task.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/timer/if/reset
 
@@ -725,7 +725,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerReset:
 
 rtems_timer_reset()
--------------------
+*******************
 
 Resets the timer.
 
@@ -773,13 +773,13 @@ its previous timer service routine and interval.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/timer/if/get-information
 
@@ -792,7 +792,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTimerGetInformation:
 
 rtems_timer_get_information()
------------------------------
+*****************************
 
 Gets information about the timer.
 
@@ -835,10 +835,14 @@ This directive returns information about the timer.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within task context.
+
+- The directive will not cause the calling task to be preempted.

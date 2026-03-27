@@ -22,7 +22,7 @@
 .. _RateMonotonicManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Rate-Monotonic Manager. A subsection
 is dedicated to each of this manager's directives and lists the calling
@@ -40,7 +40,7 @@ sequence, parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsRateMonotonicCreate:
 
 rtems_rate_monotonic_create()
------------------------------
+*****************************
 
 Creates a period.
 
@@ -92,17 +92,17 @@ the local PCB free pool and initializes it.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The number of periods available to the application is configured through the
+- The number of periods available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_PERIODS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
@@ -117,7 +117,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicIdent:
 
 rtems_rate_monotonic_ident()
-----------------------------
+****************************
 
 Identifies a period by the object name.
 
@@ -173,9 +173,9 @@ access the period.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/ratemon/if/cancel
 
@@ -189,7 +189,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicCancel:
 
 rtems_rate_monotonic_cancel()
------------------------------
+*****************************
 
 Cancels the period.
 
@@ -226,11 +226,11 @@ period may be reinitiated by the next invocation of
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive may be used exclusively by the task which created the
+- The directive may be used exclusively by the task which created the
   associated object.
 
 .. Generated from spec:/rtems/ratemon/if/delete
@@ -245,7 +245,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicDelete:
 
 rtems_rate_monotonic_delete()
------------------------------
+*****************************
 
 Deletes the period.
 
@@ -281,17 +281,17 @@ The :term:`PCB` for the deleted period is reclaimed by RTEMS.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The calling task does not have to be the task that created the object.  Any
+- The calling task does not have to be the task that created the object.  Any
   local task that knows the object identifier can delete the object.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may free memory to the RTEMS Workspace.
 
 .. Generated from spec:/rtems/ratemon/if/period
@@ -308,7 +308,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicPeriod:
 
 rtems_rate_monotonic_period()
------------------------------
+*****************************
 
 Concludes the current period and start the next period, or gets the period
 status.
@@ -375,9 +375,9 @@ and statistics.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may be used exclusively by the task which created the
+- The directive may be used exclusively by the task which created the
   associated object.
 
 .. Generated from spec:/rtems/ratemon/if/get-status
@@ -393,7 +393,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicGetStatus:
 
 rtems_rate_monotonic_get_status()
----------------------------------
+*********************************
 
 Gets the detailed status of the period.
 
@@ -457,11 +457,11 @@ members of the period status object referenced by ``status``:
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/ratemon/if/get-statistics
 
@@ -476,7 +476,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicGetStatistics:
 
 rtems_rate_monotonic_get_statistics()
--------------------------------------
+*************************************
 
 Gets the statistics of the period.
 
@@ -545,11 +545,15 @@ period statistics object referenced by ``status``:
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within interrupt context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/ratemon/if/reset-statistics
 
@@ -563,7 +567,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicResetStatistics:
 
 rtems_rate_monotonic_reset_statistics()
----------------------------------------
+***************************************
 
 Resets the statistics of the period.
 
@@ -596,11 +600,15 @@ This directive resets the statistics of the rate monotonic period specified by
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within interrupt context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/ratemon/if/reset-all-statistics
 
@@ -614,7 +622,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicResetAllStatistics:
 
 rtems_rate_monotonic_reset_all_statistics()
--------------------------------------------
+*******************************************
 
 Resets the statistics of all periods.
 
@@ -633,9 +641,13 @@ monotonic period instances.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/ratemon/if/report-statistics
@@ -651,7 +663,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicReportStatistics:
 
 rtems_rate_monotonic_report_statistics()
-----------------------------------------
+****************************************
 
 Reports the period statistics using the :ref:`InterfacePrintk` printer.
 
@@ -670,9 +682,13 @@ least one period using the :ref:`InterfacePrintk` printer.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/ratemon/if/report-statistics-with-plugin
@@ -688,7 +704,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRateMonotonicReportStatisticsWithPlugin:
 
 rtems_rate_monotonic_report_statistics_with_plugin()
-----------------------------------------------------
+****************************************************
 
 Reports the period statistics using the printer plugin.
 
@@ -714,7 +730,11 @@ least one period using the printer plugin specified by ``printer``.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.

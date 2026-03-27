@@ -23,7 +23,7 @@
 .. _BarrierManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/barrier/if/create
@@ -36,12 +36,12 @@ The Barrier Manager provides a unique synchronization capability which can be
 used to have a set of tasks block and be unblocked as a set. The directives
 provided by the Barrier Manager are:
 
-* :ref:`InterfaceRtemsBarrierCreate` - Creates a barrier.
+- :ref:`InterfaceRtemsBarrierCreate` - Creates a barrier.
 
-* :ref:`InterfaceRtemsBarrierIdent` - Identifies a barrier by the object name.
+- :ref:`InterfaceRtemsBarrierIdent` - Identifies a barrier by the object name.
 
-* :ref:`InterfaceRtemsBarrierDelete` - Deletes the barrier.
+- :ref:`InterfaceRtemsBarrierDelete` - Deletes the barrier.
 
-* :ref:`InterfaceRtemsBarrierWait` - Waits at the barrier.
+- :ref:`InterfaceRtemsBarrierWait` - Waits at the barrier.
 
-* :ref:`InterfaceRtemsBarrierRelease` - Releases the barrier.
+- :ref:`InterfaceRtemsBarrierRelease` - Releases the barrier.

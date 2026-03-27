@@ -23,7 +23,7 @@
 .. _TaskManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/task/if/create
@@ -52,55 +52,55 @@ Introduction
 The Task Manager provides a comprehensive set of directives to create, delete,
 and administer tasks. The directives provided by the Task Manager are:
 
-* :ref:`InterfaceRtemsTaskCreate` - Creates a task.
+- :ref:`InterfaceRtemsTaskCreate` - Creates a task.
 
-* :ref:`InterfaceRtemsTaskConstruct` - Constructs a task from the specified
+- :ref:`InterfaceRtemsTaskConstruct` - Constructs a task from the specified
   task configuration.
 
-* :ref:`InterfaceRtemsTaskIdent` - Identifies a task by the object name.
+- :ref:`InterfaceRtemsTaskIdent` - Identifies a task by the object name.
 
-* :ref:`InterfaceRtemsTaskSelf` - Gets the task identifier of the calling task.
+- :ref:`InterfaceRtemsTaskSelf` - Gets the task identifier of the calling task.
 
-* :ref:`InterfaceRtemsTaskStart` - Starts the task.
+- :ref:`InterfaceRtemsTaskStart` - Starts the task.
 
-* :ref:`InterfaceRtemsTaskRestart` - Restarts the task.
+- :ref:`InterfaceRtemsTaskRestart` - Restarts the task.
 
-* :ref:`InterfaceRtemsTaskDelete` - Deletes the task.
+- :ref:`InterfaceRtemsTaskDelete` - Deletes the task.
 
-* :ref:`InterfaceRtemsTaskExit` - Deletes the calling task.
+- :ref:`InterfaceRtemsTaskExit` - Deletes the calling task.
 
-* :ref:`InterfaceRtemsTaskSuspend` - Suspends the task.
+- :ref:`InterfaceRtemsTaskSuspend` - Suspends the task.
 
-* :ref:`InterfaceRtemsTaskResume` - Resumes the task.
+- :ref:`InterfaceRtemsTaskResume` - Resumes the task.
 
-* :ref:`InterfaceRtemsTaskIsSuspended` - Checks if the task is suspended.
+- :ref:`InterfaceRtemsTaskIsSuspended` - Checks if the task is suspended.
 
-* :ref:`InterfaceRtemsTaskSetPriority` - Sets the real priority or gets the
+- :ref:`InterfaceRtemsTaskSetPriority` - Sets the real priority or gets the
   current priority of the task.
 
-* :ref:`InterfaceRtemsTaskGetPriority` - Gets the current priority of the task
+- :ref:`InterfaceRtemsTaskGetPriority` - Gets the current priority of the task
   with respect to the scheduler.
 
-* :ref:`InterfaceRtemsTaskMode` - Gets and optionally sets the mode of the
+- :ref:`InterfaceRtemsTaskMode` - Gets and optionally sets the mode of the
   calling task.
 
-* :ref:`InterfaceRtemsTaskWakeAfter` - Wakes up after a count of :term:`clock
+- :ref:`InterfaceRtemsTaskWakeAfter` - Wakes up after a count of :term:`clock
   ticks <clock tick>` have occurred or yields the processor.
 
-* :ref:`InterfaceRtemsTaskWakeWhen` - Wakes up when specified.
+- :ref:`InterfaceRtemsTaskWakeWhen` - Wakes up when specified.
 
-* :ref:`InterfaceRtemsTaskGetScheduler` - Gets the home scheduler of the task.
+- :ref:`InterfaceRtemsTaskGetScheduler` - Gets the home scheduler of the task.
 
-* :ref:`InterfaceRtemsTaskSetScheduler` - Sets the home scheduler for the task.
+- :ref:`InterfaceRtemsTaskSetScheduler` - Sets the home scheduler for the task.
 
-* :ref:`InterfaceRtemsTaskGetAffinity` - Gets the processor affinity of the
+- :ref:`InterfaceRtemsTaskGetAffinity` - Gets the processor affinity of the
   task.
 
-* :ref:`InterfaceRtemsTaskSetAffinity` - Sets the processor affinity of the
+- :ref:`InterfaceRtemsTaskSetAffinity` - Sets the processor affinity of the
   task.
 
-* :ref:`InterfaceRtemsTaskIterate` - Iterates over all tasks and invokes the
+- :ref:`InterfaceRtemsTaskIterate` - Iterates over all tasks and invokes the
   visitor routine for each task.
 
-* :ref:`InterfaceRTEMSTASKSTORAGESIZE` - Gets the recommended task storage area
+- :ref:`InterfaceRTEMSTASKSTORAGESIZE` - Gets the recommended task storage area
   size for the size and task attributes.

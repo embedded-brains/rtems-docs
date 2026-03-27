@@ -23,7 +23,7 @@
 .. _RegionManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/region/if/create
@@ -40,24 +40,24 @@ Introduction
 The Region Manager provides facilities to dynamically allocate memory in
 variable sized units. The directives provided by the Region Manager are:
 
-* :ref:`InterfaceRtemsRegionCreate` - Creates a region.
+- :ref:`InterfaceRtemsRegionCreate` - Creates a region.
 
-* :ref:`InterfaceRtemsRegionIdent` - Identifies a region by the object name.
+- :ref:`InterfaceRtemsRegionIdent` - Identifies a region by the object name.
 
-* :ref:`InterfaceRtemsRegionDelete` - Deletes the region.
+- :ref:`InterfaceRtemsRegionDelete` - Deletes the region.
 
-* :ref:`InterfaceRtemsRegionExtend` - Extends the region.
+- :ref:`InterfaceRtemsRegionExtend` - Extends the region.
 
-* :ref:`InterfaceRtemsRegionGetSegment` - Gets a segment from the region.
+- :ref:`InterfaceRtemsRegionGetSegment` - Gets a segment from the region.
 
-* :ref:`InterfaceRtemsRegionReturnSegment` - Returns the segment to the region.
+- :ref:`InterfaceRtemsRegionReturnSegment` - Returns the segment to the region.
 
-* :ref:`InterfaceRtemsRegionResizeSegment` - Changes the size of the segment.
+- :ref:`InterfaceRtemsRegionResizeSegment` - Changes the size of the segment.
 
-* :ref:`InterfaceRtemsRegionGetInformation` - Gets the region information.
+- :ref:`InterfaceRtemsRegionGetInformation` - Gets the region information.
 
-* :ref:`InterfaceRtemsRegionGetFreeInformation` - Gets the region free
+- :ref:`InterfaceRtemsRegionGetFreeInformation` - Gets the region free
   information.
 
-* :ref:`InterfaceRtemsRegionGetSegmentSize` - Gets the size of the region
+- :ref:`InterfaceRtemsRegionGetSegmentSize` - Gets the size of the region
   segment.

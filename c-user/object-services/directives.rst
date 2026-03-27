@@ -21,7 +21,7 @@
 .. _ObjectServicesDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Object Services. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -38,7 +38,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsBuildId:
 
 rtems_build_id()
-----------------
+****************
 
 Builds the object identifier from the API, class, MPCI node, and index
 components.
@@ -77,11 +77,15 @@ components.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/build-name
 
@@ -94,7 +98,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsBuildName:
 
 rtems_build_name()
-------------------
+******************
 
 Builds the object name composed of the four characters.
 
@@ -132,11 +136,11 @@ Returns the object name composed of the four characters.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/get-classic-name
 
@@ -149,7 +153,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectGetClassicName:
 
 rtems_object_get_classic_name()
--------------------------------
+*******************************
 
 Gets the object name associated with the object identifier.
 
@@ -194,9 +198,13 @@ Gets the object name associated with the object identifier.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/get-name
 
@@ -209,7 +217,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectGetName:
 
 rtems_object_get_name()
------------------------
+***********************
 
 Gets the object name associated with the object identifier as a string.
 
@@ -260,9 +268,13 @@ with the object identifier.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/set-name
 
@@ -275,7 +287,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectSetName:
 
 rtems_object_set_name()
------------------------
+***********************
 
 Sets the object name of the object associated with the object identifier.
 
@@ -333,11 +345,15 @@ name.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/id-get-api
@@ -351,7 +367,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectIdGetApi:
 
 rtems_object_id_get_api()
--------------------------
+*************************
 
 Gets the API component of the object identifier.
 
@@ -378,11 +394,15 @@ This directive does not validate the object identifier provided in ``id``.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/id-get-class
 
@@ -395,7 +415,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectIdGetClass:
 
 rtems_object_id_get_class()
----------------------------
+***************************
 
 Gets the class component of the object identifier.
 
@@ -422,11 +442,15 @@ This directive does not validate the object identifier provided in ``id``.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/id-get-node
 
@@ -439,7 +463,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectIdGetNode:
 
 rtems_object_id_get_node()
---------------------------
+**************************
 
 Gets the MPCI node component of the object identifier.
 
@@ -467,11 +491,15 @@ This directive does not validate the object identifier provided in ``id``.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/id-get-index
 
@@ -484,7 +512,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectIdGetIndex:
 
 rtems_object_id_get_index()
----------------------------
+***************************
 
 Gets the index component of the object identifier.
 
@@ -511,11 +539,15 @@ This directive does not validate the object identifier provided in ``id``.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/id-api-minimum
 
@@ -528,7 +560,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectIdApiMinimum:
 
 rtems_object_id_api_minimum()
------------------------------
+*****************************
 
 Gets the lowest valid value for the API component of an object identifier.
 
@@ -546,11 +578,15 @@ Returns the lowest valid value for the API component of an object identifier.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/id-api-maximum
 
@@ -563,7 +599,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectIdApiMaximum:
 
 rtems_object_id_api_maximum()
------------------------------
+*****************************
 
 Gets the highest valid value for the API component of an object identifier.
 
@@ -581,11 +617,15 @@ Returns the highest valid value for the API component of an object identifier.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/api-minimum-class
 
@@ -598,7 +638,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectApiMinimumClass:
 
 rtems_object_api_minimum_class()
---------------------------------
+********************************
 
 Gets the lowest valid class value of the object API.
 
@@ -624,9 +664,13 @@ Returns the lowest valid class value of the object API.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/api-maximum-class
 
@@ -639,7 +683,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectApiMaximumClass:
 
 rtems_object_api_maximum_class()
---------------------------------
+********************************
 
 Gets the highest valid class value of the object API.
 
@@ -665,9 +709,13 @@ Returns the highest valid class value of the object API.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/get-api-name
 
@@ -680,7 +728,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectGetApiName:
 
 rtems_object_get_api_name()
----------------------------
+***************************
 
 Gets a descriptive name of the object API.
 
@@ -710,9 +758,13 @@ The string returned is from constant space.  Do not modify or free it.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/get-api-class-name
 
@@ -725,7 +777,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectGetApiClassName:
 
 rtems_object_get_api_class_name()
----------------------------------
+*********************************
 
 Gets a descriptive name of the object class of the object API.
 
@@ -762,9 +814,13 @@ The string returned is from constant space.  Do not modify or free it.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/get-class-information
 
@@ -777,7 +833,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectGetClassInformation:
 
 rtems_object_get_class_information()
-------------------------------------
+************************************
 
 Gets the object class information of the object class of the object API.
 
@@ -822,9 +878,13 @@ Gets the object class information of the object class of the object API.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/get-local-node
 
@@ -837,7 +897,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsObjectGetLocalNode:
 
 rtems_object_get_local_node()
------------------------------
+*****************************
 
 Gets the local MPCI node number.
 
@@ -855,9 +915,9 @@ Returns the local MPCI node number.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/object/if/id-initial
 
@@ -870,7 +930,7 @@ The following constraints apply to this directive:
 .. _InterfaceRTEMSOBJECTIDINITIAL:
 
 RTEMS_OBJECT_ID_INITIAL()
--------------------------
+*************************
 
 Builds the object identifier with the lowest index from the API, class, and
 MPCI node components.
@@ -905,6 +965,10 @@ and MPCI node components.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.

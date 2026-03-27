@@ -23,7 +23,7 @@
 .. _UserExtensionsManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/userext/if/create
@@ -35,9 +35,9 @@ executive by allowing them to supply extension routines which are invoked at
 critical system events. The directives provided by the User Extensions Manager
 are:
 
-* :ref:`InterfaceRtemsExtensionCreate` - Creates an extension set.
+- :ref:`InterfaceRtemsExtensionCreate` - Creates an extension set.
 
-* :ref:`InterfaceRtemsExtensionDelete` - Deletes the extension set.
+- :ref:`InterfaceRtemsExtensionDelete` - Deletes the extension set.
 
-* :ref:`InterfaceRtemsExtensionIdent` - Identifies an extension set by the
+- :ref:`InterfaceRtemsExtensionIdent` - Identifies an extension set by the
   object name.

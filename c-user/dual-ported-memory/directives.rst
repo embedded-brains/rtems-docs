@@ -21,7 +21,7 @@
 .. _DualPortedMemoryManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Dual-Ported Memory Manager. A
 subsection is dedicated to each of this manager's directives and lists the
@@ -40,7 +40,7 @@ directive.
 .. _InterfaceRtemsPortCreate:
 
 rtems_port_create()
--------------------
+*******************
 
 Creates a port.
 
@@ -117,17 +117,21 @@ the local DPCB free pool and initializes it.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The number of ports available to the application is configured through the
+- The number of ports available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_PORTS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
@@ -142,7 +146,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsPortIdent:
 
 rtems_port_ident()
-------------------
+******************
 
 Identifies a port by the object name.
 
@@ -198,9 +202,13 @@ access the port.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/dpmem/if/delete
 
@@ -214,7 +222,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsPortDelete:
 
 rtems_port_delete()
--------------------
+*******************
 
 Deletes the port.
 
@@ -249,17 +257,21 @@ The :term:`DPCB` for the deleted port is reclaimed by RTEMS.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The calling task does not have to be the task that created the object.  Any
+- The calling task does not have to be the task that created the object.  Any
   local task that knows the object identifier can delete the object.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may free memory to the RTEMS Workspace.
 
 .. Generated from spec:/rtems/dpmem/if/external-to-internal
@@ -274,7 +286,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsPortExternalToInternal:
 
 rtems_port_external_to_internal()
----------------------------------
+*********************************
 
 Converts the external address to the internal address.
 
@@ -324,13 +336,17 @@ external address.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within task context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/dpmem/if/internal-to-external
 
@@ -344,7 +360,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsPortInternalToExternal:
 
 rtems_port_internal_to_external()
----------------------------------
+*********************************
 
 Converts the internal address to the external address.
 
@@ -394,10 +410,14 @@ address, then the external address is set to the given internal address.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within task context.
+
+- The directive will not cause the calling task to be preempted.

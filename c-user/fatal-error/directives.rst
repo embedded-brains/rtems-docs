@@ -21,7 +21,7 @@
 .. _FatalErrorManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Fatal Error Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -40,7 +40,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsFatal:
 
 rtems_fatal()
--------------
+*************
 
 Invokes the fatal error handler.
 
@@ -71,17 +71,17 @@ the ``fatal_source`` parameter.  The fatal code is set to the value of the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not return to the caller.
+- The directive will not return to the caller.
 
-* The directive invokes the fatal error extensions in :term:`extension forward
+- The directive invokes the fatal error extensions in :term:`extension forward
   order`.
 
-* The directive does not invoke handlers registered by :c:func:`atexit` or
+- The directive does not invoke handlers registered by :c:func:`atexit` or
   :c:func:`on_exit`.
 
-* The directive may terminate the system.
+- The directive may terminate the system.
 
 .. Generated from spec:/rtems/fatal/if/panic
 
@@ -95,7 +95,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsPanic:
 
 rtems_panic()
--------------
+*************
 
 Prints the message and invokes the fatal error handler.
 
@@ -125,17 +125,21 @@ fatal code is set to the value of the ``fmt`` parameter value.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not return to the caller.
+- The directive may be called from within any runtime context.
 
-* The directive invokes the fatal error extensions in :term:`extension forward
+- The directive will not return to the caller.
+
+- The directive invokes the fatal error extensions in :term:`extension forward
   order`.
 
-* The directive does not invoke handlers registered by :c:func:`atexit` or
+- The directive does not invoke handlers registered by :c:func:`atexit` or
   :c:func:`on_exit`.
 
-* The directive may terminate the system.
+- The directive may terminate the system.
 
 .. Generated from spec:/rtems/fatal/if/shutdown-executive
 
@@ -149,7 +153,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsShutdownExecutive:
 
 rtems_shutdown_executive()
---------------------------
+**************************
 
 Invokes the fatal error handler.
 
@@ -174,17 +178,21 @@ This directive processes fatal errors.  The fatal source is set to
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not return to the caller.
+- The directive may be called from within any runtime context.
 
-* The directive invokes the fatal error extensions in :term:`extension forward
+- The directive will not return to the caller.
+
+- The directive invokes the fatal error extensions in :term:`extension forward
   order`.
 
-* The directive does not invoke handlers registered by :c:func:`atexit` or
+- The directive does not invoke handlers registered by :c:func:`atexit` or
   :c:func:`on_exit`.
 
-* The directive may terminate the system.
+- The directive may terminate the system.
 
 .. Generated from spec:/rtems/fatal/if/exception-frame-print
 
@@ -198,7 +206,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsExceptionFramePrint:
 
 rtems_exception_frame_print()
------------------------------
+*****************************
 
 Prints the exception frame.
 
@@ -218,6 +226,14 @@ Prints the exception frame.
 The exception frame is printed in an architecture-dependent format using
 :ref:`InterfacePrintk`.
 
+.. rubric:: CONSTRAINTS:
+
+The following constraints apply to this directive:
+
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
 .. Generated from spec:/rtems/fatal/if/source-text
 
 .. raw:: latex
@@ -230,7 +246,7 @@ The exception frame is printed in an architecture-dependent format using
 .. _InterfaceRtemsFatalSourceText:
 
 rtems_fatal_source_text()
--------------------------
+*************************
 
 Returns a descriptive text for the fatal source.
 
@@ -257,7 +273,11 @@ is the enumerator constant name.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive may be called from within any runtime context.
 
 .. Generated from spec:/rtems/fatal/if/internal-error-text
 
@@ -271,7 +291,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInternalErrorText:
 
 rtems_internal_error_text()
----------------------------
+***************************
 
 Returns a descriptive text for the internal error code.
 
@@ -298,7 +318,11 @@ internal error code is the enumerator constant name.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive may be called from within any runtime context.
 
 .. Generated from spec:/rtems/fatal/if/error-occurred
 
@@ -311,7 +335,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsFatalErrorOccurred:
 
 rtems_fatal_error_occurred()
-----------------------------
+****************************
 
 Invokes the fatal error handler.
 
@@ -342,14 +366,18 @@ identified.  A recommended alternative directive is :ref:`InterfaceRtemsFatal`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not return to the caller.
+- The directive may be called from within any runtime context.
 
-* The directive invokes the fatal error extensions in :term:`extension forward
+- The directive will not return to the caller.
+
+- The directive invokes the fatal error extensions in :term:`extension forward
   order`.
 
-* The directive does not invoke handlers registered by :c:func:`atexit` or
+- The directive does not invoke handlers registered by :c:func:`atexit` or
   :c:func:`on_exit`.
 
-* The directive may terminate the system.
+- The directive may terminate the system.

@@ -1,7 +1,7 @@
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. Copyright (C) 2016 Pavel Pisa
-.. Copyright (C) 2014, 2024 embedded brains GmbH & Co. KG
+.. Copyright (C) 2014, 2021 embedded brains GmbH & Co. KG
 .. Copyright (C) 2000, 2008 On-Line Applications Research Corporation (OAR)
 
 .. This file is part of the RTEMS quality process and was automatically
@@ -24,7 +24,7 @@
 .. _CacheManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/cache/if/flush-multiple-data-lines
@@ -53,49 +53,49 @@ the implementation provided by the CPU architecture port or a board support
 package.  Cache implementations tend to be highly hardware dependent. The
 directives provided by the Cache Manager are:
 
-* :ref:`InterfaceRtemsCacheFlushMultipleDataLines` - Flushes the data cache
+- :ref:`InterfaceRtemsCacheFlushMultipleDataLines` - Flushes the data cache
   lines covering the memory area.
 
-* :ref:`InterfaceRtemsCacheInvalidateMultipleDataLines` - Invalidates the data
+- :ref:`InterfaceRtemsCacheInvalidateMultipleDataLines` - Invalidates the data
   cache lines covering the memory area.
 
-* :ref:`InterfaceRtemsCacheInvalidateMultipleInstructionLines` - Invalidates
+- :ref:`InterfaceRtemsCacheInvalidateMultipleInstructionLines` - Invalidates
   the instruction cache lines covering the memory area.
 
-* :ref:`InterfaceRtemsCacheInstructionSyncAfterCodeChange` - Ensures necessary
+- :ref:`InterfaceRtemsCacheInstructionSyncAfterCodeChange` - Ensures necessary
   synchronization required after code changes.
 
-* :ref:`InterfaceRtemsCacheGetMaximalLineSize` - Gets the maximal cache line
+- :ref:`InterfaceRtemsCacheGetMaximalLineSize` - Gets the maximal cache line
   size in bytes of all caches (data, instruction, or unified).
 
-* :ref:`InterfaceRtemsCacheGetDataLineSize` - Gets the data cache line size in
+- :ref:`InterfaceRtemsCacheGetDataLineSize` - Gets the data cache line size in
   bytes.
 
-* :ref:`InterfaceRtemsCacheGetInstructionLineSize` - Gets the instruction cache
+- :ref:`InterfaceRtemsCacheGetInstructionLineSize` - Gets the instruction cache
   line size in bytes.
 
-* :ref:`InterfaceRtemsCacheGetDataCacheSize` - Gets the data cache size in
+- :ref:`InterfaceRtemsCacheGetDataCacheSize` - Gets the data cache size in
   bytes for the cache level.
 
-* :ref:`InterfaceRtemsCacheGetInstructionCacheSize` - Gets the instruction
+- :ref:`InterfaceRtemsCacheGetInstructionCacheSize` - Gets the instruction
   cache size in bytes for the cache level.
 
-* :ref:`InterfaceRtemsCacheFlushEntireData` - Flushes the entire data cache.
+- :ref:`InterfaceRtemsCacheFlushEntireData` - Flushes the entire data cache.
 
-* :ref:`InterfaceRtemsCacheInvalidateEntireData` - Invalidates the entire data
+- :ref:`InterfaceRtemsCacheInvalidateEntireData` - Invalidates the entire data
   cache.
 
-* :ref:`InterfaceRtemsCacheInvalidateEntireInstruction` - Invalidates the
+- :ref:`InterfaceRtemsCacheInvalidateEntireInstruction` - Invalidates the
   entire instruction cache.
 
-* :ref:`InterfaceRtemsCacheEnableData` - Enables the data cache.
+- :ref:`InterfaceRtemsCacheEnableData` - Enables the data cache.
 
-* :ref:`InterfaceRtemsCacheDisableData` - Disables the data cache.
+- :ref:`InterfaceRtemsCacheDisableData` - Disables the data cache.
 
-* :ref:`InterfaceRtemsCacheEnableInstruction` - Enables the instruction cache.
+- :ref:`InterfaceRtemsCacheEnableInstruction` - Enables the instruction cache.
 
-* :ref:`InterfaceRtemsCacheDisableInstruction` - Disables the instruction
+- :ref:`InterfaceRtemsCacheDisableInstruction` - Disables the instruction
   cache.
 
-* :ref:`InterfaceRtemsCacheAlignedMalloc` - Allocates memory from the C Program
+- :ref:`InterfaceRtemsCacheAlignedMalloc` - Allocates memory from the C Program
   Heap which begins at a cache line boundary.

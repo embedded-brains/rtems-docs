@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-posixinit
 
 POSIX Initialization Thread Configuration
-=========================================
+#########################################
 
 This section describes configuration options related to the POSIX
 initialization thread.
@@ -37,7 +37,7 @@ initialization thread.
 .. _CONFIGURE_POSIX_INIT_THREAD_ENTRY_POINT:
 
 CONFIGURE_POSIX_INIT_THREAD_ENTRY_POINT
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -49,7 +49,7 @@ This configuration option is an initializer define.
 
 .. rubric:: DEFAULT VALUE:
 
-The default value is ``POSIX_Init``.
+The default value is `POSIX_Init`.
 
 .. rubric:: DESCRIPTION:
 
@@ -63,8 +63,14 @@ option.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be defined to a valid function
-pointer of the type ``void *( *entry_point )( void * )``.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be defined to a valid function
+  pointer of the type `void *( **entry_point )( void ** )`.
 
 .. Generated from spec:/acfg/if/posix-init-thread-stack-size
 
@@ -77,7 +83,7 @@ pointer of the type ``void *( *entry_point )( void * )``.
 .. _CONFIGURE_POSIX_INIT_THREAD_STACK_SIZE:
 
 CONFIGURE_POSIX_INIT_THREAD_STACK_SIZE
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -100,10 +106,14 @@ POSIX API initialization thread.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be greater than or equal to
   :ref:`CONFIGURE_MINIMUM_TASK_STACK_SIZE`.
 
-* The value of the configuration option shall be small enough so that the task
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
@@ -119,7 +129,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_POSIX_INIT_THREAD_TABLE:
 
 CONFIGURE_POSIX_INIT_THREAD_TABLE
----------------------------------
+*********************************
 
 .. rubric:: CONSTANT:
 
@@ -146,7 +156,7 @@ options
 
 * :ref:`CONFIGURE_RTEMS_INIT_TASKS_TABLE`,
 
-* ``CONFIGURE_POSIX_INIT_THREAD_TABLE``, or
+* `CONFIGURE_POSIX_INIT_THREAD_TABLE`, or
 
 * :ref:`CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION`
 
@@ -154,3 +164,9 @@ otherwise a compile time error in the configuration file will occur.
 
 If no Classic API initialization task is configured, then the POSIX API
 initialization thread performs the :ref:`GlobalConstruction`.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.

@@ -24,7 +24,7 @@
 .. _RateMonotonicManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/ratemon/if/create
@@ -45,32 +45,32 @@ execution of those periods and can provide important statistics to the user
 which can be used to analyze and tune the application. The directives provided
 by the Rate-Monotonic Manager are:
 
-* :ref:`InterfaceRtemsRateMonotonicCreate` - Creates a period.
+- :ref:`InterfaceRtemsRateMonotonicCreate` - Creates a period.
 
-* :ref:`InterfaceRtemsRateMonotonicIdent` - Identifies a period by the object
+- :ref:`InterfaceRtemsRateMonotonicIdent` - Identifies a period by the object
   name.
 
-* :ref:`InterfaceRtemsRateMonotonicCancel` - Cancels the period.
+- :ref:`InterfaceRtemsRateMonotonicCancel` - Cancels the period.
 
-* :ref:`InterfaceRtemsRateMonotonicDelete` - Deletes the period.
+- :ref:`InterfaceRtemsRateMonotonicDelete` - Deletes the period.
 
-* :ref:`InterfaceRtemsRateMonotonicPeriod` - Concludes the current period and
+- :ref:`InterfaceRtemsRateMonotonicPeriod` - Concludes the current period and
   start the next period, or gets the period status.
 
-* :ref:`InterfaceRtemsRateMonotonicGetStatus` - Gets the detailed status of the
+- :ref:`InterfaceRtemsRateMonotonicGetStatus` - Gets the detailed status of the
   period.
 
-* :ref:`InterfaceRtemsRateMonotonicGetStatistics` - Gets the statistics of the
+- :ref:`InterfaceRtemsRateMonotonicGetStatistics` - Gets the statistics of the
   period.
 
-* :ref:`InterfaceRtemsRateMonotonicResetStatistics` - Resets the statistics of
+- :ref:`InterfaceRtemsRateMonotonicResetStatistics` - Resets the statistics of
   the period.
 
-* :ref:`InterfaceRtemsRateMonotonicResetAllStatistics` - Resets the statistics
+- :ref:`InterfaceRtemsRateMonotonicResetAllStatistics` - Resets the statistics
   of all periods.
 
-* :ref:`InterfaceRtemsRateMonotonicReportStatistics` - Reports the period
+- :ref:`InterfaceRtemsRateMonotonicReportStatistics` - Reports the period
   statistics using the :ref:`InterfacePrintk` printer.
 
-* :ref:`InterfaceRtemsRateMonotonicReportStatisticsWithPlugin` - Reports the
+- :ref:`InterfaceRtemsRateMonotonicReportStatisticsWithPlugin` - Reports the
   period statistics using the printer plugin.

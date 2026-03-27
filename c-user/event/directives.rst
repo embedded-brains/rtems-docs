@@ -21,7 +21,7 @@
 .. _EventManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Event Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -38,7 +38,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsEventSend:
 
 rtems_event_send()
-------------------
+******************
 
 Sends the event set to the task.
 
@@ -89,7 +89,7 @@ Events can be sent by tasks or an :term:`ISR`.
 Specifying :c:macro:`RTEMS_SELF` for ``id`` results in the event set being sent
 to the calling task.
 
-The event set to send shall be built by a *bitwise or* of the desired events.
+The event set to send shall be built by a **bitwise or** of the desired events.
 The set of valid events is :c:macro:`RTEMS_EVENT_0` through
 :c:macro:`RTEMS_EVENT_31`.  If an event is not explicitly specified in the set,
 then it is not present.
@@ -109,13 +109,13 @@ appropriate task.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
 .. Generated from spec:/rtems/event/if/receive
@@ -129,7 +129,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsEventReceive:
 
 rtems_event_receive()
----------------------
+*********************
 
 Receives or gets an event set from the calling task.
 
@@ -180,12 +180,13 @@ directive returns immediately and does not block.
 To **receive events** you have to define an input event condition and some
 options.
 
-The **option set** specified in ``option_set`` is built through a *bitwise or*
-of the option constants described below.  Not all combinations of options are
-allowed.  Some options are mutually exclusive.  If mutually exclusive options
-are combined, the behaviour is undefined.  Options not mentioned below are not
-evaluated by this directive and have no effect. Default options can be selected
-by using the :c:macro:`RTEMS_DEFAULT_OPTIONS` constant.  The option set defines
+The **option set** specified in ``option_set`` is built through a **bitwise
+or** of the option constants described below.  Not all combinations of options
+are allowed.  Some options are mutually exclusive. Combining mutually exclusive
+options may throw an error or run silently with unintended default values.
+Options not mentioned below are not evaluated by this directive and have no
+effect. Default options can be selected by using the
+:c:macro:`RTEMS_DEFAULT_OPTIONS` constant.  The option set defines
 
 * if the calling task will wait or poll for the events, and
 
@@ -248,8 +249,8 @@ the event set of the task is cleared.  If no events are pending then the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The timeout functionality of the directive requires a :term:`clock tick`.
+- The timeout functionality of the directive requires a :term:`clock tick`.

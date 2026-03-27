@@ -21,7 +21,7 @@
 .. _TaskManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Task Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -39,7 +39,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsTaskCreate:
 
 rtems_task_create()
--------------------
+*******************
 
 Creates a task.
 
@@ -118,7 +118,7 @@ two constants which may be specified:
   conserve memory.
 
 The **initial mode set** specified in ``initial_modes`` is built through a
-*bitwise or* of the mode constants described below.  Not all combinations of
+**bitwise or** of the mode constants described below.  Not all combinations of
 modes are allowed.  Some modes are mutually exclusive.  If mutually exclusive
 modes are combined, the behaviour is undefined.  Default task modes can be
 selected by using the :c:macro:`RTEMS_DEFAULT_MODES` constant.  The task mode
@@ -176,11 +176,11 @@ The **initial interrupt level mode** of the task is defined by
   actually supported by the target processor in a processor dependent fashion.
 
 The **attribute set** specified in ``attribute_set`` is built through a
-*bitwise or* of the attribute constants described below.  Not all combinations
-of attributes are allowed.  Some attributes are mutually exclusive.  If
-mutually exclusive attributes are combined, the behaviour is undefined.
-Attributes not mentioned below are not evaluated by this directive and have no
-effect.  Default attributes can be selected by using the
+**bitwise or** of the attribute constants described below.  Not all
+combinations of attributes are allowed.  Some attributes are mutually
+exclusive.  If mutually exclusive attributes are combined, the behaviour is
+undefined.  Attributes not mentioned below are not evaluated by this directive
+and have no effect.  Default attributes can be selected by using the
 :c:macro:`RTEMS_DEFAULT_ATTRIBUTES` constant.  The attribute set defines
 
 * the scope of the task: :c:macro:`RTEMS_LOCAL` (default) or
@@ -206,7 +206,7 @@ The **use of the floating-point unit** is selected by the mutually exclusive
 attributes.  On some target processors, the use of the floating-point unit can
 be enabled or disabled for each task.  Other target processors may have no
 hardware floating-point unit or enable the use of the floating-point unit for
-all tasks.  Consult the *RTEMS CPU Architecture Supplement* for the details.
+all tasks.  Consult the **RTEMS CPU Architecture Supplement** for the details.
 
 * A **disabled floating-point unit** is the default and can be emphasized
   through use of the :c:macro:`RTEMS_NO_FLOATING_POINT` attribute.  For
@@ -284,24 +284,24 @@ node in the system for insertion in the local copy of the global object table.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* When the directive operates on a global object, the directive sends a message
+- When the directive operates on a global object, the directive sends a message
   to remote nodes.  This may preempt the calling task.
 
-* The number of tasks available to the application is configured through the
+- The number of tasks available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_TASKS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
-* The number of global objects available to the application is configured
+- The number of global objects available to the application is configured
   through the :ref:`CONFIGURE_MP_MAXIMUM_GLOBAL_OBJECTS` application
   configuration option.
 
@@ -316,7 +316,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskConstruct:
 
 rtems_task_construct()
-----------------------
+**********************
 
 Constructs a task from the specified task configuration.
 
@@ -421,24 +421,24 @@ The :ref:`CONFIGURE_MAXIMUM_TASKS` should include tasks constructed by
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* When the directive operates on a global object, the directive sends a message
+- When the directive operates on a global object, the directive sends a message
   to remote nodes.  This may preempt the calling task.
 
-* The number of tasks available to the application is configured through the
+- The number of tasks available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_TASKS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
-* The number of global objects available to the application is configured
+- The number of global objects available to the application is configured
   through the :ref:`CONFIGURE_MP_MAXIMUM_GLOBAL_OBJECTS` application
   configuration option.
 
@@ -453,7 +453,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskIdent:
 
 rtems_task_ident()
-------------------
+******************
 
 Identifies a task by the object name.
 
@@ -539,9 +539,9 @@ task.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/self
 
@@ -555,7 +555,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskSelf:
 
 rtems_task_self()
------------------
+*****************
 
 Gets the task identifier of the calling task.
 
@@ -577,11 +577,11 @@ Returns the task identifier of the calling task.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/start
 
@@ -595,7 +595,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskStart:
 
 rtems_task_start()
-------------------
+******************
 
 Starts the task.
 
@@ -650,7 +650,7 @@ entry point argument is contained in ``argument``.
 
 The type of the entry point argument is an unsigned integer type.  However, the
 integer type has the property that any valid pointer to ``void`` can be
-converted to this type and then converted back to a pointer to ``void``.  The
+converted to this type and then converted back to a pointer to `void`.  The
 result will compare equal to the original pointer.  The type can represent at
 least 32 bits.  Some applications use the entry point argument as an index into
 a parameter table to get task-specific parameters.
@@ -663,13 +663,13 @@ priority are nullified when the task is initiated via the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
 .. Generated from spec:/rtems/task/if/restart
@@ -684,7 +684,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskRestart:
 
 rtems_task_restart()
---------------------
+********************
 
 Restarts the task.
 
@@ -733,7 +733,7 @@ except the dormant state.  The task's entry point argument is contained in
 
 The type of the entry point argument is an unsigned integer type.  However, the
 integer type has the property that any valid pointer to ``void`` can be
-converted to this type and then converted back to a pointer to ``void``.  The
+converted to this type and then converted back to a pointer to `void`.  The
 result will compare equal to the original pointer.  The type can represent at
 least 32 bits.  Some applications use the entry point argument as an index into
 a parameter table to get task-specific parameters.
@@ -750,16 +750,16 @@ and then delete itself.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may change the priority of a task.  This may cause the calling
+- The directive may change the priority of a task.  This may cause the calling
   task to be preempted.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
 .. Generated from spec:/rtems/task/if/delete
@@ -774,7 +774,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskDelete:
 
 rtems_task_delete()
--------------------
+*******************
 
 Deletes the task.
 
@@ -855,20 +855,20 @@ The task must reside on the local node, even if the task was created with the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* When the directive operates on a global object, the directive sends a message
+- When the directive operates on a global object, the directive sends a message
   to remote nodes.  This may preempt the calling task.
 
-* The calling task does not have to be the task that created the object.  Any
+- The calling task does not have to be the task that created the object.  Any
   local task that knows the object identifier can delete the object.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may free memory to the RTEMS Workspace.
 
 .. Generated from spec:/rtems/task/if/exit
@@ -883,7 +883,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskExit:
 
 rtems_task_exit()
------------------
+*****************
 
 Deletes the calling task.
 
@@ -922,11 +922,11 @@ The directive is an optimized variant of the following code sequences, see also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not return to the caller.
+- The directive will not return to the caller.
 
-* While thread dispatching is disabled, if the directive performs a thread
+- While thread dispatching is disabled, if the directive performs a thread
   dispatch, then the fatal error with the fatal source
   :ref:`INTERNAL_ERROR_CORE <FatalErrorSources>` and the fatal code
   :ref:`INTERNAL_ERROR_BAD_THREAD_DISPATCH_DISABLE_LEVEL <internal_errors>`
@@ -944,7 +944,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskSuspend:
 
 rtems_task_suspend()
---------------------
+********************
 
 Suspends the task.
 
@@ -993,13 +993,13 @@ a successful return code will be returned when the task is resumed.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* When the directive operates on a remote object, the directive sends a message
+- When the directive operates on a remote object, the directive sends a message
   to the remote node and waits for a reply.  This will preempt the calling
   task.
 
@@ -1015,7 +1015,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskResume:
 
 rtems_task_resume()
--------------------
+*******************
 
 Resumes the task.
 
@@ -1052,16 +1052,16 @@ suspension is removed, then it will remain in that blocked state.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
-* When the directive operates on a remote object, the directive sends a message
+- When the directive operates on a remote object, the directive sends a message
   to the remote node and waits for a reply.  This will preempt the calling
   task.
 
@@ -1076,7 +1076,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskIsSuspended:
 
 rtems_task_is_suspended()
--------------------------
+*************************
 
 Checks if the task is suspended.
 
@@ -1115,13 +1115,13 @@ specified by ``id`` is currently suspended.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/set-priority
 
@@ -1138,7 +1138,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskSetPriority:
 
 rtems_task_set_priority()
--------------------------
+*************************
 
 Sets the real priority or gets the current priority of the task.
 
@@ -1211,16 +1211,16 @@ protocols.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may change the priority of a task.  This may cause the calling
+- The directive may change the priority of a task.  This may cause the calling
   task to be preempted.
 
-* When the directive operates on a remote object, the directive sends a message
+- When the directive operates on a remote object, the directive sends a message
   to the remote node and waits for a reply.  This will preempt the calling
   task.
 
@@ -1238,7 +1238,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskGetPriority:
 
 rtems_task_get_priority()
--------------------------
+*************************
 
 Gets the current priority of the task with respect to the scheduler.
 
@@ -1304,13 +1304,13 @@ and the POSIX sporadic server.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/mode
 
@@ -1329,7 +1329,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskMode:
 
 rtems_task_mode()
------------------
+*****************
 
 Gets and optionally sets the mode of the calling task.
 
@@ -1372,11 +1372,12 @@ specified in the ``mode_set`` parameter.
 A task can obtain its current execution mode, without modifying it, by calling
 this directive with a ``mask`` value of :c:macro:`RTEMS_CURRENT_MODE`.
 
-The **mode set** specified in ``mode_set`` is built through a *bitwise or* of
+The **mode set** specified in ``mode_set`` is built through a **bitwise or** of
 the mode constants described below.  Not all combinations of modes are allowed.
-Some modes are mutually exclusive.  If mutually exclusive modes are combined,
-the behaviour is undefined.  Default task modes can be selected by using the
-:c:macro:`RTEMS_DEFAULT_MODES` constant.  The task mode set defines
+Some modes are mutually exclusive. Combining mutually exclusive mode may throw
+an error or run silently with unintended default values. Default task modes can
+be selected by using the :c:macro:`RTEMS_DEFAULT_MODES` constant.  The task
+mode set defines
 
 * the preemption mode of the task: :c:macro:`RTEMS_PREEMPT` (default) or
   :c:macro:`RTEMS_NO_PREEMPT`,
@@ -1391,8 +1392,8 @@ the behaviour is undefined.  Default task modes can be selected by using the
   default of ``RTEMS_INTERRUPT_LEVEL( 0 )`` which is associated with enabled
   interrupts.
 
-The **mode mask** specified in ``mask`` is built through a *bitwise or* of the
-mode mask constants described below.
+The **mode mask** specified in ``mask`` is built through a **bitwise or** of
+the mode mask constants described below.
 
 When the :c:macro:`RTEMS_PREEMPT_MASK` is set in ``mask``, the **preemption
 mode** of the calling task is
@@ -1457,12 +1458,12 @@ actually supported by the target processor in a processor dependent fashion.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* When the directive enables preemption for the calling task, another task may
+- When the directive enables preemption for the calling task, another task may
   preempt the calling task.
 
-* While thread dispatching is disabled, if the directive performs a thread
+- While thread dispatching is disabled, if the directive performs a thread
   dispatch, then the fatal error with the fatal source
   :ref:`INTERNAL_ERROR_CORE <FatalErrorSources>` and the fatal code
   :ref:`INTERNAL_ERROR_BAD_THREAD_DISPATCH_DISABLE_LEVEL <internal_errors>`
@@ -1481,7 +1482,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskWakeAfter:
 
 rtems_task_wake_after()
------------------------
+***********************
 
 Wakes up after a count of :term:`clock ticks <clock tick>` have occurred or
 yields the processor.
@@ -1527,11 +1528,11 @@ ticks should make use of `clock_nanosleep()
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
-* While thread dispatching is disabled, if the directive performs a thread
+- While thread dispatching is disabled, if the directive performs a thread
   dispatch, then the fatal error with the fatal source
   :ref:`INTERNAL_ERROR_CORE <FatalErrorSources>` and the fatal code
   :ref:`INTERNAL_ERROR_BAD_THREAD_DISPATCH_DISABLE_LEVEL <internal_errors>`
@@ -1550,7 +1551,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskWakeWhen:
 
 rtems_task_wake_when()
-----------------------
+**********************
 
 Wakes up when specified.
 
@@ -1595,11 +1596,11 @@ granularity of this directive is a second.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
-* While thread dispatching is disabled, if the directive performs a thread
+- While thread dispatching is disabled, if the directive performs a thread
   dispatch, then the fatal error with the fatal source
   :ref:`INTERNAL_ERROR_CORE <FatalErrorSources>` and the fatal code
   :ref:`INTERNAL_ERROR_BAD_THREAD_DISPATCH_DISABLE_LEVEL <internal_errors>`
@@ -1616,7 +1617,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskGetScheduler:
 
 rtems_task_get_scheduler()
---------------------------
+**************************
 
 Gets the home scheduler of the task.
 
@@ -1664,13 +1665,13 @@ specified by ``task_id`` in ``scheduler_id``.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/set-scheduler
 
@@ -1683,7 +1684,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskSetScheduler:
 
 rtems_task_set_scheduler()
---------------------------
+**************************
 
 Sets the home scheduler for the task.
 
@@ -1759,13 +1760,13 @@ This directive sets the :term:`home scheduler` to the scheduler specified by
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may change the priority of a task.  This may cause the calling
+- The directive may change the priority of a task.  This may cause the calling
   task to be preempted.
 
 .. Generated from spec:/rtems/task/if/get-affinity
@@ -1779,7 +1780,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskGetAffinity:
 
 rtems_task_get_affinity()
--------------------------
+*************************
 
 Gets the processor affinity of the task.
 
@@ -1838,13 +1839,13 @@ task specified by ``id``.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/set-affinity
 
@@ -1857,7 +1858,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskSetAffinity:
 
 rtems_task_set_affinity()
--------------------------
+*************************
 
 Sets the processor affinity of the task.
 
@@ -1914,13 +1915,13 @@ This directive sets the processor affinity of the task specified by ``id``.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may change the processor affinity of a task.  This may cause
+- The directive may change the processor affinity of a task.  This may cause
   the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/iterate
@@ -1934,7 +1935,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsTaskIterate:
 
 rtems_task_iterate()
---------------------
+********************
 
 Iterates over all tasks and invokes the visitor routine for each task.
 
@@ -1971,11 +1972,11 @@ must be taken so that no deadlocks via the object allocator lock can occur.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/task/if/storage-size
@@ -1989,7 +1990,7 @@ The following constraints apply to this directive:
 .. _InterfaceRTEMSTASKSTORAGESIZE:
 
 RTEMS_TASK_STORAGE_SIZE()
--------------------------
+*************************
 
 Gets the recommended task storage area size for the size and task attributes.
 

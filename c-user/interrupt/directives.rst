@@ -21,7 +21,7 @@
 .. _InterruptManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Interrupt Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -40,7 +40,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsInterruptCatch:
 
 rtems_interrupt_catch()
------------------------
+***********************
 
 Establishes an interrupt service routine.
 
@@ -98,15 +98,19 @@ the vector was first capture.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within task context.
 
-* The directive is only available where the :term:`target architecture` support
+- The directive will not cause the calling task to be preempted.
+
+- The directive is only available where the :term:`target architecture` support
   enabled simple vectored interrupts.
 
 .. Generated from spec:/rtems/intr/if/disable
@@ -121,7 +125,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptDisable:
 
 rtems_interrupt_disable()
--------------------------
+*************************
 
 Disables the maskable interrupts on the current processor.
 
@@ -151,7 +155,6 @@ This directive is implemented as a macro which sets the ``isr_cookie``
 parameter.
 
 .. code-block:: c
-    :linenos:
 
     #include <rtems.h>
 
@@ -188,11 +191,15 @@ parameter.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* Where the system was built with SMP support enabled, the directive is not
+- The directive will not cause the calling task to be preempted.
+
+- Where the system was built with SMP support enabled, the directive is not
   available.  Its use will result in compiler warnings and linker errors.  The
   :ref:`InterfaceRtemsInterruptLocalDisable` and
   :ref:`InterfaceRtemsInterruptLocalEnable` directives are available in all
@@ -211,7 +218,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptEnable:
 
 rtems_interrupt_enable()
-------------------------
+************************
 
 Restores the previous interrupt level on the current processor.
 
@@ -246,16 +253,20 @@ example in an interrupt controller.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* While at least one maskable interrupt is pending, when the directive enables
+- The directive will not cause the calling task to be preempted.
+
+- While at least one maskable interrupt is pending, when the directive enables
   maskable interrupts, the pending interrupts are immediately serviced.  The
   interrupt service routines may unblock higher priority tasks which may
   preempt the calling task.
 
-* Where the system was built with SMP support enabled, the directive is not
+- Where the system was built with SMP support enabled, the directive is not
   available.  Its use will result in compiler warnings and linker errors.  The
   :ref:`InterfaceRtemsInterruptLocalDisable` and
   :ref:`InterfaceRtemsInterruptLocalEnable` directives are available in all
@@ -273,7 +284,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptFlash:
 
 rtems_interrupt_flash()
------------------------
+***********************
 
 Flashes interrupts on the current processor.
 
@@ -309,11 +320,15 @@ flash directive is provided for backward compatibility reasons.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* Where the system was built with SMP support enabled, the directive is not
+- The directive will not cause the calling task to be preempted.
+
+- Where the system was built with SMP support enabled, the directive is not
   available.  Its use will result in compiler warnings and linker errors.  The
   :ref:`InterfaceRtemsInterruptLocalDisable` and
   :ref:`InterfaceRtemsInterruptLocalEnable` directives are available in all
@@ -331,7 +346,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLocalDisable:
 
 rtems_interrupt_local_disable()
--------------------------------
+*******************************
 
 Disables the maskable interrupts on the current processor.
 
@@ -367,7 +382,6 @@ sections may be used to access processor-specific data structures or disable
 thread dispatching.
 
 .. code-block:: c
-    :linenos:
 
     #include <rtems.h>
 
@@ -404,9 +418,9 @@ thread dispatching.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/local-enable
 
@@ -421,7 +435,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLocalEnable:
 
 rtems_interrupt_local_enable()
-------------------------------
+******************************
 
 Restores the previous interrupt level on the current processor.
 
@@ -456,11 +470,11 @@ example in an interrupt controller.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* While at least one maskable interrupt is pending, when the directive enables
+- While at least one maskable interrupt is pending, when the directive enables
   maskable interrupts, the pending interrupts are immediately serviced.  The
   interrupt service routines may unblock higher priority tasks which may
   preempt the calling task.
@@ -477,7 +491,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptIsInProgress:
 
 rtems_interrupt_is_in_progress()
---------------------------------
+********************************
 
 Checks if an ISR is in progress on the current processor.
 
@@ -489,10 +503,10 @@ Checks if an ISR is in progress on the current processor.
 
 .. rubric:: DESCRIPTION:
 
-This directive returns ``true``, if the current processor is currently
-servicing an interrupt, and ``false`` otherwise.  A return value of ``true``
-indicates that the caller is an interrupt service routine, **not** a task. The
-directives available to an interrupt service routine are restricted.
+This directive returns `true`, if the current processor is currently servicing
+an interrupt, and ``false`` otherwise.  A return value of ``true`` indicates
+that the caller is an interrupt service routine, **not** a task. The directives
+available to an interrupt service routine are restricted.
 
 .. rubric:: RETURN VALUES:
 
@@ -503,9 +517,13 @@ otherwise false.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/lock-initialize
 
@@ -518,7 +536,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLockInitialize:
 
 rtems_interrupt_lock_initialize()
----------------------------------
+*********************************
 
 Initializes the ISR lock.
 
@@ -557,7 +575,7 @@ ISR locks may also be statically defined by
 .. _InterfaceRtemsInterruptLockDestroy:
 
 rtems_interrupt_lock_destroy()
-------------------------------
+******************************
 
 Destroys the ISR lock.
 
@@ -586,9 +604,9 @@ unpredictable results.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/lock-acquire
 
@@ -601,7 +619,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLockAcquire:
 
 rtems_interrupt_lock_acquire()
-------------------------------
+******************************
 
 Acquires the ISR lock.
 
@@ -642,7 +660,6 @@ This directive establishes a non-preemptive critical section with system wide
 mutual exclusion on the local node in all RTEMS build configurations.
 
 .. code-block:: c
-    :linenos:
 
     #include <rtems.h>
 
@@ -663,9 +680,9 @@ mutual exclusion on the local node in all RTEMS build configurations.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/lock-release
 
@@ -678,7 +695,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLockRelease:
 
 rtems_interrupt_lock_release()
-------------------------------
+******************************
 
 Releases the ISR lock.
 
@@ -716,11 +733,11 @@ SMP lock.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* While at least one maskable interrupt is pending, when the directive enables
+- While at least one maskable interrupt is pending, when the directive enables
   maskable interrupts, the pending interrupts are immediately serviced.  The
   interrupt service routines may unblock higher priority tasks which may
   preempt the calling task.
@@ -736,7 +753,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLockAcquireIsr:
 
 rtems_interrupt_lock_acquire_isr()
-----------------------------------
+**********************************
 
 Acquires the ISR lock from within an ISR.
 
@@ -787,9 +804,9 @@ be used under specific circumstances as an optimization.  In doubt, use
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/lock-release-isr
 
@@ -802,7 +819,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLockReleaseIsr:
 
 rtems_interrupt_lock_release_isr()
-----------------------------------
+**********************************
 
 Releases the ISR lock from within an ISR.
 
@@ -843,9 +860,9 @@ SMP lock.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/lock-isr-disable
 
@@ -858,7 +875,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptLockInterruptDisable:
 
 rtems_interrupt_lock_interrupt_disable()
-----------------------------------------
+****************************************
 
 Disables maskable interrupts on the current processor.
 
@@ -884,9 +901,9 @@ the previous interrupt level in ``lock_context``.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/lock-declare
 
@@ -899,7 +916,7 @@ The following constraints apply to this directive:
 .. _InterfaceRTEMSINTERRUPTLOCKDECLARE:
 
 RTEMS_INTERRUPT_LOCK_DECLARE()
-------------------------------
+******************************
 
 Declares an ISR lock object.
 
@@ -913,7 +930,7 @@ Declares an ISR lock object.
 
 ``specifier``
     This parameter is the storage-class specifier for the ISR lock to declare,
-    for example ``extern`` or ``static``.
+    for example ``extern`` or `static`.
 
 ``designator``
     This parameter is the ISR lock object designator.
@@ -933,7 +950,7 @@ Do not add a ";" after this macro.
 .. _InterfaceRTEMSINTERRUPTLOCKDEFINE:
 
 RTEMS_INTERRUPT_LOCK_DEFINE()
------------------------------
+*****************************
 
 Defines an ISR lock object.
 
@@ -947,7 +964,7 @@ Defines an ISR lock object.
 
 ``specifier``
     This parameter is the storage-class specifier for the ISR lock to declare,
-    for example ``extern`` or ``static``.
+    for example ``extern`` or `static`.
 
 ``designator``
     This parameter is the ISR lock object designator.
@@ -975,7 +992,7 @@ ISR locks may also be dynamically initialized by
 .. _InterfaceRTEMSINTERRUPTLOCKINITIALIZER:
 
 RTEMS_INTERRUPT_LOCK_INITIALIZER()
-----------------------------------
+**********************************
 
 Statically initializes an ISR lock object.
 
@@ -1008,7 +1025,7 @@ ISR locks may also be dynamically initialized by
 .. _InterfaceRTEMSINTERRUPTLOCKMEMBER:
 
 RTEMS_INTERRUPT_LOCK_MEMBER()
------------------------------
+*****************************
 
 Defines an ISR lock member.
 
@@ -1038,7 +1055,7 @@ Do not add a ";" after this macro.
 .. _InterfaceRTEMSINTERRUPTLOCKREFERENCE:
 
 RTEMS_INTERRUPT_LOCK_REFERENCE()
---------------------------------
+********************************
 
 Defines an ISR lock object reference.
 
@@ -1071,7 +1088,7 @@ Do not add a ";" after this macro.
 .. _InterfaceRTEMSINTERRUPTENTRYINITIALIZER:
 
 RTEMS_INTERRUPT_ENTRY_INITIALIZER()
------------------------------------
+***********************************
 
 Statically initializes an interrupt entry object.
 
@@ -1112,7 +1129,7 @@ dynamically initialize an interrupt entry.
 .. _InterfaceRtemsInterruptEntryInitialize:
 
 rtems_interrupt_entry_initialize()
-----------------------------------
+**********************************
 
 Initializes the interrupt entry.
 
@@ -1150,9 +1167,9 @@ statically initialize an interrupt entry.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/entry-install
 
@@ -1165,7 +1182,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptEntryInstall:
 
 rtems_interrupt_entry_install()
--------------------------------
+*******************************
 
 Installs the interrupt entry at the interrupt vector.
 
@@ -1261,14 +1278,14 @@ interrupt entry may be removed from the interrupt service by calling
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The interrupt entry shall have been initialized by
+- The interrupt entry shall have been initialized by
   :ref:`InterfaceRtemsInterruptEntryInitialize` or
   :ref:`InterfaceRTEMSINTERRUPTENTRYINITIALIZER`.
 
@@ -1283,7 +1300,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptEntryRemove:
 
 rtems_interrupt_entry_remove()
-------------------------------
+******************************
 
 Removes the interrupt entry from the interrupt vector.
 
@@ -1336,14 +1353,14 @@ has been transferred from the interrupt service to the caller.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The interrupt entry shall have been installed by
+- The interrupt entry shall have been installed by
   :ref:`InterfaceRtemsInterruptEntryInstall`.
 
 .. Generated from spec:/rtems/intr/if/handler-install
@@ -1357,7 +1374,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptHandlerInstall:
 
 rtems_interrupt_handler_install()
----------------------------------
+*********************************
 
 Installs the interrupt handler routine and argument at the interrupt vector.
 
@@ -1469,11 +1486,15 @@ persistent as long as the handler is installed.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/handler-remove
@@ -1487,7 +1508,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptHandlerRemove:
 
 rtems_interrupt_handler_remove()
---------------------------------
+********************************
 
 Removes the interrupt handler routine and argument from the interrupt vector.
 
@@ -1539,11 +1560,15 @@ Removes the interrupt handler routine and argument from the interrupt vector.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/vector-is-enabled
@@ -1557,7 +1582,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptVectorIsEnabled:
 
 rtems_interrupt_vector_is_enabled()
------------------------------------
+***********************************
 
 Checks if the interrupt vector is enabled.
 
@@ -1611,13 +1636,13 @@ and disabled by :ref:`InterfaceRtemsInterruptVectorDisable`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/vector-enable
 
@@ -1630,7 +1655,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptVectorEnable:
 
 rtems_interrupt_vector_enable()
--------------------------------
+*******************************
 
 Enables the interrupt vector.
 
@@ -1675,13 +1700,13 @@ if an interrupt vector can be enabled.  Interrupt vectors may be disabled by
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/vector-disable
 
@@ -1694,7 +1719,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptVectorDisable:
 
 rtems_interrupt_vector_disable()
---------------------------------
+********************************
 
 Disables the interrupt vector.
 
@@ -1739,13 +1764,13 @@ or software generated interrupts.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/is-pending
 
@@ -1758,7 +1783,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptIsPending:
 
 rtems_interrupt_is_pending()
-----------------------------
+****************************
 
 Checks if the interrupt is pending.
 
@@ -1817,13 +1842,13 @@ cleared by :ref:`InterfaceRtemsInterruptClear`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/raise
 
@@ -1836,7 +1861,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptRaise:
 
 rtems_interrupt_raise()
------------------------
+***********************
 
 Raises the interrupt vector.
 
@@ -1872,13 +1897,13 @@ if an interrupt vector can be raised.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/raise-on
 
@@ -1891,7 +1916,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptRaiseOn:
 
 rtems_interrupt_raise_on()
---------------------------
+**************************
 
 Raises the interrupt vector on the processor.
 
@@ -1942,13 +1967,13 @@ if an interrupt vector can be raised on a processor.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/clear
 
@@ -1961,7 +1986,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptClear:
 
 rtems_interrupt_clear()
------------------------
+***********************
 
 Clears the interrupt vector.
 
@@ -1997,210 +2022,13 @@ if an interrupt vector can be cleared.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
-
-.. Generated from spec:/rtems/intr/if/get-priority
-
-.. raw:: latex
-
-    \clearpage
-
-.. index:: rtems_interrupt_get_priority()
-
-.. _InterfaceRtemsInterruptGetPriority:
-
-rtems_interrupt_get_priority()
-------------------------------
-
-Gets the priority of the interrupt vector.
-
-.. rubric:: CALLING SEQUENCE:
-
-.. code-block:: c
-
-    rtems_status_code rtems_interrupt_get_priority(
-      rtems_vector_number vector,
-      uint32_t           *priority
-    );
-
-.. rubric:: PARAMETERS:
-
-``vector``
-    This parameter is the interrupt vector number.
-
-``priority``
-    This parameter is the pointer to an `uint32_t
-    <https://en.cppreference.com/w/c/types/integer>`_ object.  When the
-    directive call is successful, the priority of the interrupt vector will be
-    stored in this object.
-
-.. rubric:: RETURN VALUES:
-
-:c:macro:`RTEMS_SUCCESSFUL`
-    The requested operation was successful.
-
-:c:macro:`RTEMS_INVALID_ADDRESS`
-    The ``priority`` parameter was `NULL
-    <https://en.cppreference.com/w/c/types/NULL>`_.
-
-:c:macro:`RTEMS_INVALID_ID`
-    There was no interrupt vector associated with the number specified by
-    ``vector``.
-
-:c:macro:`RTEMS_UNSATISFIED`
-    There is no priority associated with the interrupt vector.
-
-.. rubric:: NOTES:
-
-The :ref:`InterfaceRtemsInterruptSetPriority` directive may be used to set the
-priority associated with an interrupt vector.
-
-.. rubric:: CONSTRAINTS:
-
-The following constraints apply to this directive:
-
-* The directive may be called from within interrupt context.
-
-* The directive may be called from within device driver initialization context.
-
-* The directive may be called from within task context.
-
-* The directive will not cause the calling task to be preempted.
-
-.. Generated from spec:/rtems/intr/if/set-priority
-
-.. raw:: latex
-
-    \clearpage
-
-.. index:: rtems_interrupt_set_priority()
-
-.. _InterfaceRtemsInterruptSetPriority:
-
-rtems_interrupt_set_priority()
-------------------------------
-
-Sets the priority of the interrupt vector.
-
-.. rubric:: CALLING SEQUENCE:
-
-.. code-block:: c
-
-    rtems_status_code rtems_interrupt_set_priority(
-      rtems_vector_number vector,
-      uint32_t            priority
-    );
-
-.. rubric:: PARAMETERS:
-
-``vector``
-    This parameter is the interrupt vector number.
-
-``priority``
-    This parameter is the new priority for the interrupt vector.
-
-.. rubric:: DESCRIPTION:
-
-This directive sets the priority of the interrupt specified by ``vector`` to
-the priority specified by ``priority``.
-
-For processor-specific interrupts, the priority of the interrupt specific to a
-processor executing the directive call will be set.
-
-.. rubric:: RETURN VALUES:
-
-:c:macro:`RTEMS_SUCCESSFUL`
-    The requested operation was successful.
-
-:c:macro:`RTEMS_INVALID_ID`
-    There was no interrupt vector associated with the number specified by
-    ``vector``.
-
-:c:macro:`RTEMS_INVALID_PRIORITY`
-    The priority specified by ``priority`` was not a valid new priority for the
-    interrupt vector.
-
-:c:macro:`RTEMS_UNSATISFIED`
-    The request to set the priority of the interrupt vector has not been
-    satisfied.
-
-.. rubric:: NOTES:
-
-The :ref:`InterfaceRtemsInterruptGetPriority` directive may be used to get the
-priority associated with an interrupt vector.
-
-The interrupt prioritization support depends on the interrupt controller of the
-:term:`target`.  It is strongly recommended to read the relevant hardware
-documentation.  What happens when the priority of a pending or active interrupt
-is changed, depends on the interrupt controller.  In general, you should set
-the interrupt priority of an interrupt vector before a handler is installed.
-On some interrupt controllers, setting the priority to the maximum value
-(lowest importance) effectively disables the interrupt.
-
-On some architectures, a range of interrupt priority values may be not disabled
-by the interrupt disable directives such as
-:ref:`InterfaceRtemsInterruptDisable` and
-:ref:`InterfaceRtemsInterruptLocalDisable`.  These interrupts are called
-non-maskable interrupts. Handlers of non-maskable interrupts shall not use
-operating system services. In addition, non-maskable interrupts may be not
-installable through :ref:`InterfaceRtemsInterruptEntryInstall` or
-:ref:`InterfaceRtemsInterruptHandlerInstall`, and may require
-architecture-specific prologue and epilogue code.
-
-The interrupt priority settings affect the maximum nesting depth while
-servicing interrupts.  The interrupt stack size calculation needs to take this
-into account, see also :ref:`CONFIGURE_INTERRUPT_STACK_SIZE`.
-
-For the ARM Generic Interrupt Controller (GIC), an 8-bit priority value is
-supported.  The granularity of the priority levels depends on the interrupt
-controller configuration.  Some low-order bits of a priority value may be
-read-as-zero (RAZ) and writes are ignored (WI).  Where group 0 (FIQ) and group
-1 (IRQ) interrupts are used, it is recommended to use the lower half of the
-supported priority value range for the group 0 interrupts and the upper half
-for group 1 interrupts.  This ensures that group 1 interrupts cannot preempt
-group 0 interrupts.
-
-For the Armv7-M Nested Vector Interrupt Controller (NVIC), an 8-bit priority
-value is supported.  The granularity of the priority levels depends on the
-interrupt controller configuration.  Some lower bits of a priority value may be
-read-as-zero (RAZ) and writes are ignored (WI).  Interrupts with a priority
-value less than 128 are not disabled by the RTEMS interrupt disable directives.
-Handlers of such interrupts shall not use operating system services.
-
-For the RISC-V Platform-Level Interrupt Controller (PLIC), all priority values
-from 0 up to and including the 0xffffffff are supported since the priority for
-the PLIC is defined by a write-any-read-legal (WARL) register. Please note that
-for this directive in contrast to the PLIC, a higher priority value is
-associated with a lower importance.  The maximum priority value (mapped to the
-value 0 for the PLIC) is reserved to mean "never interrupt" and effectively
-disables the interrupt.
-
-For the QorIQ Multicore Programmable Interrupt Controller (MPIC), a 4-bit
-priority value is supported.  Please note that for this directive in contrast
-to the MPIC, a higher priority value is associated with a lower importance. The
-maximum priority value of 15 (mapped to the value 0 for the MPIC) inhibits
-signalling of this interrupt.
-
-Consult the *RTEMS CPU Architecture Supplement* and the :term:`BSP`
-documentation in the *RTEMS User Manual* for further information.
-
-.. rubric:: CONSTRAINTS:
-
-The following constraints apply to this directive:
-
-* The directive may be called from within interrupt context.
-
-* The directive may be called from within device driver initialization context.
-
-* The directive may be called from within task context.
-
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/get-affinity
 
@@ -2213,7 +2041,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptGetAffinity:
 
 rtems_interrupt_get_affinity()
-------------------------------
+******************************
 
 Gets the processor affinity set of the interrupt vector.
 
@@ -2264,13 +2092,13 @@ Gets the processor affinity set of the interrupt vector.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/set-affinity
 
@@ -2283,7 +2111,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptSetAffinity:
 
 rtems_interrupt_set_affinity()
-------------------------------
+******************************
 
 Sets the processor affinity set of the interrupt vector.
 
@@ -2348,13 +2176,13 @@ an error status is returned.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/get-attributes
 
@@ -2367,7 +2195,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptGetAttributes:
 
 rtems_interrupt_get_attributes()
---------------------------------
+********************************
 
 Gets the attributes of the interrupt vector.
 
@@ -2408,13 +2236,13 @@ Gets the attributes of the interrupt vector.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/handler-iterate
 
@@ -2427,7 +2255,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptHandlerIterate:
 
 rtems_interrupt_handler_iterate()
----------------------------------
+*********************************
 
 Iterates over all interrupt handler installed at the interrupt vector.
 
@@ -2488,11 +2316,11 @@ may result in a deadlock.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-initialize
@@ -2506,7 +2334,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerInitialize:
 
 rtems_interrupt_server_initialize()
------------------------------------
+***********************************
 
 Initializes the interrupt server tasks.
 
@@ -2581,11 +2409,15 @@ Interrupt servers may be deleted by :ref:`InterfaceRtemsInterruptServerDelete`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-create
@@ -2599,7 +2431,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerCreate:
 
 rtems_interrupt_server_create()
--------------------------------
+*******************************
 
 Creates an interrupt server.
 
@@ -2647,11 +2479,15 @@ See also :ref:`InterfaceRtemsInterruptServerInitialize` and
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-handler-install
@@ -2665,7 +2501,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerHandlerInstall:
 
 rtems_interrupt_server_handler_install()
-----------------------------------------
+****************************************
 
 Installs the interrupt handler routine and argument at the interrupt vector on
 the interrupt server.
@@ -2759,11 +2595,15 @@ See also :ref:`InterfaceRtemsInterruptHandlerInstall`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-handler-remove
@@ -2777,7 +2617,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerHandlerRemove:
 
 rtems_interrupt_server_handler_remove()
----------------------------------------
+***************************************
 
 Removes the interrupt handler routine and argument from the interrupt vector
 and the interrupt server.
@@ -2830,15 +2670,19 @@ and the interrupt server.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The directive sends a request to another task and waits for a response.  This
+- The directive sends a request to another task and waits for a response.  This
   may cause the calling task to be blocked and unblocked.
 
-* The directive shall not be called from within the context of an interrupt
+- The directive shall not be called from within the context of an interrupt
   server.  Calling the directive from within the context of an interrupt server
   is undefined behaviour.
 
@@ -2853,7 +2697,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerSetAffinity:
 
 rtems_interrupt_server_set_affinity()
--------------------------------------
+*************************************
 
 Sets the processor affinity of the interrupt server.
 
@@ -2915,16 +2759,20 @@ This operation is only reliable in case the interrupt server was suspended via
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may change the processor affinity of a task.  This may cause
+- The directive may be called from within task context.
+
+- The directive may change the processor affinity of a task.  This may cause
   the calling task to be preempted.
 
-* The directive may change the priority of a task.  This may cause the calling
+- The directive may change the priority of a task.  This may cause the calling
   task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-delete
@@ -2938,7 +2786,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerDelete:
 
 rtems_interrupt_server_delete()
--------------------------------
+*******************************
 
 Deletes the interrupt server.
 
@@ -2974,13 +2822,17 @@ See also :ref:`InterfaceRtemsInterruptServerCreate`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive shall not be called from within the context of an interrupt
+- The directive may be called from within task context.
+
+- The directive shall not be called from within the context of an interrupt
   server.  Calling the directive from within the context of an interrupt server
   is undefined behaviour.
 
-* The directive sends a request to another task and waits for a response.  This
+- The directive sends a request to another task and waits for a response.  This
   may cause the calling task to be blocked and unblocked.
 
 .. Generated from spec:/rtems/intr/if/server-suspend
@@ -2994,7 +2846,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerSuspend:
 
 rtems_interrupt_server_suspend()
---------------------------------
+********************************
 
 Suspends the interrupt server.
 
@@ -3028,13 +2880,17 @@ Interrupt server may be resumed by :ref:`InterfaceRtemsInterruptServerResume`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive shall not be called from within the context of an interrupt
+- The directive may be called from within task context.
+
+- The directive shall not be called from within the context of an interrupt
   server.  Calling the directive from within the context of an interrupt server
   is undefined behaviour.
 
-* The directive sends a request to another task and waits for a response.  This
+- The directive sends a request to another task and waits for a response.  This
   may cause the calling task to be blocked and unblocked.
 
 .. Generated from spec:/rtems/intr/if/server-resume
@@ -3048,7 +2904,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerResume:
 
 rtems_interrupt_server_resume()
--------------------------------
+*******************************
 
 Resumes the interrupt server.
 
@@ -3083,13 +2939,17 @@ Interrupt server may be suspended by
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive shall not be called from within the context of an interrupt
+- The directive may be called from within task context.
+
+- The directive shall not be called from within the context of an interrupt
   server.  Calling the directive from within the context of an interrupt server
   is undefined behaviour.
 
-* The directive sends a request to another task and waits for a response.  This
+- The directive sends a request to another task and waits for a response.  This
   may cause the calling task to be blocked and unblocked.
 
 .. Generated from spec:/rtems/intr/if/server-move
@@ -3103,7 +2963,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerMove:
 
 rtems_interrupt_server_move()
------------------------------
+*****************************
 
 Moves the interrupt handlers installed at the interrupt vector and the source
 interrupt server to the destination interrupt server.
@@ -3154,13 +3014,17 @@ interrupt server to the destination interrupt server.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive shall not be called from within the context of an interrupt
+- The directive may be called from within task context.
+
+- The directive shall not be called from within the context of an interrupt
   server.  Calling the directive from within the context of an interrupt server
   is undefined behaviour.
 
-* The directive sends a request to another task and waits for a response.  This
+- The directive sends a request to another task and waits for a response.  This
   may cause the calling task to be blocked and unblocked.
 
 .. Generated from spec:/rtems/intr/if/server-handler-iterate
@@ -3174,7 +3038,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerHandlerIterate:
 
 rtems_interrupt_server_handler_iterate()
-----------------------------------------
+****************************************
 
 Iterates over all interrupt handler installed at the interrupt vector and
 interrupt server.
@@ -3235,11 +3099,15 @@ may result in a deadlock.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-entry-initialize
@@ -3253,7 +3121,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerEntryInitialize:
 
 rtems_interrupt_server_entry_initialize()
------------------------------------------
+*****************************************
 
 Initializes the interrupt server entry.
 
@@ -3300,11 +3168,15 @@ destroyed by :ref:`InterfaceRtemsInterruptServerEntryDestroy`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-action-prepend
@@ -3318,7 +3190,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerActionPrepend:
 
 rtems_interrupt_server_action_prepend()
----------------------------------------
+***************************************
 
 Prepends the interrupt server action to the list of actions of the interrupt
 server entry.
@@ -3359,33 +3231,37 @@ No error checking is performed by the directive.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within task context.
 
-* The interrupt server entry shall have been initialized by
+- The directive will not cause the calling task to be preempted.
+
+- The interrupt server entry shall have been initialized by
   :ref:`InterfaceRtemsInterruptServerEntryInitialize` and further optional
   calls to :ref:`InterfaceRtemsInterruptServerActionPrepend`.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerActionPrepend` with the same interrupt
   server entry. Calling the directive under this condition is undefined
   behaviour.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerEntryMove` with the same interrupt server
   entry. Calling the directive under this condition is undefined behaviour.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerEntrySubmit` with the same interrupt
   server entry. Calling the directive under this condition is undefined
   behaviour.
 
-* The directive shall not be called while the interrupt server entry is pending
+- The directive shall not be called while the interrupt server entry is pending
   on or serviced by its current interrupt server.  Calling the directive under
   these conditions is undefined behaviour.
 
@@ -3400,7 +3276,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerEntryDestroy:
 
 rtems_interrupt_server_entry_destroy()
---------------------------------------
+**************************************
 
 Destroys the interrupt server entry.
 
@@ -3425,16 +3301,20 @@ No error checking is performed by the directive.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive shall not be called from within the context of an interrupt
+- The directive may be called from within task context.
+
+- The directive shall not be called from within the context of an interrupt
   server.  Calling the directive from within the context of an interrupt server
   is undefined behaviour.
 
-* The directive sends a request to another task and waits for a response.  This
+- The directive sends a request to another task and waits for a response.  This
   may cause the calling task to be blocked and unblocked.
 
-* The interrupt server entry shall have been initialized by
+- The interrupt server entry shall have been initialized by
   :ref:`InterfaceRtemsInterruptServerEntryInitialize` and further optional
   calls to :ref:`InterfaceRtemsInterruptServerActionPrepend`.
 
@@ -3449,7 +3329,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerEntrySubmit:
 
 rtems_interrupt_server_entry_submit()
--------------------------------------
+*************************************
 
 Submits the interrupt server entry to be serviced by the interrupt server.
 
@@ -3487,25 +3367,29 @@ A submitted entry may be destroyed by
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may be called from within task context.
+
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
-* The interrupt server entry shall have been initialized by
+- The interrupt server entry shall have been initialized by
   :ref:`InterfaceRtemsInterruptServerEntryInitialize` and further optional
   calls to :ref:`InterfaceRtemsInterruptServerActionPrepend`.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerActionPrepend` with the same interrupt
   server entry. Calling the directive under this condition is undefined
   behaviour.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerEntryMove` with the same interrupt server
   entry. Calling the directive under this condition is undefined behaviour.
 
@@ -3520,7 +3404,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerEntryMove:
 
 rtems_interrupt_server_entry_move()
------------------------------------
+***********************************
 
 Moves the interrupt server entry to the interrupt server.
 
@@ -3556,32 +3440,36 @@ Moves the interrupt server entry to the interrupt server.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The interrupt server entry shall have been initialized by
+- The interrupt server entry shall have been initialized by
   :ref:`InterfaceRtemsInterruptServerEntryInitialize` and further optional
   calls to :ref:`InterfaceRtemsInterruptServerActionPrepend`.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerActionPrepend` with the same interrupt
   server entry. Calling the directive under this condition is undefined
   behaviour.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerEntryMove` with the same interrupt server
   entry. Calling the directive under this condition is undefined behaviour.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerEntrySubmit` with the same interrupt
   server entry. Calling the directive under this condition is undefined
   behaviour.
 
-* The directive shall not be called while the interrupt server entry is pending
+- The directive shall not be called while the interrupt server entry is pending
   on or serviced by its current interrupt server.  Calling the directive under
   these conditions is undefined behaviour.
 
@@ -3596,7 +3484,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerRequestInitialize:
 
 rtems_interrupt_server_request_initialize()
--------------------------------------------
+*******************************************
 
 Initializes the interrupt server request.
 
@@ -3649,11 +3537,15 @@ by :ref:`InterfaceRtemsInterruptServerRequestDestroy`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/intr/if/server-request-set-vector
@@ -3667,7 +3559,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerRequestSetVector:
 
 rtems_interrupt_server_request_set_vector()
--------------------------------------------
+*******************************************
 
 Sets the interrupt vector in the interrupt server request.
 
@@ -3702,28 +3594,32 @@ interrupt server the interrupt vector will be enabled again.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within task context.
 
-* The interrupt server request shall have been initialized by
+- The directive will not cause the calling task to be preempted.
+
+- The interrupt server request shall have been initialized by
   :ref:`InterfaceRtemsInterruptServerRequestInitialize`.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerRequestSetVector` with the same interrupt
   server request.  Calling the directive under this condition is undefined
   behaviour.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerRequestSubmit` with the same interrupt
   server request. Calling the directive under this condition is undefined
   behaviour.
 
-* The directive shall not be called while the interrupt server entry is pending
+- The directive shall not be called while the interrupt server entry is pending
   on or serviced by its current interrupt server.  Calling the directive under
   these conditions is undefined behaviour.
 
@@ -3738,7 +3634,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerRequestDestroy:
 
 rtems_interrupt_server_request_destroy()
-----------------------------------------
+****************************************
 
 Destroys the interrupt server request.
 
@@ -3763,16 +3659,20 @@ No error checking is performed by the directive.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within task context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive shall not be called from within the context of an interrupt
+- The directive may be called from within task context.
+
+- The directive shall not be called from within the context of an interrupt
   server.  Calling the directive from within the context of an interrupt server
   is undefined behaviour.
 
-* The directive sends a request to another task and waits for a response.  This
+- The directive sends a request to another task and waits for a response.  This
   may cause the calling task to be blocked and unblocked.
 
-* The interrupt server request shall have been initialized by
+- The interrupt server request shall have been initialized by
   :ref:`InterfaceRtemsInterruptServerRequestInitialize`.
 
 .. Generated from spec:/rtems/intr/if/server-request-submit
@@ -3786,7 +3686,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsInterruptServerRequestSubmit:
 
 rtems_interrupt_server_request_submit()
----------------------------------------
+***************************************
 
 Submits the interrupt server request to be serviced by the interrupt server.
 
@@ -3825,19 +3725,23 @@ A submitted request may be destroyed by
 
 The following constraints apply to this directive:
 
-* The directive may be called from within interrupt context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within interrupt context.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may be called from within task context.
+
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
-* The interrupt server request shall have been initialized by
+- The interrupt server request shall have been initialized by
   :ref:`InterfaceRtemsInterruptServerRequestInitialize`.
 
-* The directive shall not be called concurrently with
+- The directive shall not be called concurrently with
   :ref:`InterfaceRtemsInterruptServerRequestSetVector` with the same interrupt
   server request.  Calling the directive under this condition is undefined
   behaviour.

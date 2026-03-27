@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-classic
 
 Classic API Configuration
-=========================
+#########################
 
 This section describes configuration options related to the Classic API.
 
@@ -36,7 +36,7 @@ This section describes configuration options related to the Classic API.
 .. _CONFIGURE_MAXIMUM_BARRIERS:
 
 CONFIGURE_MAXIMUM_BARRIERS
---------------------------
+**************************
 
 .. rubric:: CONSTANT:
 
@@ -64,15 +64,15 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -88,7 +88,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_MESSAGE_QUEUES:
 
 CONFIGURE_MAXIMUM_MESSAGE_QUEUES
---------------------------------
+********************************
 
 .. rubric:: CONSTANT:
 
@@ -118,15 +118,15 @@ store the messages of each message queue, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -142,7 +142,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_PARTITIONS:
 
 CONFIGURE_MAXIMUM_PARTITIONS
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -170,15 +170,15 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -194,7 +194,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_PERIODS:
 
 CONFIGURE_MAXIMUM_PERIODS
--------------------------
+*************************
 
 .. rubric:: CONSTANT:
 
@@ -222,15 +222,15 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -246,7 +246,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_PORTS:
 
 CONFIGURE_MAXIMUM_PORTS
------------------------
+***********************
 
 .. rubric:: CONSTANT:
 
@@ -274,15 +274,19 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -298,7 +302,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_REGIONS:
 
 CONFIGURE_MAXIMUM_REGIONS
--------------------------
+*************************
 
 .. rubric:: CONSTANT:
 
@@ -326,15 +330,19 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -350,7 +358,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_SEMAPHORES:
 
 CONFIGURE_MAXIMUM_SEMAPHORES
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -382,15 +390,15 @@ using the :ref:`MrsP` need a ceiling priority per scheduler.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -406,7 +414,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_TASKS:
 
 CONFIGURE_MAXIMUM_TASKS
------------------------
+***********************
 
 .. rubric:: CONSTANT:
 
@@ -447,20 +455,20 @@ tasks which enable floating point support.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the task
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -476,7 +484,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_TIMERS:
 
 CONFIGURE_MAXIMUM_TIMERS
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -504,15 +512,15 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -528,7 +536,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_USER_EXTENSIONS:
 
 CONFIGURE_MAXIMUM_USER_EXTENSIONS
----------------------------------
+*********************************
 
 .. rubric:: CONSTANT:
 
@@ -555,11 +563,11 @@ This object class cannot be configured in unlimited allocation mode.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be less than or equal to 65535.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
@@ -574,7 +582,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MINIMUM_TASKS_WITH_USER_PROVIDED_STORAGE:
 
 CONFIGURE_MINIMUM_TASKS_WITH_USER_PROVIDED_STORAGE
---------------------------------------------------
+**************************************************
 
 .. rubric:: CONSTANT:
 
@@ -606,7 +614,7 @@ task storage area.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be less than or equal to
   :ref:`CONFIGURE_MAXIMUM_TASKS`.

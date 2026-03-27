@@ -23,7 +23,7 @@
 .. _InitializationManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/init/if/initialize-executive
@@ -35,5 +35,5 @@ Package, RTEMS, device drivers, the root filesystem, and the application. The
 :ref:`RTEMSAPIClassicFatal` is responsible for the system shutdown. The
 directives provided by the Initialization Manager are:
 
-* :ref:`InterfaceRtemsInitializeExecutive` - Initializes the system and starts
+- :ref:`InterfaceRtemsInitializeExecutive` - Initializes the system and starts
   multitasking.

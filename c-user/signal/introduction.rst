@@ -23,7 +23,7 @@
 .. _SignalManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/signal/if/catch
@@ -32,7 +32,7 @@ Introduction
 The Signal Manager provides the capabilities required for asynchronous
 communication. The directives provided by the Signal Manager are:
 
-* :ref:`InterfaceRtemsSignalCatch` - Establishes an asynchronous signal routine
+- :ref:`InterfaceRtemsSignalCatch` - Establishes an asynchronous signal routine
   (ASR) for the calling task.
 
-* :ref:`InterfaceRtemsSignalSend` - Sends the signal set to the task.
+- :ref:`InterfaceRtemsSignalSend` - Sends the signal set to the task.

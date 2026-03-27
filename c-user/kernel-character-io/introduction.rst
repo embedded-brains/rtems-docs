@@ -23,7 +23,7 @@
 .. _KernelCharacterIOSupportIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/io/if/putc
@@ -46,24 +46,24 @@ character input and output device is provided by the :term:`BSP`. Applications
 may change the device. The directives provided by the Kernel Character I/O
 Support are:
 
-* :ref:`InterfaceRtemsPutc` - Outputs the character to the kernel character
+- :ref:`InterfaceRtemsPutc` - Outputs the character to the kernel character
   output device.
 
-* :ref:`InterfaceRtemsPutChar` - Puts the character using
+- :ref:`InterfaceRtemsPutChar` - Puts the character using
   :ref:`InterfaceRtemsPutc`
 
-* :ref:`InterfacePutk` - Outputs the characters of the string and a newline
+- :ref:`InterfacePutk` - Outputs the characters of the string and a newline
   character to the kernel character output device.
 
-* :ref:`InterfacePrintk` - Outputs the characters defined by the format string
+- :ref:`InterfacePrintk` - Outputs the characters defined by the format string
   and the arguments to the kernel character output device.
 
-* :ref:`InterfaceVprintk` - Outputs the characters defined by the format string
+- :ref:`InterfaceVprintk` - Outputs the characters defined by the format string
   and the variable argument list to the kernel character output device.
 
-* :ref:`InterfaceRtemsPrintkPrinter` - Outputs the characters defined by the
+- :ref:`InterfaceRtemsPrintkPrinter` - Outputs the characters defined by the
   format string and the variable argument list to the kernel character output
   device.
 
-* :ref:`InterfaceGetchark` - Tries to dequeue a character from the kernel
+- :ref:`InterfaceGetchark` - Tries to dequeue a character from the kernel
   character input device.

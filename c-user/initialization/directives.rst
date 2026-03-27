@@ -21,7 +21,7 @@
 .. _InitializationManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Initialization Manager. A subsection
 is dedicated to each of this manager's directives and lists the calling
@@ -40,7 +40,7 @@ sequence, parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsInitializeExecutive:
 
 rtems_initialize_executive()
-----------------------------
+****************************
 
 Initializes the system and starts multitasking.
 
@@ -64,6 +64,10 @@ termination.
 
 The following constraints apply to this directive:
 
-* The directive should be called by :c:func:`boot_card` only.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not return to the caller.
+- The directive should be called by :c:func:`boot_card` only.
+
+- The directive will not return to the caller.

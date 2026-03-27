@@ -23,7 +23,7 @@
 .. _MultiprocessingManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/mp/if/announce
@@ -57,5 +57,5 @@ to access the desired object.  Simply stated, RTEMS allows the entire system,
 both hardware and software, to be viewed logically as a single system. The
 directives provided by the Multiprocessing Manager are:
 
-* :ref:`InterfaceRtemsMultiprocessingAnnounce` - Announces the arrival of a
+- :ref:`InterfaceRtemsMultiprocessingAnnounce` - Announces the arrival of a
   packet.

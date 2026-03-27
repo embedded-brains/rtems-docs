@@ -1,6 +1,7 @@
 .. SPDX-License-Identifier: CC-BY-SA-4.0
 
 .. Copyright (C) 2022 On-Line Applications Research Corporation (OAR)
+.. Copyright (C) 2021 embedded brains GmbH & Co. KG
 
 .. This file is part of the RTEMS quality process and was automatically
 .. generated.  If you find something that needs to be fixed or
@@ -20,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-face
 
 FACE Technical Standard Related Configuration
-=============================================
+#############################################
 
 This section describes configuration options related to adapting
 RTEMS behavior to be aligned with the FACE Technical Standard.
@@ -49,7 +50,7 @@ and they are included in the "RTEMS POSIX 1003.1 Compliance Guide."
 .. _CONFIGURE_POSIX_TIMERS_FACE_BEHAVIOR:
 
 CONFIGURE_POSIX_TIMERS_FACE_BEHAVIOR
-------------------------------------
+************************************
 
 .. rubric:: CONSTANT:
 
@@ -74,3 +75,9 @@ systems as setting CLOCK_REALTIME will perturb any active timers.
 
 If this option is not defined, POSIX timers may be created to use the
 CLOCK_REALTIME in compliance with the POSIX specification.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.

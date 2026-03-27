@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-stackalloc
 
 Task Stack Allocator Configuration
-==================================
+##################################
 
 This section describes configuration options related to the task stack
 allocator.  RTEMS allows the application or BSP to define its own allocation
@@ -41,7 +41,7 @@ overflows are detected in hardware.
 .. _CONFIGURE_TASK_STACK_ALLOCATOR:
 
 CONFIGURE_TASK_STACK_ALLOCATOR
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -53,7 +53,7 @@ This configuration option is an initializer define.
 
 .. rubric:: DEFAULT VALUE:
 
-The default value is ``_Workspace_Allocate``, which indicates that task
+The default value is `_Workspace_Allocate`, which indicates that task
 stacks will be allocated from the RTEMS Workspace.
 
 .. rubric:: DESCRIPTION:
@@ -67,14 +67,14 @@ A correctly configured system shall configure the following to be consistent:
 
 * :ref:`CONFIGURE_TASK_STACK_ALLOCATOR_INIT`
 
-* ``CONFIGURE_TASK_STACK_ALLOCATOR``
+* `CONFIGURE_TASK_STACK_ALLOCATOR`
 
 * :ref:`CONFIGURE_TASK_STACK_DEALLOCATOR`
 
 .. rubric:: CONSTRAINTS:
 
 The value of the configuration option shall be defined to a valid function
-pointer of the type ``void *( *allocate )( size_t )``.
+pointer of the type `void *( *allocate )( size_t )`.
 
 .. Generated from spec:/acfg/if/task-stack-no-workspace
 
@@ -87,7 +87,7 @@ pointer of the type ``void *( *allocate )( size_t )``.
 .. _CONFIGURE_TASK_STACK_ALLOCATOR_AVOIDS_WORK_SPACE:
 
 CONFIGURE_TASK_STACK_ALLOCATOR_AVOIDS_WORK_SPACE
-------------------------------------------------
+************************************************
 
 .. rubric:: CONSTANT:
 
@@ -124,7 +124,7 @@ configured, see :ref:`CONFIGURE_TASK_STACK_ALLOCATOR`.
 .. _CONFIGURE_TASK_STACK_ALLOCATOR_FOR_IDLE:
 
 CONFIGURE_TASK_STACK_ALLOCATOR_FOR_IDLE
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -159,7 +159,7 @@ The
 
 * :ref:`CONFIGURE_IDLE_TASK_STORAGE_SIZE`, and
 
-* ``CONFIGURE_TASK_STACK_ALLOCATOR_FOR_IDLE``
+* `CONFIGURE_TASK_STACK_ALLOCATOR_FOR_IDLE`
 
 configuration options are mutually exclusive.
 
@@ -167,14 +167,14 @@ configuration options are mutually exclusive.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be defined to a valid function
-  pointer of the type ``void *( *allocate )( uint32_t, size_t * )``.
+- The value of the configuration option shall be defined to a valid function
+  pointer of the type `void *( **allocate )( uint32_t, size_t ** )`.
 
-* The IDLE task stack allocator shall return a pointer to the allocated memory
+- The IDLE task stack allocator shall return a pointer to the allocated memory
   area or terminate the system with a fatal error if the allocation request
   cannot be satisfied.
 
-* The IDLE task stack allocator may increase the size of the allocated memory
+- The IDLE task stack allocator may increase the size of the allocated memory
   area.
 
 .. Generated from spec:/acfg/if/task-stack-allocator-init
@@ -188,7 +188,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_TASK_STACK_ALLOCATOR_INIT:
 
 CONFIGURE_TASK_STACK_ALLOCATOR_INIT
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -211,7 +211,7 @@ initialization handler.
 
 A correctly configured system shall configure the following to be consistent:
 
-* ``CONFIGURE_TASK_STACK_ALLOCATOR_INIT``
+* `CONFIGURE_TASK_STACK_ALLOCATOR_INIT`
 
 * :ref:`CONFIGURE_TASK_STACK_ALLOCATOR`
 
@@ -219,9 +219,15 @@ A correctly configured system shall configure the following to be consistent:
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be defined to a valid function
-pointer of the type ``void ( *initialize )( size_t )`` or to `NULL
-<https://en.cppreference.com/w/c/types/NULL>`_.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be defined to a valid function
+  pointer of the type ``void ( *initialize )( size_t )`` or to `NULL
+  <https://en.cppreference.com/w/c/types/NULL>`_.
 
 .. Generated from spec:/acfg/if/task-stack-deallocator
 
@@ -235,7 +241,7 @@ pointer of the type ``void ( *initialize )( size_t )`` or to `NULL
 .. _CONFIGURE_TASK_STACK_DEALLOCATOR:
 
 CONFIGURE_TASK_STACK_DEALLOCATOR
---------------------------------
+********************************
 
 .. rubric:: CONSTANT:
 
@@ -247,7 +253,7 @@ This configuration option is an initializer define.
 
 .. rubric:: DEFAULT VALUE:
 
-The default value is ``_Workspace_Free``, which indicates that task stacks
+The default value is `_Workspace_Free`, which indicates that task stacks
 will be allocated from the RTEMS Workspace.
 
 .. rubric:: DESCRIPTION:
@@ -263,12 +269,12 @@ A correctly configured system shall configure the following to be consistent:
 
 * :ref:`CONFIGURE_TASK_STACK_ALLOCATOR`
 
-* ``CONFIGURE_TASK_STACK_DEALLOCATOR``
+* `CONFIGURE_TASK_STACK_DEALLOCATOR`
 
 .. rubric:: CONSTRAINTS:
 
 The value of the configuration option shall be defined to a valid function
-pointer of the type ``void ( *deallocate )( void * )``.
+pointer of the type `void ( **deallocate )( void ** )`.
 
 .. Generated from spec:/acfg/if/task-stack-from-alloc
 
@@ -282,7 +288,7 @@ pointer of the type ``void ( *deallocate )( void * )``.
 .. _CONFIGURE_TASK_STACK_FROM_ALLOCATOR:
 
 CONFIGURE_TASK_STACK_FROM_ALLOCATOR
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -308,7 +314,13 @@ configured, see :ref:`CONFIGURE_TASK_STACK_ALLOCATOR`.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be defined to a macro which accepts
-exactly one parameter and returns an unsigned integer.  The parameter will be
-an allocation size and the macro shall return this size plus the overhead of
-the allocator to manage an allocation request for this size.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be defined to a macro which
+  accepts exactly one parameter and returns an unsigned integer.  The parameter
+  will be an allocation size and the macro shall return this size plus the
+  overhead of the allocator to manage an allocation request for this size.

@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-mpci
 
 Multiprocessing Configuration
-=============================
+#############################
 
 This section describes multiprocessing related configuration options.
 The options are only used if RTEMS was built when the multiprocessing
@@ -42,7 +42,7 @@ support must not be confused with the SMP support.
 .. _CONFIGURE_EXTRA_MPCI_RECEIVE_SERVER_STACK:
 
 CONFIGURE_EXTRA_MPCI_RECEIVE_SERVER_STACK
------------------------------------------
+*****************************************
 
 .. rubric:: CONSTANT:
 
@@ -71,12 +71,16 @@ This configuration option is only evaluated if
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option shall be small enough so that the MPCI
+- The value of the configuration option shall be small enough so that the MPCI
   receive server stack area calculation carried out by ``<rtems/confdefs.h>``
   does not overflow an integer of type `size_t
   <https://en.cppreference.com/w/c/types/size_t>`_.
@@ -92,7 +96,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MP_APPLICATION:
 
 CONFIGURE_MP_APPLICATION
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -120,6 +124,12 @@ is not enabled (e.g. RTEMS was built without the multiprocessing build
 configuration option enabled).  Otherwise a compile time error in the
 configuration file will occur.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/mp-max-global-objects
 
 .. raw:: latex
@@ -131,7 +141,7 @@ configuration file will occur.
 .. _CONFIGURE_MP_MAXIMUM_GLOBAL_OBJECTS:
 
 CONFIGURE_MP_MAXIMUM_GLOBAL_OBJECTS
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -162,9 +172,13 @@ This configuration option is only evaluated if
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/mp-max-nodes
@@ -178,7 +192,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MP_MAXIMUM_NODES:
 
 CONFIGURE_MP_MAXIMUM_NODES
---------------------------
+**************************
 
 .. rubric:: CONSTANT:
 
@@ -206,9 +220,13 @@ This configuration option is only evaluated if
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/mp-max-proxies
@@ -222,7 +240,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MP_MAXIMUM_PROXIES:
 
 CONFIGURE_MP_MAXIMUM_PROXIES
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -256,9 +274,13 @@ This configuration option is only evaluated if
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.
 
 .. Generated from spec:/acfg/if/mp-mpci-table-pointer
@@ -272,7 +294,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MP_MPCI_TABLE_POINTER:
 
 CONFIGURE_MP_MPCI_TABLE_POINTER
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -284,7 +306,7 @@ This configuration option is an initializer define.
 
 .. rubric:: DEFAULT VALUE:
 
-The default value is ``&MPCI_table``.
+The default value is `&MPCI_table`.
 
 .. rubric:: DESCRIPTION:
 
@@ -302,8 +324,14 @@ This configuration option is only evaluated if
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be a pointer to
-:c:type:`rtems_mpci_table`.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be a pointer to
+  :c:type:`rtems_mpci_table`.
 
 .. Generated from spec:/acfg/if/mp-node-number
 
@@ -316,7 +344,7 @@ The value of the configuration option shall be a pointer to
 .. _CONFIGURE_MP_NODE_NUMBER:
 
 CONFIGURE_MP_NODE_NUMBER
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -328,7 +356,7 @@ This configuration option is an integer define.
 
 .. rubric:: DEFAULT VALUE:
 
-The default value is ``NODE_NUMBER``.
+The default value is `NODE_NUMBER`.
 
 .. rubric:: DESCRIPTION:
 
@@ -338,8 +366,8 @@ in a multiprocessor system.
 .. rubric:: NOTES:
 
 In the RTEMS Multiprocessing Test Suite, the node number is derived from
-the Makefile variable ``NODE_NUMBER``. The same code is compiled with the
-``NODE_NUMBER`` set to different values. The test programs behave
+the Makefile variable `NODE_NUMBER`. The same code is compiled with the
+`NODE_NUMBER` set to different values. The test programs behave
 differently based upon their node number.
 
 This configuration option is only evaluated if
@@ -349,7 +377,11 @@ This configuration option is only evaluated if
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to
   `UINT32_MAX <https://en.cppreference.com/w/c/types/integer>`_.

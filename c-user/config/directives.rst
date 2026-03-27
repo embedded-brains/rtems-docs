@@ -21,7 +21,7 @@
 .. _ApplicationConfigurationInformationDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Application Configuration
 Information. A subsection is dedicated to each of this manager's directives and
@@ -39,7 +39,7 @@ of the directive.
 .. _InterfaceRtemsGetBuildLabel:
 
 rtems_get_build_label()
------------------------
+***********************
 
 Gets the RTEMS build label.
 
@@ -72,9 +72,13 @@ performance limits.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-copyright-notice
 
@@ -87,7 +91,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsGetCopyrightNotice:
 
 rtems_get_copyright_notice()
-----------------------------
+****************************
 
 Gets the RTEMS copyright notice.
 
@@ -105,9 +109,13 @@ Returns a pointer to the RTEMS copyright notice.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-target-hash
 
@@ -120,7 +128,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsGetTargetHash:
 
 rtems_get_target_hash()
------------------------
+***********************
 
 Gets the RTEMS target hash.
 
@@ -153,9 +161,13 @@ different target systems.  See also :ref:`InterfaceRtemsGetBuildLabel`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-version-string
 
@@ -168,7 +180,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsGetVersionString:
 
 rtems_get_version_string()
---------------------------
+**************************
 
 Gets the RTEMS version string.
 
@@ -191,9 +203,13 @@ across RTEMS releases.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-do-zero-of-workspace
 
@@ -206,7 +222,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetDoZeroOfWorkspace:
 
 rtems_configuration_get_do_zero_of_workspace()
-----------------------------------------------
+**********************************************
 
 Indicates if the RTEMS Workspace is configured to be zeroed during system
 initialization for this application.
@@ -231,9 +247,13 @@ application configuration option.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-idle-task-stack-size
 
@@ -246,7 +266,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetIdleTaskStackSize:
 
 rtems_configuration_get_idle_task_stack_size()
-----------------------------------------------
+**********************************************
 
 Gets the IDLE task stack size in bytes of this application.
 
@@ -269,9 +289,9 @@ The IDLE task stack size is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-idle-task
 
@@ -284,7 +304,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetIdleTask:
 
 rtems_configuration_get_idle_task()
------------------------------------
+***********************************
 
 Gets the IDLE task body of this application.
 
@@ -307,9 +327,9 @@ application configuration option.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-interrupt-stack-size
 
@@ -322,7 +342,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetInterruptStackSize:
 
 rtems_configuration_get_interrupt_stack_size()
-----------------------------------------------
+**********************************************
 
 Gets the interrupt stack size in bytes of this application.
 
@@ -345,9 +365,9 @@ The interrupt stack size is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-barriers
 
@@ -360,7 +380,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumBarriers:
 
 rtems_configuration_get_maximum_barriers()
-------------------------------------------
+******************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicBarrier` objects configured
 for this application.
@@ -387,9 +407,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-extensions
 
@@ -402,7 +422,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumExtensions:
 
 rtems_configuration_get_maximum_extensions()
---------------------------------------------
+********************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicUserExt` objects configured
 for this application.
@@ -429,9 +449,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-message-queues
 
@@ -444,7 +464,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumMessageQueues:
 
 rtems_configuration_get_maximum_message_queues()
-------------------------------------------------
+************************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicMessage` objects configured
 for this application.
@@ -471,9 +491,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-partitions
 
@@ -486,7 +506,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumPartitions:
 
 rtems_configuration_get_maximum_partitions()
---------------------------------------------
+********************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicPart` objects configured for
 this application.
@@ -513,9 +533,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-periods
 
@@ -528,7 +548,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumPeriods:
 
 rtems_configuration_get_maximum_periods()
------------------------------------------
+*****************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicRatemon` objects configured
 for this application.
@@ -555,9 +575,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-ports
 
@@ -570,7 +590,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumPorts:
 
 rtems_configuration_get_maximum_ports()
----------------------------------------
+***************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicDPMem` objects configured for
 this application.
@@ -597,9 +617,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-processors
 
@@ -612,7 +632,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumProcessors:
 
 rtems_configuration_get_maximum_processors()
---------------------------------------------
+********************************************
 
 Gets the maximum number of processors configured for this application.
 
@@ -640,9 +660,9 @@ evaluates to one.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-regions
 
@@ -655,7 +675,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumRegions:
 
 rtems_configuration_get_maximum_regions()
------------------------------------------
+*****************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicRegion` objects configured for
 this application.
@@ -682,9 +702,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-semaphores
 
@@ -697,7 +717,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumSemaphores:
 
 rtems_configuration_get_maximum_semaphores()
---------------------------------------------
+********************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicSem` objects configured for
 this application.
@@ -724,9 +744,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-tasks
 
@@ -739,7 +759,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumTasks:
 
 rtems_configuration_get_maximum_tasks()
----------------------------------------
+***************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicTasks` objects configured for
 this application.
@@ -766,9 +786,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-maximum-timers
 
@@ -781,7 +801,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMaximumTimers:
 
 rtems_configuration_get_maximum_timers()
-----------------------------------------
+****************************************
 
 Gets the resource number of :ref:`RTEMSAPIClassicTimer` objects configured for
 this application.
@@ -808,9 +828,9 @@ application configuration option.  See also
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-microseconds-per-tick
 
@@ -823,7 +843,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMicrosecondsPerTick:
 
 rtems_configuration_get_microseconds_per_tick()
------------------------------------------------
+***********************************************
 
 Gets the number of microseconds per clock tick configured for this application.
 
@@ -847,9 +867,9 @@ The number of microseconds per :term:`clock tick` is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-milliseconds-per-tick
 
@@ -862,7 +882,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetMillisecondsPerTick:
 
 rtems_configuration_get_milliseconds_per_tick()
------------------------------------------------
+***********************************************
 
 Gets the number of milliseconds per clock tick configured for this application.
 
@@ -886,9 +906,9 @@ The number of milliseconds per :term:`clock tick` is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-nanoseconds-per-tick
 
@@ -901,7 +921,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetNanosecondsPerTick:
 
 rtems_configuration_get_nanoseconds_per_tick()
-----------------------------------------------
+**********************************************
 
 Gets the number of microseconds per clock tick configured for this application.
 
@@ -925,9 +945,9 @@ The number of nanoseconds per :term:`clock tick` is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-number-of-initial-extensions
 
@@ -940,7 +960,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetNumberOfInitialExtensions:
 
 rtems_configuration_get_number_of_initial_extensions()
-------------------------------------------------------
+******************************************************
 
 Gets the number of initial extensions configured for this application.
 
@@ -964,9 +984,13 @@ related options.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-stack-allocate-for-idle-hook
 
@@ -979,7 +1003,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetStackAllocateForIdleHook:
 
 rtems_configuration_get_stack_allocate_for_idle_hook()
-------------------------------------------------------
+******************************************************
 
 Gets the task stack allocator allocate hook used to allocate the stack of each
 :term:`IDLE task` configured for this application.
@@ -1006,9 +1030,9 @@ option.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-stack-allocate-hook
 
@@ -1021,7 +1045,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetStackAllocateHook:
 
 rtems_configuration_get_stack_allocate_hook()
----------------------------------------------
+*********************************************
 
 Gets the task stack allocator allocate hook configured for this application.
 
@@ -1044,9 +1068,9 @@ The task stack allocator allocate hook is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-stack-allocate-init-hook
 
@@ -1059,7 +1083,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetStackAllocateInitHook:
 
 rtems_configuration_get_stack_allocate_init_hook()
---------------------------------------------------
+**************************************************
 
 Gets the task stack allocator initialization hook configured for this
 application.
@@ -1084,9 +1108,13 @@ The task stack allocator initialization hook is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-stack-allocator-avoids-work-space
 
@@ -1099,7 +1127,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetStackAllocatorAvoidsWorkSpace:
 
 rtems_configuration_get_stack_allocator_avoids_work_space()
------------------------------------------------------------
+***********************************************************
 
 Indicates if the task stack allocator is configured to avoid the RTEMS
 Workspace for this application.
@@ -1125,9 +1153,9 @@ configuration option.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-stack-free-hook
 
@@ -1140,7 +1168,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetStackFreeHook:
 
 rtems_configuration_get_stack_free_hook()
------------------------------------------
+*****************************************
 
 Gets the task stack allocator free hook configured for this application.
 
@@ -1163,9 +1191,9 @@ The task stack allocator free hook is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-stack-space-size
 
@@ -1178,7 +1206,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetStackSpaceSize:
 
 rtems_configuration_get_stack_space_size()
-------------------------------------------
+******************************************
 
 Gets the configured size in bytes of the memory space used to allocate thread
 stacks for this application.
@@ -1203,9 +1231,13 @@ application configuration time.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-ticks-per-timeslice
 
@@ -1218,7 +1250,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetTicksPerTimeslice:
 
 rtems_configuration_get_ticks_per_timeslice()
----------------------------------------------
+*********************************************
 
 Gets the clock ticks per timeslice configured for this application.
 
@@ -1241,9 +1273,9 @@ The :term:`clock ticks <clock tick>` per timeslice is defined by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-unified-work-area
 
@@ -1256,7 +1288,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetUnifiedWorkArea:
 
 rtems_configuration_get_unified_work_area()
--------------------------------------------
+*******************************************
 
 Indicates if the RTEMS Workspace and C Program Heap are configured to be
 unified for this application.
@@ -1281,9 +1313,13 @@ configuration option.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-user-extension-table
 
@@ -1296,7 +1332,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetUserExtensionTable:
 
 rtems_configuration_get_user_extension_table()
-----------------------------------------------
+**********************************************
 
 Gets the initial extensions table configured for this application.
 
@@ -1317,9 +1353,13 @@ application.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-user-multiprocessing-table
 
@@ -1332,7 +1372,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetUserMultiprocessingTable:
 
 rtems_configuration_get_user_multiprocessing_table()
-----------------------------------------------------
+****************************************************
 
 Gets the MPCI configuration table configured for this application.
 
@@ -1353,9 +1393,13 @@ application.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-work-space-size
 
@@ -1368,7 +1412,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetWorkSpaceSize:
 
 rtems_configuration_get_work_space_size()
------------------------------------------
+*****************************************
 
 Gets the RTEMS Workspace size in bytes configured for this application.
 
@@ -1386,9 +1430,13 @@ Returns the RTEMS Workspace size in bytes configured for this application.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/get-api-configuration
 
@@ -1401,7 +1449,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsConfigurationGetRtemsApiConfiguration:
 
 rtems_configuration_get_rtems_api_configuration()
--------------------------------------------------
+*************************************************
 
 Gets the Classic API Configuration Table of this application.
 
@@ -1420,9 +1468,13 @@ Returns a pointer to the Classic API Configuration Table of this application.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/resource-is-unlimited
 
@@ -1435,7 +1487,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsResourceIsUnlimited:
 
 rtems_resource_is_unlimited()
------------------------------
+*****************************
 
 Indicates if the resource is unlimited.
 
@@ -1458,11 +1510,15 @@ Returns true, if the resource is unlimited, otherwise false.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/resource-maximum-per-allocation
 
@@ -1475,7 +1531,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsResourceMaximumPerAllocation:
 
 rtems_resource_maximum_per_allocation()
----------------------------------------
+***************************************
 
 Gets the maximum number per allocation of a resource number.
 
@@ -1498,11 +1554,15 @@ Returns the maximum number per allocation of a resource number.
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/config/if/resource-unlimited
 
@@ -1515,7 +1575,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsResourceUnlimited:
 
 rtems_resource_unlimited()
---------------------------
+**************************
 
 Augments the resource number so that it indicates an unlimited resource.
 
@@ -1543,8 +1603,12 @@ This directive should be used to configure unlimited objects, see
 
 The following constraints apply to this directive:
 
-* The directive is implemented by a macro and may be called from within C/C++
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
+
+- The directive is implemented by a macro and may be called from within C/C++
   constant expressions.  In addition, a function implementation of the
   directive exists for bindings to other programming languages.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.

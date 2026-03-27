@@ -21,7 +21,7 @@
 .. _RegionManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Region Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -39,7 +39,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsRegionCreate:
 
 rtems_region_create()
----------------------
+*********************
 
 Creates a region.
 
@@ -97,11 +97,11 @@ will be an integral multiple of ``page_size``.  The specified page size will be
 aligned to an implementation-dependent minimum alignment if necessary.
 
 The **attribute set** specified in ``attribute_set`` is built through a
-*bitwise or* of the attribute constants described below.  Not all combinations
-of attributes are allowed.  Some attributes are mutually exclusive.  If
-mutually exclusive attributes are combined, the behaviour is undefined.
-Attributes not mentioned below are not evaluated by this directive and have no
-effect.  Default attributes can be selected by using the
+**bitwise or** of the attribute constants described below.  Not all
+combinations of attributes are allowed.  Some attributes are mutually
+exclusive.  If mutually exclusive attributes are combined, the behaviour is
+undefined.  Attributes not mentioned below are not evaluated by this directive
+and have no effect.  Default attributes can be selected by using the
 :c:macro:`RTEMS_DEFAULT_ATTRIBUTES` constant.
 
 The **task wait queue discipline** is selected by the mutually exclusive
@@ -152,17 +152,21 @@ the local RNCB free pool and initializes it.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The number of regions available to the application is configured through the
+- The number of regions available to the application is configured through the
   :ref:`CONFIGURE_MAXIMUM_REGIONS` application configuration option.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may allocate memory from the RTEMS
   Workspace.
 
@@ -177,7 +181,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionIdent:
 
 rtems_region_ident()
---------------------
+********************
 
 Identifies a region by the object name.
 
@@ -233,9 +237,13 @@ the region.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/region/if/delete
 
@@ -249,7 +257,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionDelete:
 
 rtems_region_delete()
----------------------
+*********************
 
 Deletes the region.
 
@@ -289,17 +297,21 @@ The :term:`RNCB` for the deleted region is reclaimed by RTEMS.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The calling task does not have to be the task that created the object.  Any
+- The calling task does not have to be the task that created the object.  Any
   local task that knows the object identifier can delete the object.
 
-* Where the object class corresponding to the directive is configured to use
+- Where the object class corresponding to the directive is configured to use
   unlimited objects, the directive may free memory to the RTEMS Workspace.
 
 .. Generated from spec:/rtems/region/if/extend
@@ -315,7 +327,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionExtend:
 
 rtems_region_extend()
----------------------
+*********************
 
 Extends the region.
 
@@ -375,11 +387,15 @@ memory area will corrupt the heap resulting in undefined behaviour.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/region/if/get-segment
@@ -394,7 +410,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionGetSegment:
 
 rtems_region_get_segment()
---------------------------
+**************************
 
 Gets a segment from the region.
 
@@ -435,12 +451,12 @@ Gets a segment from the region.
 
 This directive gets a segment from the region specified by ``id``.
 
-The **option set** specified in ``option_set`` is built through a *bitwise or*
-of the option constants described below.  Not all combinations of options are
-allowed.  Some options are mutually exclusive.  If mutually exclusive options
-are combined, the behaviour is undefined.  Options not mentioned below are not
-evaluated by this directive and have no effect. Default options can be selected
-by using the :c:macro:`RTEMS_DEFAULT_OPTIONS` constant.
+The **option set** specified in ``option_set`` is built through a **bitwise
+or** of the option constants described below.  Not all combinations of options
+are allowed.  Some options are mutually exclusive.  If mutually exclusive
+options are combined, the behaviour is undefined.  Options not mentioned below
+are not evaluated by this directive and have no effect. Default options can be
+selected by using the :c:macro:`RTEMS_DEFAULT_OPTIONS` constant.
 
 The calling task can **wait** or **try to get** a segment from the region
 according to the mutually exclusive :c:macro:`RTEMS_WAIT` and
@@ -508,18 +524,22 @@ size because a segment size is always a multiple of the region's page size.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* When the request cannot be immediately satisfied and the
+- When the request cannot be immediately satisfied and the
   :c:macro:`RTEMS_WAIT` option is set, the calling task blocks at some point
   during the directive call.
 
-* The timeout functionality of the directive requires a :term:`clock tick`.
+- The timeout functionality of the directive requires a :term:`clock tick`.
 
 .. Generated from spec:/rtems/region/if/return-segment
 
@@ -533,7 +553,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionReturnSegment:
 
 rtems_region_return_segment()
------------------------------
+*****************************
 
 Returns the segment to the region.
 
@@ -585,14 +605,18 @@ tasks are waiting for a segment and the following conditions exist:
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may be called from within task context.
+
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/region/if/resize-segment
@@ -607,7 +631,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionResizeSegment:
 
 rtems_region_resize_segment()
------------------------------
+*****************************
 
 Changes the size of the segment.
 
@@ -675,11 +699,15 @@ segment.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/region/if/get-information
@@ -694,7 +722,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionGetInformation:
 
 rtems_region_get_information()
-------------------------------
+******************************
 
 Gets the region information.
 
@@ -737,10 +765,10 @@ information will be returned in the structure pointed to by ``the_info``.
 
 .. rubric:: NOTES:
 
-This is primarily intended as a mechanism to obtain a diagnostic information.
-This method forms am O(n) scan of the free and an O(n) scan of the used blocks
-in the region to calculate the information provided. Given that the execution
-time is driven by the number of used and free blocks, it can take a
+This is primarily intended as a mechanism to obtain diagnostic information.
+This directive performs an O(n) scan of the free and an O(n) scan of the used
+blocks in the region to calculate the information provided. Given that the
+execution time is driven by the number of used and free blocks, it can take a
 non-deterministic time to execute.
 
 To get only the free information of the region use
@@ -750,11 +778,15 @@ To get only the free information of the region use
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/region/if/get-free-information
@@ -769,7 +801,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionGetFreeInformation:
 
 rtems_region_get_free_information()
------------------------------------
+***********************************
 
 Gets the region free information.
 
@@ -816,23 +848,27 @@ This directive uses the same structure to return information as the
 :ref:`InterfaceRtemsRegionGetInformation` directive but does not fill in the
 used information.
 
-This is primarily intended as a mechanism to obtain a diagnostic information.
-This method forms am O(n) scan of the free in the region to calculate the
-information provided. Given that the execution time is driven by the number of
-used and free blocks, it can take a non-deterministic time to execute.
-Typically, there are many used blocks and a much smaller number of used blocks
-making a call to this directive less expensive than a call to
+This is primarily intended as a mechanism to obtain diagnostic information.
+This directive performs an O(n) scan of the free blocks in the region to
+calculate the information provided. Given that the execution time is driven by
+the number of used and free blocks, it can take a non-deterministic time to
+execute. Typically, there are many used blocks and a much smaller number of
+free blocks making a call to this directive less expensive than a call to
 :ref:`InterfaceRtemsRegionGetInformation`.
 
 .. rubric:: CONSTRAINTS:
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/region/if/get-segment-size
@@ -847,7 +883,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsRegionGetSegmentSize:
 
 rtems_region_get_segment_size()
--------------------------------
+*******************************
 
 Gets the size of the region segment.
 
@@ -908,9 +944,13 @@ size because a segment size is always a multiple of the region's page size.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive may be called from within task context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.

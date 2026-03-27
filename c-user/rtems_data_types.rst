@@ -21,23 +21,25 @@
 .. index:: RTEMS Data Types
 .. index:: data types
 
-RTEMS Data Types
-****************
+.. _RTEMSDataTypes:
 
-.. _Introduction:
+RTEMS Data Types
+################
+
+.. _RTEMSDataTypesIntroduction:
 
 Introduction
-============
+************
 
 This chapter contains a complete list of the RTEMS primitive data types in
 alphabetical order.  This is intended to be an overview and the user is
 encouraged to look at the appropriate chapters in the manual for more
 information about the usage of the various data types.
 
-.. _ListOfDataTypes:
+.. _RTEMSDataTypesListOfDataTypes:
 
 List of Data Types
-==================
+******************
 
 The following is a complete list of the RTEMS primitive data types in
 alphabetical order:
@@ -49,7 +51,7 @@ alphabetical order:
 .. _InterfaceBSPOutputCharFunctionType:
 
 BSP_output_char_function_type
------------------------------
+=============================
 
 Polled character output functions shall have this type.
 
@@ -60,7 +62,7 @@ Polled character output functions shall have this type.
 .. _InterfaceBSPPollingGetcharFunctionType:
 
 BSP_polling_getchar_function_type
----------------------------------
+=================================
 
 Polled character input functions shall have this type.
 
@@ -71,7 +73,7 @@ Polled character input functions shall have this type.
 .. _InterfaceTimerClasses:
 
 Timer_Classes
--------------
+=============
 
 The timer class indicates how the timer was most recently fired.
 
@@ -104,7 +106,7 @@ TIMER_TIME_OF_DAY_ON_TASK
 .. _InterfaceRtemsApiConfigurationTable:
 
 rtems_api_configuration_table
------------------------------
+=============================
 
 This structure contains a summary of the Classic API configuration.
 
@@ -173,7 +175,7 @@ configuration table.
 .. _InterfaceRtemsAsr:
 
 rtems_asr
----------
+=========
 
 This type defines the return type of routines which are used to process
 asynchronous signals.
@@ -190,7 +192,7 @@ code.
 .. _InterfaceRtemsAsrEntry:
 
 rtems_asr_entry
----------------
+===============
 
 This type defines the prototype of routines which are used to process
 asynchronous signals.
@@ -202,7 +204,7 @@ asynchronous signals.
 .. _InterfaceRtemsAssertContext:
 
 rtems_assert_context
---------------------
+====================
 
 This structure provides the context in which an assertion failed.
 
@@ -230,7 +232,7 @@ failed_expression
 .. _InterfaceRtemsAttribute:
 
 rtems_attribute
----------------
+===============
 
 This type represents Classic API attributes.
 
@@ -245,7 +247,7 @@ Attributes are primarily used when creating objects.
 .. _InterfaceRtemsDeviceDriver:
 
 rtems_device_driver
--------------------
+===================
 
 This type shall be used in device driver entry declarations and definitions.
 
@@ -261,7 +263,7 @@ type definition helps to document device driver entries in the source code.
 .. _InterfaceRtemsDeviceDriverEntry:
 
 rtems_device_driver_entry
--------------------------
+=========================
 
 Device driver entries shall have this type.
 
@@ -272,7 +274,7 @@ Device driver entries shall have this type.
 .. _InterfaceRtemsDeviceMajorNumber:
 
 rtems_device_major_number
--------------------------
+=========================
 
 This integer type represents the major number of devices.
 
@@ -289,7 +291,7 @@ The major number of a device is determined by
 .. _InterfaceRtemsDeviceMinorNumber:
 
 rtems_device_minor_number
--------------------------
+=========================
 
 This integer type represents the minor number of devices.
 
@@ -304,7 +306,7 @@ The minor number of devices is managed by the device driver.
 .. _InterfaceRtemsDriverAddressTable:
 
 rtems_driver_address_table
---------------------------
+==========================
 
 This structure contains the device driver entries.
 
@@ -346,7 +348,7 @@ This structure is used to register a device driver via
 .. _InterfaceRtemsEventSet:
 
 rtems_event_set
----------------
+===============
 
 This integer type represents a bit field which can hold exactly 32 individual
 events.
@@ -358,7 +360,7 @@ events.
 .. _InterfaceRtemsExceptionFrame:
 
 rtems_exception_frame
----------------------
+=====================
 
 This structure represents an architecture-dependent exception frame.
 
@@ -369,7 +371,7 @@ This structure represents an architecture-dependent exception frame.
 .. _InterfaceRtemsExtensionsTable:
 
 rtems_extensions_table
-----------------------
+======================
 
 The extensions table contains a set of extensions which may be registered in
 the system through the :ref:`CONFIGURE_INITIAL_EXTENSIONS` application
@@ -382,7 +384,7 @@ configuration option or the :ref:`InterfaceRtemsExtensionCreate` directive.
 .. _InterfaceRtemsFatalCode:
 
 rtems_fatal_code
-----------------
+================
 
 This integer type represents system termination codes.
 
@@ -402,7 +404,7 @@ termination source, see :ref:`InterfaceRtemsFatalSource`.
 .. _InterfaceRtemsFatalExtension:
 
 rtems_fatal_extension
----------------------
+=====================
 
 Fatal extensions are invoked when the system should terminate.
 
@@ -423,8 +425,7 @@ Fatal extensions are invoked when the system should terminate.
 
 .. rubric:: NOTES:
 
-The fatal extensions are invoked in :term:`extension forward order` and with
-maskable interrupts disabled.
+The fatal extensions are invoked in :term:`extension forward order`.
 
 The fatal extension should be extremely careful with respect to the RTEMS
 directives it calls.  Depending on the system termination source, the system
@@ -440,7 +441,7 @@ sets`, see :ref:`CONFIGURE_INITIAL_EXTENSIONS`.
 .. _InterfaceRtemsFatalSource:
 
 rtems_fatal_source
-------------------
+==================
 
 This enumeration represents system termination sources.
 
@@ -456,7 +457,7 @@ system termination source, see :ref:`InterfaceRtemsFatalCode`.
 .. _InterfaceRtemsId:
 
 rtems_id
---------
+========
 
 This type represents RTEMS object identifiers.
 
@@ -467,7 +468,7 @@ This type represents RTEMS object identifiers.
 .. _InterfaceRtemsInitializationTasksTable:
 
 rtems_initialization_tasks_table
---------------------------------
+================================
 
 This structure defines the properties of the Classic API user initialization
 task.
@@ -502,7 +503,7 @@ argument
 .. _InterfaceRtemsInterruptAttributes:
 
 rtems_interrupt_attributes
---------------------------
+==========================
 
 This structure provides the attributes of an interrupt vector.
 
@@ -588,23 +589,6 @@ trigger_signal
     triggered by messages, :ref:`InterfaceRtemsInterruptRaise`, or
     :ref:`InterfaceRtemsInterruptRaiseOn`.
 
-can_get_priority
-    This member is true, if the priority of the interrupt vector can be
-    obtained by :ref:`InterfaceRtemsInterruptGetPriority`, otherwise it is
-    false.
-
-can_set_priority
-    This member is true, if the priority of the interrupt vector can be set by
-    :ref:`InterfaceRtemsInterruptSetPriority`, otherwise it is false.
-
-maximum_priority
-    This member represents the maximum priority value of the interrupt vector.
-    By convention, the minimum priority value is zero.  Lower priority values
-    shall be associated with a higher importance.  The higher the priority
-    value, the less important is the service of the associated interrupt
-    vector.  Where nested interrupts are supported, interrupts with a lower
-    priority value may preempt other interrupts having a higher priority value.
-
 .. rubric:: DESCRIPTION:
 
 The :ref:`InterfaceRtemsInterruptGetAttributes` directive may be used to obtain
@@ -617,7 +601,7 @@ the attributes of an interrupt vector.
 .. _InterfaceRtemsInterruptEntry:
 
 rtems_interrupt_entry
----------------------
+=====================
 
 This structure represents an interrupt entry.
 
@@ -641,7 +625,7 @@ from an interrupt vector by :ref:`InterfaceRtemsInterruptEntryRemove`.
 .. _InterfaceRtemsInterruptHandler:
 
 rtems_interrupt_handler
------------------------
+=======================
 
 Interrupt handler routines shall have this type.
 
@@ -652,7 +636,7 @@ Interrupt handler routines shall have this type.
 .. _InterfaceRtemsInterruptLevel:
 
 rtems_interrupt_level
----------------------
+=====================
 
 This integer type represents interrupt levels.
 
@@ -663,7 +647,7 @@ This integer type represents interrupt levels.
 .. _InterfaceRtemsInterruptLock:
 
 rtems_interrupt_lock
---------------------
+====================
 
 This structure represents an ISR lock.
 
@@ -677,7 +661,6 @@ demands of an application.  All lock operations do not use the lock object
 parameter if lock objects are not needed.
 
 .. code-block:: c
-    :linenos:
 
     #include <rtems.h>
 
@@ -699,7 +682,7 @@ parameter if lock objects are not needed.
 .. _InterfaceRtemsInterruptLockContext:
 
 rtems_interrupt_lock_context
-----------------------------
+============================
 
 This structure provides an ISR lock context for acquire and release pairs.
 
@@ -710,7 +693,7 @@ This structure provides an ISR lock context for acquire and release pairs.
 .. _InterfaceRtemsInterruptPerHandlerRoutine:
 
 rtems_interrupt_per_handler_routine
------------------------------------
+===================================
 
 Visitor routines invoked by :ref:`InterfaceRtemsInterruptHandlerIterate` shall
 have this type.
@@ -722,7 +705,7 @@ have this type.
 .. _InterfaceRtemsInterruptServerAction:
 
 rtems_interrupt_server_action
------------------------------
+=============================
 
 This structure represents an interrupt server action.
 
@@ -742,7 +725,7 @@ point of view.  Members shall not be accessed directly.
 .. _InterfaceRtemsInterruptServerConfig:
 
 rtems_interrupt_server_config
------------------------------
+=============================
 
 This structure defines an interrupt server configuration.
 
@@ -761,7 +744,7 @@ See also :ref:`InterfaceRtemsInterruptServerCreate`.
 .. _InterfaceRtemsInterruptServerControl:
 
 rtems_interrupt_server_control
-------------------------------
+==============================
 
 This structure represents an interrupt server.
 
@@ -783,7 +766,7 @@ interrupt server support.
 .. _InterfaceRtemsInterruptServerEntry:
 
 rtems_interrupt_server_entry
-----------------------------
+============================
 
 This structure represents an interrupt server entry.
 
@@ -808,7 +791,7 @@ be serviced by :ref:`InterfaceRtemsInterruptServerEntrySubmit`.
 .. _InterfaceRtemsInterruptServerRequest:
 
 rtems_interrupt_server_request
-------------------------------
+==============================
 
 This structure represents an interrupt server request.
 
@@ -833,7 +816,7 @@ to be serviced by :ref:`InterfaceRtemsInterruptServerRequestSubmit`.
 .. _InterfaceRtemsInterruptSignalVariant:
 
 rtems_interrupt_signal_variant
-------------------------------
+==============================
 
 This enumeration provides interrupt trigger signal variants.
 
@@ -870,7 +853,7 @@ RTEMS_INTERRUPT_SIGNAL_EDGE_RAISING
 .. _InterfaceRtemsInterval:
 
 rtems_interval
---------------
+==============
 
 This type represents clock tick intervals.
 
@@ -881,7 +864,7 @@ This type represents clock tick intervals.
 .. _InterfaceRtemsIsr:
 
 rtems_isr
----------
+=========
 
 This type defines the return type of interrupt service routines.
 
@@ -897,7 +880,7 @@ code.
 .. _InterfaceRtemsIsrEntry:
 
 rtems_isr_entry
----------------
+===============
 
 Interrupt service routines installed by :ref:`InterfaceRtemsInterruptCatch`
 shall have this type.
@@ -909,7 +892,7 @@ shall have this type.
 .. _InterfaceRtemsMessageQueueConfig:
 
 rtems_message_queue_config
---------------------------
+==========================
 
 This structure defines the configuration of a message queue constructed by
 :ref:`InterfaceRtemsMessageQueueConstruct`.
@@ -954,7 +937,7 @@ attributes
 .. _InterfaceRtemsMode:
 
 rtems_mode
-----------
+==========
 
 This type represents a Classic API task mode set.
 
@@ -965,7 +948,7 @@ This type represents a Classic API task mode set.
 .. _InterfaceRtemsMpPacketClasses:
 
 rtems_mp_packet_classes
------------------------
+=======================
 
 This enumeration defines the MPCI packet classes.
 
@@ -976,7 +959,7 @@ This enumeration defines the MPCI packet classes.
 .. _InterfaceRtemsMpciEntry:
 
 rtems_mpci_entry
-----------------
+================
 
 MPCI handler routines shall have this return type.
 
@@ -987,7 +970,7 @@ MPCI handler routines shall have this return type.
 .. _InterfaceRtemsMpciGetPacketEntry:
 
 rtems_mpci_get_packet_entry
----------------------------
+===========================
 
 MPCI get packet routines shall have this type.
 
@@ -998,7 +981,7 @@ MPCI get packet routines shall have this type.
 .. _InterfaceRtemsMpciInitializationEntry:
 
 rtems_mpci_initialization_entry
--------------------------------
+===============================
 
 MPCI initialization routines shall have this type.
 
@@ -1009,7 +992,7 @@ MPCI initialization routines shall have this type.
 .. _InterfaceRtemsMpciReceivePacketEntry:
 
 rtems_mpci_receive_packet_entry
--------------------------------
+===============================
 
 MPCI receive packet routines shall have this type.
 
@@ -1020,7 +1003,7 @@ MPCI receive packet routines shall have this type.
 .. _InterfaceRtemsMpciReturnPacketEntry:
 
 rtems_mpci_return_packet_entry
-------------------------------
+==============================
 
 MPCI return packet routines shall have this type.
 
@@ -1031,7 +1014,7 @@ MPCI return packet routines shall have this type.
 .. _InterfaceRtemsMpciSendPacketEntry:
 
 rtems_mpci_send_packet_entry
-----------------------------
+============================
 
 MPCI send packet routines shall have this type.
 
@@ -1042,7 +1025,7 @@ MPCI send packet routines shall have this type.
 .. _InterfaceRtemsMpciTable:
 
 rtems_mpci_table
-----------------
+================
 
 This type represents the user-provided MPCI control.
 
@@ -1053,7 +1036,7 @@ This type represents the user-provided MPCI control.
 .. _InterfaceRtemsMultiprocessingTable:
 
 rtems_multiprocessing_table
----------------------------
+===========================
 
 This type represents the user-provided MPCI configuration.
 
@@ -1064,7 +1047,7 @@ This type represents the user-provided MPCI configuration.
 .. _InterfaceRtemsName:
 
 rtems_name
-----------
+==========
 
 This type represents Classic API object names.
 
@@ -1081,7 +1064,7 @@ characters.  A value of zero may have a special meaning in some directives.
 .. _InterfaceRtemsObjectApiClassInformation:
 
 rtems_object_api_class_information
-----------------------------------
+==================================
 
 This structure is used to return information to the application about the
 objects configured for a specific API/Class combination.
@@ -1113,7 +1096,7 @@ unallocated
 .. _InterfaceRtemsOption:
 
 rtems_option
-------------
+============
 
 This type represents a Classic API directive option set.
 
@@ -1124,7 +1107,7 @@ This type represents a Classic API directive option set.
 .. _InterfaceRtemsPacketPrefix:
 
 rtems_packet_prefix
--------------------
+===================
 
 This type represents the prefix found at the beginning of each MPCI packet sent
 between nodes.
@@ -1136,7 +1119,7 @@ between nodes.
 .. _InterfaceRtemsRateMonotonicPeriodStates:
 
 rtems_rate_monotonic_period_states
-----------------------------------
+==================================
 
 This enumeration defines the states in which a period may be.
 
@@ -1162,7 +1145,7 @@ RATE_MONOTONIC_EXPIRED
 .. _InterfaceRtemsRateMonotonicPeriodStatistics:
 
 rtems_rate_monotonic_period_statistics
---------------------------------------
+======================================
 
 This structure provides the statistics of a period.
 
@@ -1202,7 +1185,7 @@ total_wall_time
 .. _InterfaceRtemsRateMonotonicPeriodStatus:
 
 rtems_rate_monotonic_period_status
-----------------------------------
+==================================
 
 This structure provides the detailed status of a period.
 
@@ -1229,101 +1212,6 @@ executed_since_last_period
 postponed_jobs_count
     This member contains the count of jobs which are not released yet.
 
-.. Handwritten 
-
-.. index:: rtems_regulator_attributes
-
-.. _InterfaceRtemsRegulatorAttributes:
-
-rtems_regulator_attributes
---------------------------
-
-This structure defines the configuration of a regulator created by
-:ref:`InterfaceRtemsRegulatorCreate`.
-
-.. rubric:: MEMBERS:
-
-deliverer
-  This member contains a pointer to an application function invoked by
-  the Delivery thread to output a message to the destination.
-
-deliverer_context
-  This member contains a pointer to an application defined context which
-  is passed to delivery function.
-
-maximum_message_size
-  This member contains the maximum size message to process.
-
-maximum_messages
-  This member contains the maximum number of messages to be able to buffer.
-
-output_thread_priority
-  This member contains the priority of output thread.
-
-output_thread_stack_size
-  This member contains the Stack size of output thread.
-
-output_thread_period
-  This member contains the period (in ticks) of output thread.
-
-maximum_to_dequeue_per_period
-  This member contains the maximum number of messages the output thread
-  should dequeue and deliver per period.
-
-.. rubric:: NOTES:
-
-This type is passed as an argument to :ref:`InterfaceRtemsRegulatorCreate`.
-
-.. Handwritten 
-
-.. index:: rtems_regulator_deliverer
-
-.. _InterfaceRtemsRegulatorDeliverer:
-
-rtems_regulator_deliverer
--------------------------
-
-This type represents the function signature used to specify a delivery
-function for the RTEMS Regulator.
-
-.. rubric:: NOTES:
-
-This type is used in the :ref:`InterfaceRtemsRegulatorAttributes`
-structure which is passed as an argument to
-:ref:`InterfaceRtemsRegulatorCreate`.
-
-.. Handwritten 
-
-.. index:: rtems_regulator_statistics
-
-.. _InterfaceRtemsRegulatorStatistics:
-
-rtems_regulator_statistics
---------------------------
-
-This structure defines the statistics maintained by each Regulator instance.
-
-.. rubric:: MEMBERS:
-
-obtained
-  This member contains the number of successfully obtained buffers.
-
-released
-  This member contains the number of successfully released buffers.
-
-delivered
-  This member contains the number of successfully delivered buffers.
-
-period_statistics
-  This member contains the Rate Monotonic Period
-  statistics for the Delivery Thread. It is an instance of the
-  :ref:`InterfaceRtemsRateMonotonicPeriodStatistics` structure.
-
-.. rubric:: NOTES:
-
-This type is passed as an argument to
-:ref:`InterfaceRtemsRegulatorGetStatistics`.
-
 .. Generated from spec:/rtems/signal/if/set
 
 .. index:: rtems_signal_set
@@ -1331,7 +1219,7 @@ This type is passed as an argument to
 .. _InterfaceRtemsSignalSet:
 
 rtems_signal_set
-----------------
+================
 
 This integer type represents a bit field which can hold exactly 32 individual
 signals.
@@ -1343,7 +1231,7 @@ signals.
 .. _InterfaceRtemsStackAllocateHook:
 
 rtems_stack_allocate_hook
--------------------------
+=========================
 
 A thread stack allocator allocate handler shall have this type.
 
@@ -1354,7 +1242,7 @@ A thread stack allocator allocate handler shall have this type.
 .. _InterfaceRtemsStackAllocateInitHook:
 
 rtems_stack_allocate_init_hook
-------------------------------
+==============================
 
 A task stack allocator initialization handler shall have this type.
 
@@ -1365,7 +1253,7 @@ A task stack allocator initialization handler shall have this type.
 .. _InterfaceRtemsStackFreeHook:
 
 rtems_stack_free_hook
----------------------
+=====================
 
 A task stack allocator free handler shall have this type.
 
@@ -1376,7 +1264,7 @@ A task stack allocator free handler shall have this type.
 .. _InterfaceRtemsStatusCode:
 
 rtems_status_code
------------------
+=================
 
 This enumeration provides status codes for directives of the Classic API.
 
@@ -1495,7 +1383,7 @@ RTEMS_PROXY_BLOCKING
 .. _InterfaceRtemsTask:
 
 rtems_task
-----------
+==========
 
 This type defines the return type of task entry points.
 
@@ -1510,7 +1398,7 @@ This type can be used to document task entry points in the source code.
 .. _InterfaceRtemsTaskArgument:
 
 rtems_task_argument
--------------------
+===================
 
 This integer type represents task argument values.
 
@@ -1526,7 +1414,7 @@ enough to represent pointer values and 32-bit unsigned integers.
 .. _InterfaceRtemsTaskBeginExtension:
 
 rtems_task_begin_extension
---------------------------
+==========================
 
 Task begin extensions are invoked when a task begins execution.
 
@@ -1555,7 +1443,7 @@ The task begin extensions may be called as a result of a task restart through
 .. _InterfaceRtemsTaskConfig:
 
 rtems_task_config
------------------
+=================
 
 This structure defines the configuration of a task constructed by
 :ref:`InterfaceRtemsTaskConstruct`.
@@ -1630,7 +1518,7 @@ attributes
 .. _InterfaceRtemsTaskCreateExtension:
 
 rtems_task_create_extension
----------------------------
+===========================
 
 Task create extensions are invoked when a task is created.
 
@@ -1671,7 +1559,7 @@ this case, all task delete extensions are invoked, see
 .. _InterfaceRtemsTaskDeleteExtension:
 
 rtems_task_delete_extension
----------------------------
+===========================
 
 Task delete extensions are invoked when a task is deleted.
 
@@ -1705,7 +1593,7 @@ extension set.
 .. _InterfaceRtemsTaskEntry:
 
 rtems_task_entry
-----------------
+================
 
 This type defines the :term:`task entry` point of an RTEMS task.
 
@@ -1716,7 +1604,7 @@ This type defines the :term:`task entry` point of an RTEMS task.
 .. _InterfaceRtemsTaskExittedExtension:
 
 rtems_task_exitted_extension
-----------------------------
+============================
 
 Task exitted extensions are invoked when a task entry returns.
 
@@ -1736,7 +1624,7 @@ The task exitted extensions are invoked in :term:`extension forward order`.
 .. _InterfaceRtemsTaskPriority:
 
 rtems_task_priority
--------------------
+===================
 
 This integer type represents task priorities of the Classic API.
 
@@ -1747,7 +1635,7 @@ This integer type represents task priorities of the Classic API.
 .. _InterfaceRtemsTaskRestartExtension:
 
 rtems_task_restart_extension
-----------------------------
+============================
 
 Task restart extensions are invoked when a task restarts.
 
@@ -1778,7 +1666,7 @@ recursion.
 .. _InterfaceRtemsTaskStartExtension:
 
 rtems_task_start_extension
---------------------------
+==========================
 
 Task start extensions are invoked when a task was made ready for the first
 time.
@@ -1808,7 +1696,7 @@ configurations, see :ref:`InterfaceRtemsTaskSwitchExtension` and
 .. _InterfaceRtemsTaskSwitchExtension:
 
 rtems_task_switch_extension
----------------------------
+===========================
 
 Task switch extensions are invoked when a thread switch from an executing
 thread to a heir thread takes place.
@@ -1861,7 +1749,7 @@ extensions.  A global SMP lock should be avoided for performance reasons, see
 .. _InterfaceRtemsTaskTerminateExtension:
 
 rtems_task_terminate_extension
-------------------------------
+==============================
 
 Task terminate extensions are invoked when a task terminates.
 
@@ -1890,7 +1778,7 @@ recursion.
 .. _InterfaceRtemsTaskVisitor:
 
 rtems_task_visitor
-------------------
+==================
 
 Visitor routines invoked by :ref:`InterfaceRtemsTaskIterate` shall have this
 type.
@@ -1902,7 +1790,7 @@ type.
 .. _InterfaceRtemsTcb:
 
 rtems_tcb
----------
+=========
 
 This structure represents the :term:`TCB`.
 
@@ -1913,7 +1801,7 @@ This structure represents the :term:`TCB`.
 .. _InterfaceRtemsTimeOfDay:
 
 rtems_time_of_day
------------------
+=================
 
 This type represents Classic API calendar times.
 
@@ -1948,7 +1836,7 @@ ticks
 .. _InterfaceRtemsTimerInformation:
 
 rtems_timer_information
------------------------
+=======================
 
 The structure contains information about a timer.
 
@@ -1977,7 +1865,7 @@ stop_time
 .. _InterfaceRtemsTimerServiceRoutine:
 
 rtems_timer_service_routine
----------------------------
+===========================
 
 This type defines the return type of routines which can be fired by directives
 of the Timer Manager.
@@ -1993,7 +1881,7 @@ This type can be used to document timer service routines in the source code.
 .. _InterfaceRtemsTimerServiceRoutineEntry:
 
 rtems_timer_service_routine_entry
----------------------------------
+=================================
 
 This type defines the prototype of routines which can be fired by directives of
 the Timer Manager.
@@ -2005,6 +1893,6 @@ the Timer Manager.
 .. _InterfaceRtemsVectorNumber:
 
 rtems_vector_number
--------------------
+===================
 
 This integer type represents interrupt vector numbers.

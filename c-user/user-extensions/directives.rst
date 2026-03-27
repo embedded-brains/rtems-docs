@@ -21,7 +21,7 @@
 .. _UserExtensionsManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the User Extensions Manager. A
 subsection is dedicated to each of this manager's directives and lists the
@@ -40,7 +40,7 @@ directive.
 .. _InterfaceRtemsExtensionCreate:
 
 rtems_extension_create()
-------------------------
+************************
 
 Creates an extension set.
 
@@ -123,14 +123,14 @@ For control and maintenance of the extension set, RTEMS allocates a
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The number of extension sets available to the application is configured
+- The number of extension sets available to the application is configured
   through the :ref:`CONFIGURE_MAXIMUM_USER_EXTENSIONS` application
   configuration option.
 
@@ -146,7 +146,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsExtensionDelete:
 
 rtems_extension_delete()
-------------------------
+************************
 
 Deletes the extension set.
 
@@ -182,14 +182,14 @@ The :term:`ESCB` for the deleted extension set is reclaimed by RTEMS.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive may be called from within task context.
+- The directive may be called from within task context.
 
-* The directive may obtain and release the object allocator mutex.  This may
+- The directive may obtain and release the object allocator mutex.  This may
   cause the calling task to be preempted.
 
-* The calling task does not have to be the task that created the object.  Any
+- The calling task does not have to be the task that created the object.  Any
   local task that knows the object identifier can delete the object.
 
 .. Generated from spec:/rtems/userext/if/ident
@@ -203,7 +203,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsExtensionIdent:
 
 rtems_extension_ident()
------------------------
+***********************
 
 Identifies an extension set by the object name.
 
@@ -260,6 +260,6 @@ access the extension set.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within device driver initialization context.
+- The directive may be called from within device driver initialization context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.

@@ -23,7 +23,7 @@
 .. _ClockManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/clock/if/set
@@ -59,111 +59,111 @@ Introduction
 The Clock Manager provides support for time of day and other time related
 capabilities. The directives provided by the Clock Manager are:
 
-* :ref:`InterfaceRtemsClockSet` - Sets the :term:`CLOCK_REALTIME` to the time
+- :ref:`InterfaceRtemsClockSet` - Sets the :term:`CLOCK_REALTIME` to the time
   of day.
 
-* :ref:`InterfaceRtemsClockGetTod` - Gets the time of day associated with the
+- :ref:`InterfaceRtemsClockGetTod` - Gets the time of day associated with the
   current :term:`CLOCK_REALTIME`.
 
-* :ref:`InterfaceRtemsClockGetTodTimeval` - Gets the seconds and microseconds
+- :ref:`InterfaceRtemsClockGetTodTimeval` - Gets the seconds and microseconds
   elapsed since the :term:`Unix epoch` and the current :term:`CLOCK_REALTIME`.
 
-* :ref:`InterfaceRtemsClockGetRealtime` - Gets the time elapsed since the
+- :ref:`InterfaceRtemsClockGetRealtime` - Gets the time elapsed since the
   :term:`Unix epoch` measured using :term:`CLOCK_REALTIME` in seconds and
   nanoseconds format.
 
-* :ref:`InterfaceRtemsClockGetRealtimeBintime` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetRealtimeBintime` - Gets the time elapsed since
   the :term:`Unix epoch` measured using :term:`CLOCK_REALTIME` in binary time
   format.
 
-* :ref:`InterfaceRtemsClockGetRealtimeTimeval` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetRealtimeTimeval` - Gets the time elapsed since
   the :term:`Unix epoch` measured using :term:`CLOCK_REALTIME` in seconds and
   microseconds format.
 
-* :ref:`InterfaceRtemsClockGetRealtimeCoarse` - Gets the time elapsed since the
+- :ref:`InterfaceRtemsClockGetRealtimeCoarse` - Gets the time elapsed since the
   :term:`Unix epoch` measured using :term:`CLOCK_REALTIME` in coarse resolution
   in seconds and nanoseconds format.
 
-* :ref:`InterfaceRtemsClockGetRealtimeCoarseBintime` - Gets the time elapsed
+- :ref:`InterfaceRtemsClockGetRealtimeCoarseBintime` - Gets the time elapsed
   since the :term:`Unix epoch` measured using :term:`CLOCK_REALTIME` in coarse
   resolution in binary time format.
 
-* :ref:`InterfaceRtemsClockGetRealtimeCoarseTimeval` - Gets the time elapsed
+- :ref:`InterfaceRtemsClockGetRealtimeCoarseTimeval` - Gets the time elapsed
   since the :term:`Unix epoch` measured using :term:`CLOCK_REALTIME` in coarse
   resolution in seconds and microseconds format.
 
-* :ref:`InterfaceRtemsClockGetMonotonic` - Gets the time elapsed since some
+- :ref:`InterfaceRtemsClockGetMonotonic` - Gets the time elapsed since some
   fixed time point in the past measured using the :term:`CLOCK_MONOTONIC` in
   seconds and nanoseconds format.
 
-* :ref:`InterfaceRtemsClockGetMonotonicBintime` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetMonotonicBintime` - Gets the time elapsed since
   some fixed time point in the past measured using the :term:`CLOCK_MONOTONIC`
   in binary time format.
 
-* :ref:`InterfaceRtemsClockGetMonotonicSbintime` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetMonotonicSbintime` - Gets the time elapsed since
   some fixed time point in the past measured using the :term:`CLOCK_MONOTONIC`
   in signed binary time format.
 
-* :ref:`InterfaceRtemsClockGetMonotonicTimeval` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetMonotonicTimeval` - Gets the time elapsed since
   some fixed time point in the past measured using the :term:`CLOCK_MONOTONIC`
   in seconds and microseconds format.
 
-* :ref:`InterfaceRtemsClockGetMonotonicCoarse` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetMonotonicCoarse` - Gets the time elapsed since
   some fixed time point in the past measured using the :term:`CLOCK_MONOTONIC`
   in coarse resolution in seconds and nanoseconds format.
 
-* :ref:`InterfaceRtemsClockGetMonotonicCoarseBintime` - Gets the time elapsed
+- :ref:`InterfaceRtemsClockGetMonotonicCoarseBintime` - Gets the time elapsed
   since some fixed time point in the past measured using the
   :term:`CLOCK_MONOTONIC` in coarse resolution in binary time format.
 
-* :ref:`InterfaceRtemsClockGetMonotonicCoarseTimeval` - Gets the time elapsed
+- :ref:`InterfaceRtemsClockGetMonotonicCoarseTimeval` - Gets the time elapsed
   since some fixed time point in the past measured using the
   :term:`CLOCK_MONOTONIC` in coarse resolution in seconds and microseconds
   format.
 
-* :ref:`InterfaceRtemsClockGetBootTime` - Gets the time elapsed since the
+- :ref:`InterfaceRtemsClockGetBootTime` - Gets the time elapsed since the
   :term:`Unix epoch` at some time point during system initialization in seconds
   and nanoseconds format.
 
-* :ref:`InterfaceRtemsClockGetBootTimeBintime` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetBootTimeBintime` - Gets the time elapsed since
   the :term:`Unix epoch` at some time point during system initialization in
   binary time format.
 
-* :ref:`InterfaceRtemsClockGetBootTimeTimeval` - Gets the time elapsed since
+- :ref:`InterfaceRtemsClockGetBootTimeTimeval` - Gets the time elapsed since
   the :term:`Unix epoch` at some time point during system initialization in
   seconds and microseconds format.
 
-* :ref:`InterfaceRtemsClockGetSecondsSinceEpoch` - Gets the seconds elapsed
+- :ref:`InterfaceRtemsClockGetSecondsSinceEpoch` - Gets the seconds elapsed
   since the :term:`RTEMS epoch` and the current :term:`CLOCK_REALTIME`.
 
-* :ref:`InterfaceRtemsClockGetTicksPerSecond` - Gets the number of :term:`clock
+- :ref:`InterfaceRtemsClockGetTicksPerSecond` - Gets the number of :term:`clock
   ticks <clock tick>` per second configured for the application.
 
-* :ref:`InterfaceRtemsClockGetTicksSinceBoot` - Gets the number of :term:`clock
+- :ref:`InterfaceRtemsClockGetTicksSinceBoot` - Gets the number of :term:`clock
   ticks <clock tick>` since some time point during the system initialization or
   the last overflow of the clock tick counter.
 
-* :ref:`InterfaceRtemsClockGetUptime` - Gets the seconds and nanoseconds
+- :ref:`InterfaceRtemsClockGetUptime` - Gets the seconds and nanoseconds
   elapsed since some time point during the system initialization using
   :term:`CLOCK_MONOTONIC`.
 
-* :ref:`InterfaceRtemsClockGetUptimeTimeval` - Gets the seconds and
+- :ref:`InterfaceRtemsClockGetUptimeTimeval` - Gets the seconds and
   microseconds elapsed since some time point during the system initialization
   using :term:`CLOCK_MONOTONIC`.
 
-* :ref:`InterfaceRtemsClockGetUptimeSeconds` - Gets the seconds elapsed since
+- :ref:`InterfaceRtemsClockGetUptimeSeconds` - Gets the seconds elapsed since
   some time point during the system initialization using
   :term:`CLOCK_MONOTONIC`.
 
-* :ref:`InterfaceRtemsClockGetUptimeNanoseconds` - Gets the nanoseconds elapsed
+- :ref:`InterfaceRtemsClockGetUptimeNanoseconds` - Gets the nanoseconds elapsed
   since some time point during the system initialization using
   :term:`CLOCK_MONOTONIC`.
 
-* :ref:`InterfaceRtemsClockTickLater` - Gets a :term:`clock tick` value which
+- :ref:`InterfaceRtemsClockTickLater` - Gets a :term:`clock tick` value which
   is at least delta clock ticks in the future.
 
-* :ref:`InterfaceRtemsClockTickLaterUsec` - Gets a :term:`clock tick` value
+- :ref:`InterfaceRtemsClockTickLaterUsec` - Gets a :term:`clock tick` value
   which is at least delta microseconds in the future.
 
-* :ref:`InterfaceRtemsClockTickBefore` - Indicates if the current :term:`clock
+- :ref:`InterfaceRtemsClockTickBefore` - Indicates if the current :term:`clock
   tick` counter is before the ticks.

@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-idle
 
 Idle Task Configuration
-=======================
+#######################
 
 This section describes configuration options related to the idle tasks.
 
@@ -36,7 +36,7 @@ This section describes configuration options related to the idle tasks.
 .. _CONFIGURE_IDLE_TASK_BODY:
 
 CONFIGURE_IDLE_TASK_BODY
-------------------------
+************************
 
 .. rubric:: CONSTANT:
 
@@ -52,7 +52,7 @@ If the :ref:`CONFIGURE_DISABLE_BSP_SETTINGS` configuration option is not defined
 :c:macro:`BSP_IDLE_TASK_BODY` is provided by the
 :term:`BSP`, then the default value is defined by
 :c:macro:`BSP_IDLE_TASK_BODY`, otherwise the default value is
-``_CPU_Thread_Idle_body``.
+`_CPU_Thread_Idle_body`.
 
 .. rubric:: DESCRIPTION:
 
@@ -75,7 +75,7 @@ activity.
 .. rubric:: CONSTRAINTS:
 
 The value of the configuration option shall be defined to a valid function
-pointer of the type ``void *( *idle_body )( uintptr_t )``.
+pointer of the type `void *( *idle_body )( uintptr_t )`.
 
 .. Generated from spec:/acfg/if/idle-task-init-appl
 
@@ -88,7 +88,7 @@ pointer of the type ``void *( *idle_body )( uintptr_t )``.
 .. _CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION:
 
 CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION
--------------------------------------------
+*******************************************
 
 .. rubric:: CONSTANT:
 
@@ -130,7 +130,7 @@ options
 
 * :ref:`CONFIGURE_POSIX_INIT_THREAD_TABLE`, or
 
-* ``CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION``
+* `CONFIGURE_IDLE_TASK_INITIALIZES_APPLICATION`
 
 otherwise a compile time error in the configuration file will occur.
 
@@ -148,7 +148,7 @@ is configured, then no :ref:`GlobalConstruction` is performed.
 .. _CONFIGURE_IDLE_TASK_STACK_SIZE:
 
 CONFIGURE_IDLE_TASK_STACK_SIZE
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -180,10 +180,10 @@ In SMP configurations, there is one IDLE task per configured processor, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to a
+- The value of the configuration option shall be greater than or equal to a
   BSP-specific and application-specific minimum value.
 
-* The value of the configuration option shall be small enough so that the IDLE
+- The value of the configuration option shall be small enough so that the IDLE
   task stack area calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `size_t
   <https://en.cppreference.com/w/c/types/size_t>`_.
@@ -200,7 +200,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_IDLE_TASK_STORAGE_SIZE:
 
 CONFIGURE_IDLE_TASK_STORAGE_SIZE
---------------------------------
+********************************
 
 .. rubric:: CONSTANT:
 
@@ -248,7 +248,7 @@ architecture-specific overheads into account.
 
 The
 
-* ``CONFIGURE_IDLE_TASK_STORAGE_SIZE``, and
+* `CONFIGURE_IDLE_TASK_STORAGE_SIZE`, and
 
 * :ref:`CONFIGURE_TASK_STACK_ALLOCATOR_FOR_IDLE`
 

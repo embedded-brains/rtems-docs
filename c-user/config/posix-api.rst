@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-posix
 
 POSIX API Configuration
-=======================
+#######################
 
 This section describes configuration options related to the POSIX API.  Most
 POSIX API objects are available by default since RTEMS 5.1.  The queued signals
@@ -39,7 +39,7 @@ build configuration option.
 .. _CONFIGURE_MAXIMUM_POSIX_KEYS:
 
 CONFIGURE_MAXIMUM_POSIX_KEYS
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -67,15 +67,19 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -91,7 +95,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_POSIX_KEY_VALUE_PAIRS:
 
 CONFIGURE_MAXIMUM_POSIX_KEY_VALUE_PAIRS
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -125,15 +129,19 @@ is not `NULL <https://en.cppreference.com/w/c/types/NULL>`_, otherwise it is del
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -149,7 +157,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_POSIX_MESSAGE_QUEUES:
 
 CONFIGURE_MAXIMUM_POSIX_MESSAGE_QUEUES
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -179,20 +187,24 @@ store the messages of each message queue, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the RTEMS
+- The value of the configuration option shall be small enough so that the RTEMS
   Workspace size calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -208,7 +220,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_POSIX_QUEUED_SIGNALS:
 
 CONFIGURE_MAXIMUM_POSIX_QUEUED_SIGNALS
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -238,18 +250,22 @@ build configuration option enabled.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be greater than or equal to zero.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the RTEMS
+- The value of the configuration option shall be small enough so that the RTEMS
   Workspace size calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option shall be zero if the POSIX API is not
+- The value of the configuration option shall be zero if the POSIX API is not
   enabled (e.g. RTEMS was built without the ``RTEMS_POSIX_API = True`` build
   configuration option).  Otherwise a compile time error in the configuration
   file will occur.
@@ -265,7 +281,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_POSIX_SEMAPHORES:
 
 CONFIGURE_MAXIMUM_POSIX_SEMAPHORES
-----------------------------------
+**********************************
 
 .. rubric:: CONSTANT:
 
@@ -298,20 +314,24 @@ user-provided.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the RTEMS
+- The value of the configuration option shall be small enough so that the RTEMS
   Workspace size calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -327,7 +347,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_POSIX_SHMS:
 
 CONFIGURE_MAXIMUM_POSIX_SHMS
-----------------------------
+****************************
 
 .. rubric:: CONSTANT:
 
@@ -355,20 +375,24 @@ This object class can be configured in unlimited allocation mode, see
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the RTEMS
+- The value of the configuration option shall be small enough so that the RTEMS
   Workspace size calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
@@ -384,7 +408,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_POSIX_THREADS:
 
 CONFIGURE_MAXIMUM_POSIX_THREADS
--------------------------------
+*******************************
 
 .. rubric:: CONSTANT:
 
@@ -422,15 +446,19 @@ All POSIX threads have floating point enabled.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option shall be small enough so that the task
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
@@ -446,7 +474,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MAXIMUM_POSIX_TIMERS:
 
 CONFIGURE_MAXIMUM_POSIX_TIMERS
-------------------------------
+******************************
 
 .. rubric:: CONSTANT:
 
@@ -477,20 +505,24 @@ configuration option enabled.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be greater than or equal to zero.
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
 
-* The value of the configuration option shall be less than or equal to 65535.
+- The value of the configuration option shall be greater than or equal to zero.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to 65535.
+
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.
 
-* The value of the configuration option may be defined through
+- The value of the configuration option may be defined through
   :ref:`InterfaceRtemsResourceUnlimited` the enable unlimited objects for the
   object class, if the value passed to :ref:`InterfaceRtemsResourceUnlimited`
   satisfies all other constraints of the configuration option.
 
-* The value of the configuration option shall be zero if the POSIX API is not
+- The value of the configuration option shall be zero if the POSIX API is not
   enabled (e.g. RTEMS was built without the ``RTEMS_POSIX_API = True`` build
   configuration option).  Otherwise a compile time error in the configuration
   file will occur.
@@ -507,7 +539,7 @@ The following constraints apply to this configuration option:
 .. _CONFIGURE_MINIMUM_POSIX_THREAD_STACK_SIZE:
 
 CONFIGURE_MINIMUM_POSIX_THREAD_STACK_SIZE
------------------------------------------
+*****************************************
 
 .. rubric:: CONSTANT:
 
@@ -531,10 +563,14 @@ bytes for every POSIX thread in the system.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be small enough so that the task
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be small enough so that the task
   stack space calculation carried out by ``<rtems/confdefs.h>`` does not
   overflow an integer of type `uintptr_t
   <https://en.cppreference.com/w/c/types/integer>`_.
 
-* The value of the configuration option shall be greater than or equal to a
+- The value of the configuration option shall be greater than or equal to a
   BSP-specific and application-specific minimum value.

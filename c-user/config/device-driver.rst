@@ -21,7 +21,7 @@
 .. Generated from spec:/acfg/if/group-devdrv
 
 Device Driver Configuration
-===========================
+###########################
 
 This section describes configuration options related to the device drivers.
 Note that network device drivers are not covered by the following options.
@@ -37,7 +37,7 @@ Note that network device drivers are not covered by the following options.
 .. _CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER:
 
 CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER
-------------------------------------------------
+************************************************
 
 .. rubric:: CONSTANT:
 
@@ -67,7 +67,7 @@ The application shall define exactly one of the following configuration options
 
 * :ref:`CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER`,
 
-* ``CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER``, or
+* `CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER`, or
 
 * :ref:`CONFIGURE_APPLICATION_NEEDS_TIMER_DRIVER`,
 
@@ -84,7 +84,7 @@ otherwise a compile time error in the configuration file will occur.
 .. _CONFIGURE_APPLICATION_EXTRA_DRIVERS:
 
 CONFIGURE_APPLICATION_EXTRA_DRIVERS
------------------------------------
+***********************************
 
 .. rubric:: CONSTANT:
 
@@ -113,8 +113,14 @@ placement of application device driver initializers.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be a list of initializers for
-structures of type :ref:`InterfaceRtemsDriverAddressTable`.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be a list of initializers for
+  structures of type :ref:`InterfaceRtemsDriverAddressTable`.
 
 .. Generated from spec:/acfg/if/appl-needs-ata-driver
 
@@ -127,7 +133,7 @@ structures of type :ref:`InterfaceRtemsDriverAddressTable`.
 .. _CONFIGURE_APPLICATION_NEEDS_ATA_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_ATA_DRIVER
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -154,6 +160,12 @@ Most BSPs do not include support for an ATA Driver.
 If this option is defined and the BSP does not have this device driver, then
 the user will get a link time error for an undefined symbol.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/appl-needs-clock-driver
 
 .. raw:: latex
@@ -165,7 +177,7 @@ the user will get a link time error for an undefined symbol.
 .. _CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER
-----------------------------------------
+****************************************
 
 .. rubric:: CONSTANT:
 
@@ -192,7 +204,7 @@ which invokes a clock tick directive.
 
 The application shall define exactly one of the following configuration options
 
-* ``CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER``,
+* `CONFIGURE_APPLICATION_NEEDS_CLOCK_DRIVER`,
 
 * :ref:`CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER`, or
 
@@ -211,7 +223,7 @@ otherwise a compile time error in the configuration file will occur.
 .. _CONFIGURE_APPLICATION_NEEDS_CONSOLE_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_CONSOLE_DRIVER
-------------------------------------------
+******************************************
 
 .. rubric:: CONSTANT:
 
@@ -233,7 +245,7 @@ initialized during system initialization.
 
 .. rubric:: NOTES:
 
-The Console Driver is responsible for providing the :file:`/dev/console`
+The Console Driver is responsible for providing the {file}`/dev/console`
 device file.  This device is used to initialize the standard input, output,
 and error file descriptors.
 
@@ -242,13 +254,19 @@ properly without the need for the Console Driver to be configured.
 
 The
 
-* ``CONFIGURE_APPLICATION_NEEDS_CONSOLE_DRIVER``,
+* `CONFIGURE_APPLICATION_NEEDS_CONSOLE_DRIVER`,
 
 * :ref:`CONFIGURE_APPLICATION_NEEDS_SIMPLE_CONSOLE_DRIVER`, and
 
 * :ref:`CONFIGURE_APPLICATION_NEEDS_SIMPLE_TASK_CONSOLE_DRIVER`
 
 configuration options are mutually exclusive.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/appl-needs-framebuffer-driver
 
@@ -261,7 +279,7 @@ configuration options are mutually exclusive.
 .. _CONFIGURE_APPLICATION_NEEDS_FRAME_BUFFER_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_FRAME_BUFFER_DRIVER
------------------------------------------------
+***********************************************
 
 .. rubric:: CONSTANT:
 
@@ -289,6 +307,12 @@ because many boards do not include the required hardware.
 If this option is defined and the BSP does not have this device driver, then
 the user will get a link time error for an undefined symbol.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/appl-needs-ide-driver
 
 .. raw:: latex
@@ -300,7 +324,7 @@ the user will get a link time error for an undefined symbol.
 .. _CONFIGURE_APPLICATION_NEEDS_IDE_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_IDE_DRIVER
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -327,6 +351,12 @@ Most BSPs do not include support for an IDE Driver.
 If this option is defined and the BSP does not have this device driver, then
 the user will get a link time error for an undefined symbol.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/appl-needs-null-driver
 
 .. raw:: latex
@@ -339,7 +369,7 @@ the user will get a link time error for an undefined symbol.
 .. _CONFIGURE_APPLICATION_NEEDS_NULL_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_NULL_DRIVER
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -356,12 +386,18 @@ enabled.
 
 .. rubric:: DESCRIPTION:
 
-In case this configuration option is defined, then the :file:`/dev/null`
+In case this configuration option is defined, then the {file}`/dev/null`
 Driver is initialized during system initialization.
 
 .. rubric:: NOTES:
 
 This device driver is supported by all BSPs.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/appl-needs-rtc-driver
 
@@ -374,7 +410,7 @@ This device driver is supported by all BSPs.
 .. _CONFIGURE_APPLICATION_NEEDS_RTC_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_RTC_DRIVER
---------------------------------------
+**************************************
 
 .. rubric:: CONSTANT:
 
@@ -402,6 +438,12 @@ many boards do not include the required hardware.
 If this is defined and the BSP does not have this device driver, then the
 user will get a link time error for an undefined symbol.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/appl-needs-simple-console-driver
 
 .. raw:: latex
@@ -413,7 +455,7 @@ user will get a link time error for an undefined symbol.
 .. _CONFIGURE_APPLICATION_NEEDS_SIMPLE_CONSOLE_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_SIMPLE_CONSOLE_DRIVER
--------------------------------------------------
+*************************************************
 
 .. rubric:: CONSTANT:
 
@@ -435,7 +477,7 @@ is initialized during system initialization.
 
 .. rubric:: NOTES:
 
-This device driver is responsible for providing the :file:`/dev/console`
+This device driver is responsible for providing the {file}`/dev/console`
 device file.  This device is used to initialize the standard input, output,
 and error file descriptors.
 
@@ -450,11 +492,17 @@ The
 
 * :ref:`CONFIGURE_APPLICATION_NEEDS_CONSOLE_DRIVER`,
 
-* ``CONFIGURE_APPLICATION_NEEDS_SIMPLE_CONSOLE_DRIVER``, and
+* `CONFIGURE_APPLICATION_NEEDS_SIMPLE_CONSOLE_DRIVER`, and
 
 * :ref:`CONFIGURE_APPLICATION_NEEDS_SIMPLE_TASK_CONSOLE_DRIVER`
 
 configuration options are mutually exclusive.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/appl-needs-simple-task-console-driver
 
@@ -467,7 +515,7 @@ configuration options are mutually exclusive.
 .. _CONFIGURE_APPLICATION_NEEDS_SIMPLE_TASK_CONSOLE_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_SIMPLE_TASK_CONSOLE_DRIVER
-------------------------------------------------------
+******************************************************
 
 .. rubric:: CONSTANT:
 
@@ -489,7 +537,7 @@ Driver is initialized during system initialization.
 
 .. rubric:: NOTES:
 
-This device driver is responsible for providing the :file:`/dev/console`
+This device driver is responsible for providing the {file}`/dev/console`
 device file.  This device is used to initialize the standard input, output,
 and error file descriptors.
 
@@ -503,7 +551,7 @@ reads from the write buffer and outputs the characters via
 :ref:`InterfaceRtemsPutc`.  This task runs with the least important priority.
 The write buffer size is 2047 characters and it is not configurable.
 
-Use ``fsync( STDOUT_FILENO )`` or ``fdatasync( STDOUT_FILENO )`` to drain the
+Use `fsync( STDOUT_FILENO )` or `fdatasync( STDOUT_FILENO )` to drain the
 write buffer.
 
 The Termios framework is not used.  There is no support to change device
@@ -515,9 +563,15 @@ The
 
 * :ref:`CONFIGURE_APPLICATION_NEEDS_SIMPLE_CONSOLE_DRIVER`, and
 
-* ``CONFIGURE_APPLICATION_NEEDS_SIMPLE_TASK_CONSOLE_DRIVER``
+* `CONFIGURE_APPLICATION_NEEDS_SIMPLE_TASK_CONSOLE_DRIVER`
 
 configuration options are mutually exclusive.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/appl-needs-stub-driver
 
@@ -530,7 +584,7 @@ configuration options are mutually exclusive.
 .. _CONFIGURE_APPLICATION_NEEDS_STUB_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_STUB_DRIVER
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -555,6 +609,12 @@ initialized during system initialization.
 This device driver simply provides entry points that return successful and
 is primarily a test fixture. It is supported by all BSPs.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/appl-needs-timer-driver
 
 .. raw:: latex
@@ -566,7 +626,7 @@ is primarily a test fixture. It is supported by all BSPs.
 .. _CONFIGURE_APPLICATION_NEEDS_TIMER_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_TIMER_DRIVER
-----------------------------------------
+****************************************
 
 .. rubric:: CONSTANT:
 
@@ -597,9 +657,15 @@ The application shall define exactly one of the following configuration options
 
 * :ref:`CONFIGURE_APPLICATION_DOES_NOT_NEED_CLOCK_DRIVER`, or
 
-* ``CONFIGURE_APPLICATION_NEEDS_TIMER_DRIVER``,
+* `CONFIGURE_APPLICATION_NEEDS_TIMER_DRIVER`,
 
 otherwise a compile time error will occur.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/appl-needs-watchdog-driver
 
@@ -612,7 +678,7 @@ otherwise a compile time error will occur.
 .. _CONFIGURE_APPLICATION_NEEDS_WATCHDOG_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_WATCHDOG_DRIVER
--------------------------------------------
+*******************************************
 
 .. rubric:: CONSTANT:
 
@@ -640,6 +706,12 @@ because many boards do not include the required hardware.
 If this is defined and the BSP does not have this device driver, then the
 user will get a link time error for an undefined symbol.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/appl-needs-zero-driver
 
 .. raw:: latex
@@ -652,7 +724,7 @@ user will get a link time error for an undefined symbol.
 .. _CONFIGURE_APPLICATION_NEEDS_ZERO_DRIVER:
 
 CONFIGURE_APPLICATION_NEEDS_ZERO_DRIVER
----------------------------------------
+***************************************
 
 .. rubric:: CONSTANT:
 
@@ -669,12 +741,18 @@ enabled.
 
 .. rubric:: DESCRIPTION:
 
-In case this configuration option is defined, then the :file:`/dev/zero`
+In case this configuration option is defined, then the {file}`/dev/zero`
 Driver is initialized during system initialization.
 
 .. rubric:: NOTES:
 
 This device driver is supported by all BSPs.
+
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
 
 .. Generated from spec:/acfg/if/appl-prerequisite-drivers
 
@@ -687,7 +765,7 @@ This device driver is supported by all BSPs.
 .. _CONFIGURE_APPLICATION_PREREQUISITE_DRIVERS:
 
 CONFIGURE_APPLICATION_PREREQUISITE_DRIVERS
-------------------------------------------
+******************************************
 
 .. rubric:: CONSTANT:
 
@@ -717,8 +795,14 @@ of application device driver initializers.
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be a list of initializers for
-structures of type :ref:`InterfaceRtemsDriverAddressTable`.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be a list of initializers for
+  structures of type :ref:`InterfaceRtemsDriverAddressTable`.
 
 .. Generated from spec:/acfg/if/ata-driver-task-priority
 
@@ -731,7 +815,7 @@ structures of type :ref:`InterfaceRtemsDriverAddressTable`.
 .. _CONFIGURE_ATA_DRIVER_TASK_PRIORITY:
 
 CONFIGURE_ATA_DRIVER_TASK_PRIORITY
-----------------------------------
+**********************************
 
 .. rubric:: CONSTANT:
 
@@ -756,9 +840,15 @@ This configuration option is only evaluated if the configuration option
 
 .. rubric:: CONSTRAINTS:
 
-The value of the configuration option shall be a valid Classic API task
-priority.  The set of valid task priorities depends on the scheduler
-configuration.
+The following constraints apply to this configuration option:
+
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be a valid Classic API task
+  priority.  The set of valid task priorities depends on the scheduler
+  configuration.
 
 .. Generated from spec:/acfg/if/exception-to-signal-mapping
 
@@ -771,7 +861,7 @@ configuration.
 .. _CONFIGURE_EXCEPTION_TO_SIGNAL_MAPPING:
 
 CONFIGURE_EXCEPTION_TO_SIGNAL_MAPPING
--------------------------------------
+*************************************
 
 .. rubric:: CONSTANT:
 
@@ -799,6 +889,12 @@ task execution as necessary.
 
 This is especially useful for applications written in Ada or C++.
 
+.. rubric:: CONSTRAINTS:
+
+The configuration option is not included in the pre-qualified feature set of
+RTEMS.  Applications which are restricted to only use interfaces of the
+pre-qualified feature set of RTEMS shall not use the configuration option.
+
 .. Generated from spec:/acfg/if/max-drivers
 
 .. raw:: latex
@@ -810,7 +906,7 @@ This is especially useful for applications written in Ada or C++.
 .. _CONFIGURE_MAXIMUM_DRIVERS:
 
 CONFIGURE_MAXIMUM_DRIVERS
--------------------------
+*************************
 
 .. rubric:: CONSTANT:
 
@@ -877,12 +973,16 @@ configured device drivers.
 
 The following constraints apply to this configuration option:
 
-* The value of the configuration option shall be less than or equal to
+- The configuration option is not included in the pre-qualified feature set of
+  RTEMS.  Applications which are restricted to only use interfaces of the
+  pre-qualified feature set of RTEMS shall not use the configuration option.
+
+- The value of the configuration option shall be less than or equal to
   `SIZE_MAX <https://en.cppreference.com/w/c/types/limits>`_.
 
-* The value of the configuration option shall be greater than or equal than the
+- The value of the configuration option shall be greater than or equal than the
   number of statically configured device drivers.
 
-* The value of the configuration option shall be less than or equal to a
+- The value of the configuration option shall be less than or equal to a
   BSP-specific and application-specific value which depends on the size of the
   memory available to the application.

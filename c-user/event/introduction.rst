@@ -23,7 +23,7 @@
 .. _EventManagerIntroduction:
 
 Introduction
-============
+############
 
 .. The following list was generated from:
 .. spec:/rtems/event/if/send
@@ -33,7 +33,7 @@ The Event Manager provides a high performance method of inter-task
 communication and synchronization. The directives provided by the Event Manager
 are:
 
-* :ref:`InterfaceRtemsEventSend` - Sends the event set to the task.
+- :ref:`InterfaceRtemsEventSend` - Sends the event set to the task.
 
-* :ref:`InterfaceRtemsEventReceive` - Receives or gets an event set from the
+- :ref:`InterfaceRtemsEventReceive` - Receives or gets an event set from the
   calling task.

@@ -21,7 +21,7 @@
 .. _ClockManagerDirectives:
 
 Directives
-==========
+##########
 
 This section details the directives of the Clock Manager. A subsection is
 dedicated to each of this manager's directives and lists the calling sequence,
@@ -38,7 +38,7 @@ parameters, description, return values, and notes of the directive.
 .. _InterfaceRtemsClockSet:
 
 rtems_clock_set()
------------------
+*****************
 
 Sets the :term:`CLOCK_REALTIME` to the time of day.
 
@@ -99,18 +99,18 @@ once, they may return an error status.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive may change the priority of a task.  This may cause the calling
+- The directive may change the priority of a task.  This may cause the calling
   task to be preempted.
 
-* The directive may unblock a task.  This may cause the calling task to be
+- The directive may unblock a task.  This may cause the calling task to be
   preempted.
 
-* The time of day set by the directive shall be 1988-01-01T00:00:00.000000000Z
+- The time of day set by the directive shall be 1988-01-01T00:00:00.000000000Z
   or later.
 
-* The time of day set by the directive shall be before
+- The time of day set by the directive shall be before
   2100-01-01T00:00:00.000000000Z.
 
 .. Generated from spec:/rtems/clock/if/get-tod
@@ -124,7 +124,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetTod:
 
 rtems_clock_get_tod()
----------------------
+*********************
 
 Gets the time of day associated with the current :term:`CLOCK_REALTIME`.
 
@@ -159,11 +159,11 @@ Gets the time of day associated with the current :term:`CLOCK_REALTIME`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-tod-timeval
 
@@ -176,7 +176,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetTodTimeval:
 
 rtems_clock_get_tod_timeval()
------------------------------
+*****************************
 
 Gets the seconds and microseconds elapsed since the :term:`Unix epoch` and the
 current :term:`CLOCK_REALTIME`.
@@ -214,11 +214,15 @@ current :term:`CLOCK_REALTIME`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-realtime
 
@@ -231,7 +235,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetRealtime:
 
 rtems_clock_get_realtime()
---------------------------
+**************************
 
 Gets the time elapsed since the :term:`Unix epoch` measured using
 :term:`CLOCK_REALTIME` in seconds and nanoseconds format.
@@ -249,8 +253,9 @@ Gets the time elapsed since the :term:`Unix epoch` measured using
     <https://en.cppreference.com/w/c/chrono/timespec>`_ object.  The time
     elapsed since the :term:`Unix epoch` measured using the
     :term:`CLOCK_REALTIME` at some time point during the directive call will be
-    stored in this object.  Calling the directive with a pointer equal to `NULL
-    <https://en.cppreference.com/w/c/types/NULL>`_ is undefined behaviour.
+    stored in this object. A null pointer causes an acess atempt to an invalid
+    memory address, a trap is raised in some hardware configurations whereas in
+    others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -267,11 +272,11 @@ formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-realtime-bintime
 
@@ -284,7 +289,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetRealtimeBintime:
 
 rtems_clock_get_realtime_bintime()
-----------------------------------
+**********************************
 
 Gets the time elapsed since the :term:`Unix epoch` measured using
 :term:`CLOCK_REALTIME` in binary time format.
@@ -301,8 +306,9 @@ Gets the time elapsed since the :term:`Unix epoch` measured using
     This parameter is the pointer to a ``struct bintime`` object.  The time
     elapsed since the :term:`Unix epoch` measured using the
     :term:`CLOCK_REALTIME` at some time point during the directive call will be
-    stored in this object.  Calling the directive with a pointer equal to `NULL
-    <https://en.cppreference.com/w/c/types/NULL>`_ is undefined behaviour.
+    stored in this object. A null pointer causes an acess atempt to an invalid
+    memory address, a trap is raised in some hardware configurations whereas in
+    others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -319,11 +325,11 @@ formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-realtime-timeval
 
@@ -336,7 +342,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetRealtimeTimeval:
 
 rtems_clock_get_realtime_timeval()
-----------------------------------
+**********************************
 
 Gets the time elapsed since the :term:`Unix epoch` measured using
 :term:`CLOCK_REALTIME` in seconds and microseconds format.
@@ -354,8 +360,9 @@ Gets the time elapsed since the :term:`Unix epoch` measured using
     <https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html>`_
     object.  The time elapsed since the :term:`Unix epoch` measured using the
     :term:`CLOCK_REALTIME` at some time point during the directive call will be
-    stored in this object.  Calling the directive with a pointer equal to `NULL
-    <https://en.cppreference.com/w/c/types/NULL>`_ is undefined behaviour.
+    stored in this object. A null pointer causes an acess atempt to an invalid
+    memory address, a trap is raised in some hardware configurations whereas in
+    others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -372,11 +379,11 @@ formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-realtime-coarse
 
@@ -389,7 +396,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetRealtimeCoarse:
 
 rtems_clock_get_realtime_coarse()
----------------------------------
+*********************************
 
 Gets the time elapsed since the :term:`Unix epoch` measured using
 :term:`CLOCK_REALTIME` in coarse resolution in seconds and nanoseconds format.
@@ -407,9 +414,9 @@ Gets the time elapsed since the :term:`Unix epoch` measured using
     <https://en.cppreference.com/w/c/chrono/timespec>`_ object.  The time
     elapsed since the :term:`Unix epoch` measured using the
     :term:`CLOCK_REALTIME` at some time point close to the directive call will
-    be stored in this object.  Calling the directive with a pointer equal to
-    `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    be stored in this object. A null pointer causes an acess atempt to an
+    invalid memory address, a trap is raised in some hardware configurations
+    whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -426,11 +433,11 @@ alternative formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-realtime-coarse-bintime
 
@@ -443,7 +450,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetRealtimeCoarseBintime:
 
 rtems_clock_get_realtime_coarse_bintime()
------------------------------------------
+*****************************************
 
 Gets the time elapsed since the :term:`Unix epoch` measured using
 :term:`CLOCK_REALTIME` in coarse resolution in binary time format.
@@ -460,9 +467,9 @@ Gets the time elapsed since the :term:`Unix epoch` measured using
     This parameter is the pointer to a ``struct bintime`` object.  The time
     elapsed since the :term:`Unix epoch` measured using the
     :term:`CLOCK_REALTIME` at some time point close to the directive call will
-    be stored in this object.  Calling the directive with a pointer equal to
-    `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    be stored in this object. A null pointer causes an acess atempt to an
+    invalid memory address, a trap is raised in some hardware configurations
+    whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -479,11 +486,11 @@ alternative formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-realtime-coarse-timeval
 
@@ -496,7 +503,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetRealtimeCoarseTimeval:
 
 rtems_clock_get_realtime_coarse_timeval()
------------------------------------------
+*****************************************
 
 Gets the time elapsed since the :term:`Unix epoch` measured using
 :term:`CLOCK_REALTIME` in coarse resolution in seconds and microseconds format.
@@ -514,9 +521,9 @@ Gets the time elapsed since the :term:`Unix epoch` measured using
     <https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html>`_
     object.  The time elapsed since the :term:`Unix epoch` measured using the
     :term:`CLOCK_REALTIME` at some time point close to the directive call will
-    be stored in this object.  Calling the directive with a pointer equal to
-    `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    be stored in this object. A null pointer causes an acess atempt to an
+    invalid memory address, a trap is raised in some hardware configurations
+    whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -533,11 +540,11 @@ alternative formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-monotonic
 
@@ -550,7 +557,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetMonotonic:
 
 rtems_clock_get_monotonic()
----------------------------
+***************************
 
 Gets the time elapsed since some fixed time point in the past measured using
 the :term:`CLOCK_MONOTONIC` in seconds and nanoseconds format.
@@ -568,9 +575,9 @@ the :term:`CLOCK_MONOTONIC` in seconds and nanoseconds format.
     <https://en.cppreference.com/w/c/chrono/timespec>`_ object.  The time
     elapsed since some fixed time point in the past measured using the
     :term:`CLOCK_MONOTONIC` at some time point during the directive call will
-    be stored in this object.  Calling the directive with a pointer equal to
-    `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    be stored in this object. A null pointer causes an acess atempt to an
+    invalid memory address, a trap is raised in some hardware configurations
+    whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -588,11 +595,11 @@ formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-monotonic-bintime
 
@@ -605,7 +612,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetMonotonicBintime:
 
 rtems_clock_get_monotonic_bintime()
------------------------------------
+***********************************
 
 Gets the time elapsed since some fixed time point in the past measured using
 the :term:`CLOCK_MONOTONIC` in binary time format.
@@ -622,9 +629,9 @@ the :term:`CLOCK_MONOTONIC` in binary time format.
     This parameter is the pointer to a ``struct bintime`` object.  The time
     elapsed since some fixed time point in the past measured using the
     :term:`CLOCK_MONOTONIC` at some time point during the directive call will
-    be stored in this object.  Calling the directive with a pointer equal to
-    `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    be stored in this object. A null pointer causes an acess atempt to an
+    invalid memory address, a trap is raised in some hardware configurations
+    whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -642,11 +649,11 @@ formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-monotonic-sbintime
 
@@ -659,7 +666,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetMonotonicSbintime:
 
 rtems_clock_get_monotonic_sbintime()
-------------------------------------
+************************************
 
 Gets the time elapsed since some fixed time point in the past measured using
 the :term:`CLOCK_MONOTONIC` in signed binary time format.
@@ -689,11 +696,11 @@ formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-monotonic-timeval
 
@@ -706,7 +713,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetMonotonicTimeval:
 
 rtems_clock_get_monotonic_timeval()
------------------------------------
+***********************************
 
 Gets the time elapsed since some fixed time point in the past measured using
 the :term:`CLOCK_MONOTONIC` in seconds and microseconds format.
@@ -724,9 +731,9 @@ the :term:`CLOCK_MONOTONIC` in seconds and microseconds format.
     <https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html>`_
     object.  The time elapsed since some fixed time point in the past measured
     using the :term:`CLOCK_MONOTONIC` at some time point during the directive
-    call will be stored in this object.  Calling the directive with a pointer
-    equal to `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    call will be stored in this object. A null pointer causes an acess atempt
+    to an invalid memory address, a trap is raised in some hardware
+    configurations whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -744,11 +751,11 @@ formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-monotonic-coarse
 
@@ -761,7 +768,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetMonotonicCoarse:
 
 rtems_clock_get_monotonic_coarse()
-----------------------------------
+**********************************
 
 Gets the time elapsed since some fixed time point in the past measured using
 the :term:`CLOCK_MONOTONIC` in coarse resolution in seconds and nanoseconds
@@ -780,9 +787,9 @@ format.
     <https://en.cppreference.com/w/c/chrono/timespec>`_ object.  The time
     elapsed since some fixed time point in the past measured using the
     :term:`CLOCK_MONOTONIC` at some time point close to the directive call will
-    be stored in this object.  Calling the directive with a pointer equal to
-    `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    be stored in this object. A null pointer causes an acess atempt to an
+    invalid memory address, a trap is raised in some hardware configurations
+    whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -799,11 +806,11 @@ alternative formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-monotonic-coarse-bintime
 
@@ -816,7 +823,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetMonotonicCoarseBintime:
 
 rtems_clock_get_monotonic_coarse_bintime()
-------------------------------------------
+******************************************
 
 Gets the time elapsed since some fixed time point in the past measured using
 the :term:`CLOCK_MONOTONIC` in coarse resolution in binary time format.
@@ -833,9 +840,9 @@ the :term:`CLOCK_MONOTONIC` in coarse resolution in binary time format.
     This parameter is the pointer to a ``struct bintime`` object.  The time
     elapsed since some fixed time point in the past measured using the
     :term:`CLOCK_MONOTONIC` at some time point close to the directive call will
-    be stored in this object.  Calling the directive with a pointer equal to
-    `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    be stored in this object. A null pointer causes an acess atempt to an
+    invalid memory address, a trap is raised in some hardware configurations
+    whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -852,11 +859,11 @@ alternative formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-monotonic-coarse-timeval
 
@@ -869,7 +876,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetMonotonicCoarseTimeval:
 
 rtems_clock_get_monotonic_coarse_timeval()
-------------------------------------------
+******************************************
 
 Gets the time elapsed since some fixed time point in the past measured using
 the :term:`CLOCK_MONOTONIC` in coarse resolution in seconds and microseconds
@@ -888,9 +895,9 @@ format.
     <https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html>`_
     object.  The time elapsed since some fixed time point in the past measured
     using the :term:`CLOCK_MONOTONIC` at some time point close to the directive
-    call will be stored in this object.  Calling the directive with a pointer
-    equal to `NULL <https://en.cppreference.com/w/c/types/NULL>`_ is undefined
-    behaviour.
+    call will be stored in this object. A null pointer causes an acess atempt
+    to an invalid memory address, a trap is raised in some hardware
+    configurations whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -907,11 +914,11 @@ alternative formats.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-boot-time
 
@@ -924,7 +931,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetBootTime:
 
 rtems_clock_get_boot_time()
----------------------------
+***************************
 
 Gets the time elapsed since the :term:`Unix epoch` at some time point during
 system initialization in seconds and nanoseconds format.
@@ -941,9 +948,9 @@ system initialization in seconds and nanoseconds format.
     This parameter is the pointer to a `struct timespec
     <https://en.cppreference.com/w/c/chrono/timespec>`_ object.  The time
     elapsed since the :term:`Unix epoch` at some time point during system
-    initialization call will be stored in this object.  Calling the directive
-    with a pointer equal to `NULL
-    <https://en.cppreference.com/w/c/types/NULL>`_ is undefined behaviour.
+    initialization call will be stored in this object. A null pointer causes an
+    acess atempt to an invalid memory address, a trap is raised in some
+    hardware configurations whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -956,11 +963,11 @@ time.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-boot-time-bintime
 
@@ -973,7 +980,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetBootTimeBintime:
 
 rtems_clock_get_boot_time_bintime()
------------------------------------
+***********************************
 
 Gets the time elapsed since the :term:`Unix epoch` at some time point during
 system initialization in binary time format.
@@ -989,9 +996,9 @@ system initialization in binary time format.
 ``boot_time``
     This parameter is the pointer to a ``struct bintime`` object.  The time
     elapsed since the :term:`Unix epoch` at some time point during system
-    initialization call will be stored in this object.  Calling the directive
-    with a pointer equal to `NULL
-    <https://en.cppreference.com/w/c/types/NULL>`_ is undefined behaviour.
+    initialization call will be stored in this object. A null pointer causes an
+    acess atempt to an invalid memory address, a trap is raised in some
+    hardware configurations whereas in others garbage is stored  at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -1004,11 +1011,11 @@ time.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-boot-time-timeval
 
@@ -1021,7 +1028,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetBootTimeTimeval:
 
 rtems_clock_get_boot_time_timeval()
------------------------------------
+***********************************
 
 Gets the time elapsed since the :term:`Unix epoch` at some time point during
 system initialization in seconds and microseconds format.
@@ -1038,9 +1045,10 @@ system initialization in seconds and microseconds format.
     This parameter is the pointer to a `struct timeval
     <https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html>`_
     object.  The time elapsed since the :term:`Unix epoch` at some time point
-    during system initialization call will be stored in this object.  Calling
-    the directive with a pointer equal to `NULL
-    <https://en.cppreference.com/w/c/types/NULL>`_ is undefined behaviour.
+    during system initialization call will be stored in this object. A null
+    pointer causes an acess atempt to an invalid memory address, a trap is
+    raised in some hardware configurations whereas in others garbage is stored
+    at 0x00000000.
 
 .. rubric:: NOTES:
 
@@ -1053,11 +1061,11 @@ time.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-seconds-since-epoch
 
@@ -1070,7 +1078,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetSecondsSinceEpoch:
 
 rtems_clock_get_seconds_since_epoch()
--------------------------------------
+*************************************
 
 Gets the seconds elapsed since the :term:`RTEMS epoch` and the current
 :term:`CLOCK_REALTIME`.
@@ -1108,11 +1116,15 @@ Gets the seconds elapsed since the :term:`RTEMS epoch` and the current
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-ticks-per-second
 
@@ -1125,7 +1137,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetTicksPerSecond:
 
 rtems_clock_get_ticks_per_second()
-----------------------------------
+**********************************
 
 Gets the number of :term:`clock ticks <clock tick>` per second configured for
 the application.
@@ -1149,9 +1161,9 @@ The number of clock ticks per second is defined indirectly by the
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/clock/if/get-ticks-since-boot
 
@@ -1164,7 +1176,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetTicksSinceBoot:
 
 rtems_clock_get_ticks_since_boot()
-----------------------------------
+**********************************
 
 Gets the number of :term:`clock ticks <clock tick>` since some time point
 during the system initialization or the last overflow of the clock tick
@@ -1193,9 +1205,9 @@ way of obtaining similar information.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
 .. Generated from spec:/rtems/clock/if/get-uptime
 
@@ -1208,7 +1220,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetUptime:
 
 rtems_clock_get_uptime()
-------------------------
+************************
 
 Gets the seconds and nanoseconds elapsed since some time point during the
 system initialization using :term:`CLOCK_MONOTONIC`.
@@ -1241,11 +1253,11 @@ system initialization using :term:`CLOCK_MONOTONIC`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive may be called from within any runtime context.
 
-* The directive will not cause the calling task to be preempted.
+- The directive will not cause the calling task to be preempted.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-uptime-timeval
 
@@ -1258,7 +1270,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetUptimeTimeval:
 
 rtems_clock_get_uptime_timeval()
---------------------------------
+********************************
 
 Gets the seconds and microseconds elapsed since some time point during the
 system initialization using :term:`CLOCK_MONOTONIC`.
@@ -1283,11 +1295,15 @@ system initialization using :term:`CLOCK_MONOTONIC`.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-uptime-seconds
 
@@ -1300,7 +1316,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetUptimeSeconds:
 
 rtems_clock_get_uptime_seconds()
---------------------------------
+********************************
 
 Gets the seconds elapsed since some time point during the system initialization
 using :term:`CLOCK_MONOTONIC`.
@@ -1321,11 +1337,15 @@ initialization and some point during the directive call using
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/get-uptime-nanoseconds
 
@@ -1338,7 +1358,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockGetUptimeNanoseconds:
 
 rtems_clock_get_uptime_nanoseconds()
-------------------------------------
+************************************
 
 Gets the nanoseconds elapsed since some time point during the system
 initialization using :term:`CLOCK_MONOTONIC`.
@@ -1359,11 +1379,15 @@ initialization and some point during the directive call using
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/tick-later
 
@@ -1376,7 +1400,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockTickLater:
 
 rtems_clock_tick_later()
-------------------------
+************************
 
 Gets a :term:`clock tick` value which is at least delta clock ticks in the
 future.
@@ -1401,11 +1425,15 @@ ticks in the future.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/tick-later-usec
 
@@ -1418,7 +1446,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockTickLaterUsec:
 
 rtems_clock_tick_later_usec()
------------------------------
+*****************************
 
 Gets a :term:`clock tick` value which is at least delta microseconds in the
 future.
@@ -1443,11 +1471,15 @@ microseconds in the future.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
 
 .. Generated from spec:/rtems/clock/if/tick-before
 
@@ -1460,7 +1492,7 @@ The following constraints apply to this directive:
 .. _InterfaceRtemsClockTickBefore:
 
 rtems_clock_tick_before()
--------------------------
+*************************
 
 Indicates if the current :term:`clock tick` counter is before the ticks.
 
@@ -1485,7 +1517,6 @@ time in ticks, otherwise returns false.
 This directive can be used to write busy loops with a timeout.
 
 .. code-block:: c
-    :linenos:
 
     status busy( void )
     {
@@ -1506,8 +1537,12 @@ This directive can be used to write busy loops with a timeout.
 
 The following constraints apply to this directive:
 
-* The directive may be called from within any runtime context.
+- The directive is not included in the pre-qualified feature set of RTEMS.
+  Applications which are restricted to only use interfaces of the pre-qualified
+  feature set of RTEMS shall not use the directive.
 
-* The directive will not cause the calling task to be preempted.
+- The directive may be called from within any runtime context.
 
-* The directive requires a :term:`Clock Driver`.
+- The directive will not cause the calling task to be preempted.
+
+- The directive requires a :term:`Clock Driver`.
