@@ -211,7 +211,7 @@ rtems_status_code rtems_clock_get_tod_timeval( struct timeval *time_of_day );
 
 `time_of_day`
 : This parameter is the pointer to a
-  [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
+  [struct timeval](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html)
   object. When the directive call is successful, the seconds and microseconds
   elapsed since the {term}`Unix epoch` and the {term}`CLOCK_REALTIME` at some
   point during the directive call will be stored in this object.
@@ -396,7 +396,7 @@ void rtems_clock_get_realtime_timeval( struct timeval *time_snapshot );
 
 `time_snapshot`
 : This parameter is the pointer to a
-  [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
+  [struct timeval](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html)
   object. The time elapsed since the {term}`Unix epoch` measured using the
   {term}`CLOCK_REALTIME` at some time point during the directive call will be
   stored in this object. A null pointer causes an acess atempt to an invalid
@@ -581,7 +581,7 @@ void rtems_clock_get_realtime_coarse_timeval( struct timeval *time_snapshot );
 
 `time_snapshot`
 : This parameter is the pointer to a
-  [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
+  [struct timeval](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html)
   object. The time elapsed since the {term}`Unix epoch` measured using the
   {term}`CLOCK_REALTIME` at some time point close to the directive call will be
   stored in this object. A null pointer causes an acess atempt to an invalid
@@ -823,7 +823,7 @@ void rtems_clock_get_monotonic_timeval( struct timeval *time_snapshot );
 
 `time_snapshot`
 : This parameter is the pointer to a
-  [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
+  [struct timeval](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html)
   object. The time elapsed since some fixed time point in the past measured
   using the {term}`CLOCK_MONOTONIC` at some time point during the directive
   call will be stored in this object. A null pointer causes an acess atempt to
@@ -1011,7 +1011,7 @@ void rtems_clock_get_monotonic_coarse_timeval( struct timeval *time_snapshot );
 
 `time_snapshot`
 : This parameter is the pointer to a
-  [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
+  [struct timeval](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html)
   object. The time elapsed since some fixed time point in the past measured
   using the {term}`CLOCK_MONOTONIC` at some time point close to the directive
   call will be stored in this object. A null pointer causes an acess atempt to
@@ -1186,7 +1186,7 @@ void rtems_clock_get_boot_time_timeval( struct timeval *boot_time );
 
 `boot_time`
 : This parameter is the pointer to a
-  [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
+  [struct timeval](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html)
   object. The time elapsed since the {term}`Unix epoch` at some time point
   during system initialization call will be stored in this object. A null
   pointer causes an acess atempt to an invalid memory address, a trap is raised
@@ -1465,7 +1465,7 @@ void rtems_clock_get_uptime_timeval( struct timeval *uptime );
 
 `uptime`
 : This parameter is the pointer to a
-  [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
+  [struct timeval](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html)
   object. The seconds and microseconds elapsed since some time point during the
   system initialization and some point during the directive call using
   {term}`CLOCK_MONOTONIC` will be stored in this object. The pointer shall be

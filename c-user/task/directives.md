@@ -1718,7 +1718,7 @@ first clock tick will never be a whole clock tick interval since this directive
 will never execute exactly on a clock tick. Applications requiring use of a
 clock ({term}`CLOCK_REALTIME` or {term}`CLOCK_MONOTONIC`) instead of clock
 ticks should make use of
-[clock_nanosleep()](https://pubs.opengroup.org/onlinepubs/9699919799/functions/clock_nanosleep.html).
+[clock_nanosleep()](https://pubs.opengroup.org/onlinepubs/9799919799/functions/clock_nanosleep.html).
 
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
