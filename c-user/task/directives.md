@@ -1459,6 +1459,9 @@ The current priority reflects temporary priority adjustments due to locking
 protocols, the rate-monotonic period objects on some schedulers such as EDF,
 and the POSIX sporadic server.
 
+While a task has a job deadline as its current priority with respect to an EDF
+scheduler, the directive returns zero for this scheduler.
+
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
 ```
