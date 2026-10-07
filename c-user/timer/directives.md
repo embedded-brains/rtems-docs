@@ -329,6 +329,10 @@ is automatically canceled.
 
 The {term}`TMCB` for the deleted timer is reclaimed by RTEMS.
 
+A {term}`Timer Service Routine` which the Timer Server task calls shall not
+wait for the {term}`task` which deletes the timer. Such a routine stops the
+directive for ever.
+
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
 ```
@@ -341,6 +345,10 @@ The following constraints apply to this directive:
 
 - The directive may obtain and release the object allocator mutex. This may
   cause the calling task to be preempted.
+
+- The directive may wait for the end of a {term}`Timer Service Routine` which
+  the Timer Server task calls. The directive releases the object allocator
+  mutex while it waits.
 
 - The calling task does not have to be the task that created the object. Any
   local task that knows the object identifier can delete the object.
