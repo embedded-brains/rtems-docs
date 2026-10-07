@@ -94,11 +94,11 @@ queue with other message queue related directives.
 
 The **attribute set** specified in `attribute_set` is built through a *bitwise
 or* of the attribute constants described below. Not all combinations of
-attributes are allowed. Some attributes are mutually exclusive. If mutually
-exclusive attributes are combined, the behaviour is undefined. Attributes not
-mentioned below are not evaluated by this directive and have no effect. Default
-attributes can be selected by using the {c:macro}`RTEMS_DEFAULT_ATTRIBUTES`
-constant. The attribute set defines
+attributes are allowed. Some attributes are mutually exclusive. Combining
+mutually exclusive attributes may throw an error or run silently with
+unintended default values. Attributes not mentioned below are not evaluated by
+this directive and have no effect. Default attributes can be selected by using
+the {c:macro}`RTEMS_DEFAULT_ATTRIBUTES` constant. The attribute set defines
 
 - the scope of the message queue: {c:macro}`RTEMS_LOCAL` (default) or
   {c:macro}`RTEMS_GLOBAL` and
@@ -938,10 +938,11 @@ This directive receives a message from the queue specified by `id`.
 
 The **option set** specified in `option_set` is built through a *bitwise or* of
 the option constants described below. Not all combinations of options are
-allowed. Some options are mutually exclusive. If mutually exclusive options are
-combined, the behaviour is undefined. Options not mentioned below are not
-evaluated by this directive and have no effect. Default options can be selected
-by using the {c:macro}`RTEMS_DEFAULT_OPTIONS` constant.
+allowed. Some options are mutually exclusive. Combining mutually exclusive
+options may throw an error or run silently with unintended default values.
+Options not mentioned below are not evaluated by this directive and have no
+effect. Default options can be selected by using the
+{c:macro}`RTEMS_DEFAULT_OPTIONS` constant.
 
 The calling task can **wait** or **try to receive** a message from the queue
 according to the mutually exclusive {c:macro}`RTEMS_WAIT` and
