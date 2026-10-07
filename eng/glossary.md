@@ -26,7 +26,8 @@ C language
 
 C11
 
-  The standard ISO/IEC 9899:2011.
+  The standard _ISO/IEC 9899:2011 (C11), Information technology - Programming
+  languages - C_ {cite}`RefStdC11`.
 
 CCB
 
@@ -40,6 +41,11 @@ Doorstop
 EARS
 
   This term is an acronym for Easy Approach to Requirements Syntax.
+
+ECSS
+
+  This term is an acronym for
+  [European Cooperation for Space Standardization](https://ecss.nl/).
 
 ELF
 
@@ -121,9 +127,9 @@ semantics
 
 software component
 
-  This term is defined by ECSS-E-ST-40C 3.2.28 as a "part of a software
-  system". For this project a *software component* shall be any of the
-  following items and nothing else:
+  This term is defined by the {term}`ECSS` standard ECSS-E-ST-40C in clause
+  3.2.28 as a "part of a software system". For this project a *software
+  component* shall be any of the following items and nothing else:
 
   - {term}`software unit`
 
@@ -154,9 +160,9 @@ software product
 
 software unit
 
-  This term is defined by ECSS-E-ST-40C 3.2.24 as a "separately compilable
-  piece of source code". For this project a *software unit* shall be any of the
-  following items and nothing else:
+  This term is defined by the {term}`ECSS` standard ECSS-E-ST-40C in clause
+  3.2.24 as a "separately compilable piece of source code". For this project a
+  *software unit* shall be any of the following items and nothing else:
 
   - {term}`assembler language` function in a {term}`source code` file
 

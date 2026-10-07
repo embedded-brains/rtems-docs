@@ -115,6 +115,10 @@ buffer
 
   A fixed length block of memory allocated from a partition.
 
+C
+
+  The programming language C, see {term}`C11`, {term}`C17` and {term}`C23`.
+
 C language
 
   The C language for this project is defined in terms of {term}`C11`.
@@ -137,11 +141,18 @@ C++20
 
 C11
 
-  The standard ISO/IEC 9899:2011.
+  The standard _ISO/IEC 9899:2011 (C11), Information technology - Programming
+  languages - C_ {cite}`RefStdC11`.
 
 C17
 
-  The standard ISO/IEC 9899:2018.
+  The standard _ISO/IEC 9899:2018 (C17), Information technology - Programming
+  languages - C_ {cite}`RefStdC17`.
+
+C23
+
+  The standard _ISO/IEC 9899:2024 (C23), Information technology - Programming
+  languages - C_ {cite}`RefStdC23`.
 
 calling convention
 
@@ -320,6 +331,11 @@ EARS
 
   This term is an acronym for Easy Approach to Requirements Syntax.
 
+ECSS
+
+  This term is an acronym for
+  [European Cooperation for Space Standardization](https://ecss.nl/).
+
 EDF
 
   This term is an acronym for Earliest Deadline First.
@@ -465,7 +481,8 @@ global
 global construction
 
   In the global construction, the C++ global constructors and constructor
-  functions are invoked. See {ref}`GlobalConstruction`.
+  functions are invoked. See
+  [Global Construction](https://docs.rtems.org/docs/main/c-user/initialization/operations.html#global-construction).
 
 GNAT
 
@@ -782,6 +799,11 @@ nested
   A term used to describe an ASR that occurs during another ASR or an ISR that
   occurs during another ISR.
 
+no-operation function
+
+  A *no-operation function* is a function which has no side-effects and just
+  returns to the caller with no return value or a default return value.
+
 node
 
   A term used to reference a processor running RTEMS in a multiprocessor
@@ -956,6 +978,12 @@ priority inversion
 processor utilization
 
   The percentage of processor time used by a task or a set of tasks.
+
+proleptic Gregorian calendar
+
+  The proleptic Gregorian calendar extends the Gregorian calendar to the dates
+  before its introduction in 1582. A year divisible by four is a leap year,
+  except a year divisible by 100 and not divisible by 400.
 
 proxy
 
@@ -1141,7 +1169,7 @@ scheduler instance
   to store its internal state. Each processor in the system is owned by at most
   one scheduler instance. The processor to scheduler instance assignment is
   determined at application configuration time. See
-  {ref}`ConfigurationSchedulersClustered`
+  [Clustered Scheduler Configuration](https://docs.rtems.org/docs/main/c-user/config/scheduler-clustered.html#clustered-scheduler-configuration)
 
 segments
 
@@ -1212,9 +1240,9 @@ soft real-time system
 
 software component
 
-  This term is defined by ECSS-E-ST-40C 3.2.28 as a "part of a software
-  system". For this project a *software component* shall be any of the
-  following items and nothing else:
+  This term is defined by the {term}`ECSS` standard ECSS-E-ST-40C in clause
+  3.2.28 as a "part of a software system". For this project a *software
+  component* shall be any of the following items and nothing else:
 
   - {term}`software unit`
 
@@ -1249,9 +1277,9 @@ software product
 
 software unit
 
-  This term is defined by ECSS-E-ST-40C 3.2.24 as a "separately compilable
-  piece of source code". For this project a *software unit* shall be any of the
-  following items and nothing else:
+  This term is defined by the {term}`ECSS` standard ECSS-E-ST-40C in clause
+  3.2.24 as a "separately compilable piece of source code". For this project a
+  *software unit* shall be any of the following items and nothing else:
 
   - {term}`assembler language` function in a {term}`source code` file
 
@@ -1301,7 +1329,7 @@ Strong APA
   processor mapping that does not violate the priority ordering and to provide
   a thread to processor mapping with a higher total priority of the threads
   allocated a processor. Similar analysis is done when a thread blocks. See
-  also {cite}`Cerqueira:2014:LPA`.
+  also {cite}`RefResearchCerqueira2014Lpa`.
 
 suspend
 
@@ -1319,7 +1347,7 @@ system call
 system-on-chip
 
   This project uses the
-  [system on a chip definition of Wikipedia](https://en.wikipedia.org/wiki/System_on_a_chip%3E):
+  [system on a chip definition of Wikipedia](https://en.wikipedia.org/wiki/System_on_a_chip):
   "A system on a chip or system-on-chip is an integrated circuit that
   integrates most or all components of a computer or other electronic system."
 
@@ -1446,9 +1474,10 @@ timeslicing
 
 TLS
 
-  This term is an acronym for Thread-Local Storage {cite}`Drepper:2013:TLS`.
-  TLS is available in {term}`C11` and {term}`C++11`. The support for TLS
-  depends on the CPU port {cite}`RTEMS:CPU`.
+  This term is an acronym for Thread-Local Storage
+  {cite}`RefResearchDrepper2013Tls`. TLS is available in {term}`C11` and
+  {term}`C++11`. The support for TLS depends on the CPU port
+  {cite}`RefRtemsCpu`.
 
 TMCB
 
@@ -1495,6 +1524,12 @@ user-supplied
 
   This term has the same meaning as {term}`user-provided`.
 
+UTC
+
+  Coordinated Universal Time (UTC) is the primary time standard by which the
+  world regulates clocks and time, as described in the
+  [Wikipedia article on UTC](https://en.wikipedia.org/wiki/Coordinated_Universal_Time).
+
 vector
 
   Memory pointers used by the processor to fetch the address of routines which
@@ -1513,7 +1548,7 @@ Weak APA
   execution, it is allocated a processor if there is an idle processor, or a
   processor executing a lower priority thread in its affinity set. Unlike
   {term}`Strong APA`, no thread is migrated from its processor to find a thread
-  to processor mapping. See also {cite}`Cerqueira:2014:LPA`.
+  to processor mapping. See also {cite}`RefResearchCerqueira2014Lpa`.
 
 YAML
 
