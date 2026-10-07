@@ -276,8 +276,9 @@ void rtems_clock_get_realtime( struct timespec *time_snapshot );
   [struct timespec](https://en.cppreference.com/w/c/chrono/timespec) object.
   The time elapsed since the {term}`Unix epoch` measured using the
   {term}`CLOCK_REALTIME` at some time point during the directive call will be
-  stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -335,9 +336,10 @@ void rtems_clock_get_realtime_bintime( struct bintime *time_snapshot );
 `time_snapshot`
 : This parameter is the pointer to a `struct bintime` object. The time elapsed
   since the {term}`Unix epoch` measured using the {term}`CLOCK_REALTIME` at
-  some time point during the directive call will be stored in this object.
-  Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  some time point during the directive call will be stored in this object. A
+  null pointer causes an acess atempt to an invalid memory address, a trap is
+  raised in some hardware configurations whereas in others garbage is stored at
+  0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -397,8 +399,9 @@ void rtems_clock_get_realtime_timeval( struct timeval *time_snapshot );
   [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
   object. The time elapsed since the {term}`Unix epoch` measured using the
   {term}`CLOCK_REALTIME` at some time point during the directive call will be
-  stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -458,8 +461,9 @@ void rtems_clock_get_realtime_coarse( struct timespec *time_snapshot );
   [struct timespec](https://en.cppreference.com/w/c/chrono/timespec) object.
   The time elapsed since the {term}`Unix epoch` measured using the
   {term}`CLOCK_REALTIME` at some time point close to the directive call will be
-  stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -517,9 +521,10 @@ void rtems_clock_get_realtime_coarse_bintime( struct bintime *time_snapshot );
 `time_snapshot`
 : This parameter is the pointer to a `struct bintime` object. The time elapsed
   since the {term}`Unix epoch` measured using the {term}`CLOCK_REALTIME` at
-  some time point close to the directive call will be stored in this object.
-  Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  some time point close to the directive call will be stored in this object. A
+  null pointer causes an acess atempt to an invalid memory address, a trap is
+  raised in some hardware configurations whereas in others garbage is stored at
+  0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -579,8 +584,9 @@ void rtems_clock_get_realtime_coarse_timeval( struct timeval *time_snapshot );
   [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
   object. The time elapsed since the {term}`Unix epoch` measured using the
   {term}`CLOCK_REALTIME` at some time point close to the directive call will be
-  stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -640,8 +646,9 @@ void rtems_clock_get_monotonic( struct timespec *time_snapshot );
   [struct timespec](https://en.cppreference.com/w/c/chrono/timespec) object.
   The time elapsed since some fixed time point in the past measured using the
   {term}`CLOCK_MONOTONIC` at some time point during the directive call will be
-  stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -701,8 +708,9 @@ void rtems_clock_get_monotonic_bintime( struct bintime *time_snapshot );
 : This parameter is the pointer to a `struct bintime` object. The time elapsed
   since some fixed time point in the past measured using the
   {term}`CLOCK_MONOTONIC` at some time point during the directive call will be
-  stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -818,9 +826,9 @@ void rtems_clock_get_monotonic_timeval( struct timeval *time_snapshot );
   [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
   object. The time elapsed since some fixed time point in the past measured
   using the {term}`CLOCK_MONOTONIC` at some time point during the directive
-  call will be stored in this object. Calling the directive with a pointer
-  equal to [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined
-  behaviour.
+  call will be stored in this object. A null pointer causes an acess atempt to
+  an invalid memory address, a trap is raised in some hardware configurations
+  whereas in others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -882,8 +890,9 @@ void rtems_clock_get_monotonic_coarse( struct timespec *time_snapshot );
   [struct timespec](https://en.cppreference.com/w/c/chrono/timespec) object.
   The time elapsed since some fixed time point in the past measured using the
   {term}`CLOCK_MONOTONIC` at some time point close to the directive call will
-  be stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  be stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -942,8 +951,9 @@ void rtems_clock_get_monotonic_coarse_bintime( struct bintime *time_snapshot );
 : This parameter is the pointer to a `struct bintime` object. The time elapsed
   since some fixed time point in the past measured using the
   {term}`CLOCK_MONOTONIC` at some time point close to the directive call will
-  be stored in this object. Calling the directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  be stored in this object. A null pointer causes an acess atempt to an invalid
+  memory address, a trap is raised in some hardware configurations whereas in
+  others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -1004,9 +1014,9 @@ void rtems_clock_get_monotonic_coarse_timeval( struct timeval *time_snapshot );
   [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
   object. The time elapsed since some fixed time point in the past measured
   using the {term}`CLOCK_MONOTONIC` at some time point close to the directive
-  call will be stored in this object. Calling the directive with a pointer
-  equal to [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined
-  behaviour.
+  call will be stored in this object. A null pointer causes an acess atempt to
+  an invalid memory address, a trap is raised in some hardware configurations
+  whereas in others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -1065,9 +1075,9 @@ void rtems_clock_get_boot_time( struct timespec *boot_time );
 : This parameter is the pointer to a
   [struct timespec](https://en.cppreference.com/w/c/chrono/timespec) object.
   The time elapsed since the {term}`Unix epoch` at some time point during
-  system initialization call will be stored in this object. Calling the
-  directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  system initialization call will be stored in this object. A null pointer
+  causes an acess atempt to an invalid memory address, a trap is raised in some
+  hardware configurations whereas in others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -1121,9 +1131,9 @@ void rtems_clock_get_boot_time_bintime( struct bintime *boot_time );
 `boot_time`
 : This parameter is the pointer to a `struct bintime` object. The time elapsed
   since the {term}`Unix epoch` at some time point during system initialization
-  call will be stored in this object. Calling the directive with a pointer
-  equal to [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined
-  behaviour.
+  call will be stored in this object. A null pointer causes an acess atempt to
+  an invalid memory address, a trap is raised in some hardware configurations
+  whereas in others garbage is stored at 0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
@@ -1178,9 +1188,10 @@ void rtems_clock_get_boot_time_timeval( struct timeval *boot_time );
 : This parameter is the pointer to a
   [struct timeval](https://pubs.opengroup.org/onlinepubs/009695399/basedefs/sys/time.h.html)
   object. The time elapsed since the {term}`Unix epoch` at some time point
-  during system initialization call will be stored in this object. Calling the
-  directive with a pointer equal to
-  [NULL](https://en.cppreference.com/w/c/types/NULL) is undefined behaviour.
+  during system initialization call will be stored in this object. A null
+  pointer causes an acess atempt to an invalid memory address, a trap is raised
+  in some hardware configurations whereas in others garbage is stored at
+  0x00000000.
 
 ```{eval-rst}
 .. rubric:: NOTES:
