@@ -40,9 +40,13 @@ The specification item types have the following hierarchy:
 
     - {ref}`SpecTypeBuildConfigurationHeaderItemType`
 
+    - {ref}`SpecTypeBuildExtensionItemType`
+
     - {ref}`SpecTypeBuildGroupItemType`
 
     - {ref}`SpecTypeBuildLibraryItemType`
+
+    - {ref}`SpecTypeBuildMakeImageItemType`
 
     - {ref}`SpecTypeBuildObjectsItemType`
 
@@ -56,11 +60,15 @@ The specification item types have the following hierarchy:
 
   - {ref}`SpecTypeConstraintItemType`
 
+  - {ref}`SpecTypeErrataItemType`
+
   - {ref}`SpecTypeGlossaryItemType`
 
     - {ref}`SpecTypeGlossaryGroupItemType`
 
     - {ref}`SpecTypeGlossaryTermItemType`
+
+  - {ref}`SpecTypeInlineItemType`
 
   - {ref}`SpecTypeInterfaceItemType`
 
@@ -102,13 +110,45 @@ The specification item types have the following hierarchy:
 
     - {ref}`SpecTypeRegisterBlockItemType`
 
-  - {ref}`SpecTypeProxyItemTypes`
+  - {ref}`SpecTypeLicenseItemType`
+
+  - {ref}`SpecTypeProxyItemType`
+
+  - {ref}`SpecTypeReference`
+
+    - {ref}`SpecTypeArticleReference`
+
+    - {ref}`SpecTypeBookReference`
+
+    - {ref}`SpecTypeBookletReference`
+
+    - {ref}`SpecTypeConferenceProceedingsReference`
+
+    - {ref}`SpecTypeInBookReference`
+
+    - {ref}`SpecTypeInCollectionReference`
+
+    - {ref}`SpecTypeInConferenceProceedingsReference`
+
+    - {ref}`SpecTypeManualReference`
+
+    - {ref}`SpecTypeMastersOrPhDThesisReference`
+
+    - {ref}`SpecTypeMiscellaneousReference`
+
+    - {ref}`SpecTypeTechnicalReportReference`
+
+  - {ref}`SpecTypeReferenceLocation`
+
+  - {ref}`SpecTypeRequirementDispositionItemType`
 
   - {ref}`SpecTypeRequirementItemType`
 
     - {ref}`SpecTypeFunctionalRequirementItemType`
 
       - {ref}`SpecTypeActionRequirementItemType`
+
+      - {ref}`SpecTypeFatalErrorRequirementItemType`
 
       - {ref}`SpecTypeGenericFunctionalRequirementItemType`
 
@@ -118,11 +158,15 @@ The specification item types have the following hierarchy:
 
       - {ref}`SpecTypeDesignTargetItemType`
 
+      - {ref}`SpecTypeECSSRequirementItemType`
+
       - {ref}`SpecTypeGenericNonFunctionalRequirementItemType`
 
       - {ref}`SpecTypeRuntimeMeasurementEnvironmentItemType`
 
       - {ref}`SpecTypeRuntimePerformanceRequirementItemType`
+
+      - {ref}`SpecTypeStandardItemType`
 
   - {ref}`SpecTypeRequirementValidationItemType`
 
@@ -130,11 +174,31 @@ The specification item types have the following hierarchy:
 
   - {ref}`SpecTypeRuntimeMeasurementTestItemType`
 
+  - {ref}`SpecTypeRuntimePerformanceLimitsProviderItemType`
+
   - {ref}`SpecTypeSpecificationItemType`
+
+  - {ref}`SpecTypeStatementOfCompliance`
 
   - {ref}`SpecTypeTestCaseItemType`
 
+  - {ref}`SpecTypeTestConditionItemType`
+
+  - {ref}`SpecTypeTestProcedureItemType`
+
   - {ref}`SpecTypeTestSuiteItemType`
+
+  - {ref}`SpecTypeTestTimeoutsItemType`
+
+  - {ref}`SpecTypeToolConfigurationItemType`
+
+  - {ref}`SpecTypeVerificationGroup`
+
+  - {ref}`SpecTypeVerificationItemType`
+
+    - {ref}`SpecTypeCodeCoverageGapVerification`
+
+    - {ref}`SpecTypeTestFailureVerification`
 
 (ReqEngSpecificationItemTypes)=
 
@@ -144,21 +208,25 @@ The specification item types have the following hierarchy:
 
 ### Root Item Type
 
-The technical specification of RTEMS will contain for example requirements,
-specializations of requirements, interface specifications, test suites, test
-cases, and requirement validations. These things will be called *specification
-items* or just *items* if it is clear from the context.
+This is the root specification item type.
 
-The specification items are stored in files in {term}`YAML` format with a
-defined set of key-value pairs called attributes. Each attribute key name shall
-be a {ref}`SpecTypeName`. In particular, key names which begin with an
-underscore (`_`) are reserved for internal use in tools.
+Specification items consist of a defined set of key-value pairs called
+attributes. Each attribute key name shall be a {ref}`SpecTypeName`. Item
+attributes may have dictionary, list, integer, floating-point number, and
+string values or a combination of them. The format of items is defined by the
+type hierarchy rooting in this type.
 
-This is the root specification item type. All explicit attributes shall be
-specified. The explicit attributes for this type are:
+The `type` attribute allows a specialization into domain-specific type
+hierarchies. For example, for a software specification possible type
+refinements may be created to specify requirements, specializations of
+requirements, interfaces, test suites, test cases, and requirement validations.
+
+The specification items may be stored in or loaded from files in JSON or YAML
+format. All explicit attributes shall be specified. The explicit attributes for
+this type are:
 
 SPDX-License-Identifier
-: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseExpression`. It shall
   be the license of the item.
 
 copyrights
@@ -177,9 +245,10 @@ links
 type
 : The attribute value shall be a {ref}`SpecTypeName`. It shall be the item
   type. The selection of types and the level of detail depends on a particular
-  standard and product model. We need enough flexibility to be in line with
-  ECSS-E-ST-10-06 and possible future applications of other standards. The item
-  type may be refined further with additional type-specific subtypes.
+  standard and product model. We need enough flexibility to be in line with the
+  European Cooperation for Space Standardization standard ECSS-E-ST-10-06 and
+  possible future applications of other standards. This attribute is used for
+  type refinements.
 
 This type is refined by the following types:
 
@@ -187,11 +256,23 @@ This type is refined by the following types:
 
 - {ref}`SpecTypeConstraintItemType`
 
+- {ref}`SpecTypeErrataItemType`
+
 - {ref}`SpecTypeGlossaryItemType`
+
+- {ref}`SpecTypeInlineItemType`
 
 - {ref}`SpecTypeInterfaceItemType`
 
-- {ref}`SpecTypeProxyItemTypes`
+- {ref}`SpecTypeLicenseItemType`
+
+- {ref}`SpecTypeProxyItemType`
+
+- {ref}`SpecTypeReference`
+
+- {ref}`SpecTypeReferenceLocation`
+
+- {ref}`SpecTypeRequirementDispositionItemType`
 
 - {ref}`SpecTypeRequirementItemType`
 
@@ -199,11 +280,27 @@ This type is refined by the following types:
 
 - {ref}`SpecTypeRuntimeMeasurementTestItemType`
 
+- {ref}`SpecTypeRuntimePerformanceLimitsProviderItemType`
+
 - {ref}`SpecTypeSpecificationItemType`
+
+- {ref}`SpecTypeStatementOfCompliance`
 
 - {ref}`SpecTypeTestCaseItemType`
 
+- {ref}`SpecTypeTestConditionItemType`
+
+- {ref}`SpecTypeTestProcedureItemType`
+
 - {ref}`SpecTypeTestSuiteItemType`
+
+- {ref}`SpecTypeTestTimeoutsItemType`
+
+- {ref}`SpecTypeToolConfigurationItemType`
+
+- {ref}`SpecTypeVerificationGroup`
+
+- {ref}`SpecTypeVerificationItemType`
 
 (SpecTypeBuildItemType)=
 
@@ -219,8 +316,8 @@ build-type
   item type.
 
 extra-files
-: The attribute value shall be a list of strings. If the value is present, it
-  shall be the list of extra files associated with the item.
+: The attribute value shall be a list of strings. If the attribute is present,
+  it shall be the list of extra files associated with the item.
 
 This type is refined by the following types:
 
@@ -232,9 +329,13 @@ This type is refined by the following types:
 
 - {ref}`SpecTypeBuildConfigurationHeaderItemType`
 
+- {ref}`SpecTypeBuildExtensionItemType`
+
 - {ref}`SpecTypeBuildGroupItemType`
 
 - {ref}`SpecTypeBuildLibraryItemType`
+
+- {ref}`SpecTypeBuildMakeImageItemType`
 
 - {ref}`SpecTypeBuildObjectsItemType`
 
@@ -254,11 +355,10 @@ This type refines the {ref}`SpecTypeBuildItemType` through the `build-type`
 attribute if the value is `ada-test-program`. This set of attributes specifies
 an Ada test program executable to build. Test programs may use additional
 objects provided by {ref}`SpecTypeBuildObjectsItemType` items. Test programs
-have an implicit `enabled-by` attribute value which is controlled by the
-`set-test-state` {ref}`SpecTypeBuildOptionAction` of an
-{ref}`SpecTypeBuildOptionItemType` item. If the test state is set to `exclude`,
-then the test program is not built. All explicit attributes shall be specified.
-The explicit attributes for this type are:
+have an implicit `enabled-by` attribute value which is controlled by the option
+action :ref:`set-test-state <SpecTypeBuildOptionItemType>`. If the test state
+is set to `exclude`, then the test program is not built. All explicit
+attributes shall be specified. The explicit attributes for this type are:
 
 ada-main
 : The attribute value shall be a string. It shall be the path to the Ada main
@@ -440,11 +540,11 @@ this type are:
 
 content
 : The attribute value shall be a string. It shall be the content of the
-  configuration file. A `${VARIABLE}` substitution is performed during the
-  configure command execution using the variables of the configuration set. Use
-  `$$` for a plain `$` character. To have all variables from sibling items
-  available for substitution it is recommended to link them in the proper
-  order.
+  configuration file. A ${VARIABLE}
+  substitution is performed during the configure command execution
+  using the variables of the configuration set.  Use $\$\$$ for a plain
+  $\$ character. To have all variables from sibling items available for
+  substitution it is recommended to link them in the proper order.
 
 install-path
 : The attribute value shall be a {ref}`SpecTypeBuildInstallPath`.
@@ -496,6 +596,26 @@ install-path
 
 target
 : The attribute value shall be a {ref}`SpecTypeBuildTarget`.
+
+(SpecTypeBuildExtensionItemType)=
+
+### Build Extension Item Type
+
+This type refines the {ref}`SpecTypeBuildItemType` through the `build-type`
+attribute if the value is `extension`. This set of attributes specifies a build
+extension. The build items provided by the extension are only loaded and
+accessed if the build extension item is enabled. All explicit attributes shall
+be specified. The explicit attributes for this type are:
+
+build-extension-points
+: The attribute value shall be a list of strings. It shall be the list of UIDs
+  associated with build extension points.
+
+build-spec-directories
+: The attribute value shall be a list of strings. It shall be the list of
+  directory paths containing the build specification items of the extension.
+  The directory paths shall be relative to the directory of the build extension
+  item file.
 
 (SpecTypeBuildGroupItemType)=
 
@@ -637,6 +757,25 @@ target: jffs2
 type: build
 ```
 
+(SpecTypeBuildMakeImageItemType)=
+
+### Build Make Image Item Type
+
+This type refines the {ref}`SpecTypeBuildItemType` through the `build-type`
+attribute if the value is `mkimage`. This set of attributes specifies a make
+image script placed in the build tree. The script is generated during the
+configure command execution and is placed in the build tree. It is installed to
+a default location. All explicit attributes shall be specified. The explicit
+attributes for this type are:
+
+content
+: The attribute value shall be a string. It shall be the content of the
+  configuration file. A ${VARIABLE}
+  substitution is performed during the configure command execution
+  using the variables of the configuration set.  Use $\$\$$ for a plain
+  $\$ character. To have all variables from sibling items available for
+  substitution it is recommended to link them in the proper order.
+
 (SpecTypeBuildObjectsItemType)=
 
 ### Build Objects Item Type
@@ -725,10 +864,10 @@ actions
 
 default
 : The attribute value shall be a list. Each list element shall be a
-  {ref}`SpecTypeBuildOptionValue`. It shall be the list of default values of
-  the option. When a default value is needed, the first value on the list which
-  is enabled according to the enabled set is chosen. If no value is enabled,
-  then the default value is `null`.
+  {ref}`SpecTypeBuildOptionDefaultValue`. It shall be the list of default
+  values of the option. When a default value is needed, the first value on the
+  list which is enabled according to the enabled set is choosen. If no value is
+  enabled, then the default value is `null`.
 
 description
 : The attribute value shall be an optional string. It shall be the description
@@ -736,7 +875,7 @@ description
 
 format
 : The attribute value shall be an optional string. It shall be a
-  [Python format string](https://docs.python.org/3/library/string.html#formatstrings),
+  `Python format string <https://docs.python.org/3/library/string.html#formatstrings>`\_,
   for example `'{}'` or `'{:#010x}'`.
 
 name
@@ -809,14 +948,14 @@ cxxflags
 do-build
 : The attribute value shall be an optional string. If this script shall
   execute, then it shall be Python code which is executed via `exec()` in the
-  context of the `do_build()` method of the {file}`wscript`. A local variable
+  context of the `do_build()` method of the :file:`wscript`. A local variable
   `bld` is available with the `waf` build context. A local variable `bic` is
   available with the build item context.
 
 do-configure
 : The attribute value shall be an optional string. If this script shall
   execute, then it shall be Python code which is executed via `exec()` in the
-  context of the `do_configure()` method of the {file}`wscript`. A local
+  context of the `do_configure()` method of the :file:`wscript`. A local
   variable `conf` is available with the `waf` configuration context. A local
   variable `cic` is available with the configuration item context.
 
@@ -831,14 +970,14 @@ ldflags
 prepare-build
 : The attribute value shall be an optional string. If this script shall
   execute, then it shall be Python code which is executed via `exec()` in the
-  context of the `prepare_build()` method of the {file}`wscript`. A local
+  context of the `prepare_build()` method of the :file:`wscript`. A local
   variable `bld` is available with the `waf` build context. A local variable
   `bic` is available with the build item context.
 
 prepare-configure
 : The attribute value shall be an optional string. If this script shall
   execute, then it shall be Python code which is executed via `exec()` in the
-  context of the `prepare_configure()` method of the {file}`wscript`. A local
+  context of the `prepare_configure()` method of the :file:`wscript`. A local
   variable `conf` is available with the `waf` configuration context. A local
   variable `cic` is available with the configuration item context.
 
@@ -942,11 +1081,10 @@ This type refines the {ref}`SpecTypeBuildItemType` through the `build-type`
 attribute if the value is `test-program`. This set of attributes specifies a
 test program executable to build. Test programs may use additional objects
 provided by {ref}`SpecTypeBuildObjectsItemType` items. Test programs have an
-implicit `enabled-by` attribute value which is controlled by the
-`set-test-state` {ref}`SpecTypeBuildOptionAction` of an
-{ref}`SpecTypeBuildOptionItemType` item. If the test state is set to `exclude`,
-then the test program is not built. All explicit attributes shall be specified.
-The explicit attributes for this type are:
+implicit `enabled-by` attribute value which is controlled by the option action
+\:ref:`set-test-state <SpecTypeBuildOptionItemType>`. If the test state is set
+to `exclude`, then the test program is not built. All explicit attributes shall
+be specified. The explicit attributes for this type are:
 
 cflags
 : The attribute value shall be a list. Each list element shall be a
@@ -1022,16 +1160,64 @@ use-before: []
 
 This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
 if the value is `constraint`. This set of attributes specifies a constraint.
-All explicit attributes shall be specified. The explicit attributes for this
-type are:
+The enforcement attribute is optional. An absent attribute states nothing about
+how a violation is detected. The following explicit attributes are mandatory:
+
+- `rationale`
+
+- `text`
+
+The explicit attributes for this type are:
+
+enforcement
+: The attribute value shall be a {ref}`SpecTypeConstraintEnforcement`. If the
+  value is present, then it shall state how a violation of the constraint is
+  detected.
 
 rationale
-: The attribute value shall be an optional string. If the value is present,
-  then it shall state the rationale or justification of the constraint.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall state the rationale or justification of
+  the constraint.
 
 text
 : The attribute value shall be a {ref}`SpecTypeRequirementText`. It shall state
   the constraint.
+
+(SpecTypeErrataItemType)=
+
+### Errata Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `errata`. This set of attributes specifies an erratum of a
+part. The item identifies the erratum and links to the errata document with the
+`reference` role. The errata document states the defect, the affected parts and
+the workaround. An item of a product links to the erratum with the
+`errata-resolution` role and states the resolution. All explicit attributes
+shall be specified. The explicit attributes for this type are:
+
+identifier
+: The attribute value shall be a string. It shall be the identifier which the
+  errata document gives the erratum.
+
+title
+: The attribute value shall be a string. It shall be the title which the errata
+  document gives the erratum.
+
+Please have a look at the following example:
+
+```{code-block} yaml
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+identifier: '1'
+links:
+- role: reference
+  uid: /ref/soc/vendor/part/errata-1-0
+  location: section 2.1
+title: Title of the erratum
+type: errata
+```
 
 (SpecTypeGlossaryItemType)=
 
@@ -1066,8 +1252,8 @@ name
   the glossary group.
 
 text
-: The attribute value shall be a string. It shall state the requirement for the
-  glossary group.
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall
+  state the requirement for the glossary group.
 
 (SpecTypeGlossaryTermItemType)=
 
@@ -1082,8 +1268,18 @@ term
 : The attribute value shall be a string. It shall be the glossary term.
 
 text
-: The attribute value shall be a string. It shall be the definition of the
-  glossary term.
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall be
+  the definition of the glossary term.
+
+(SpecTypeInlineItemType)=
+
+### Inline Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `inline`. This set of attributes specifies an inline item of a
+tool configuration. Generic attributes may be specified. Each generic attribute
+key shall be a {ref}`SpecTypeName`. The attribute value may have any type. The
+generic attributes are the attributes of the inline item.
 
 (SpecTypeInterfaceItemType)=
 
@@ -1151,8 +1347,8 @@ attributes specifies an application configuration group. All explicit
 attributes shall be specified. The explicit attributes for this type are:
 
 description
-: The attribute value shall be a string. It shall be the description of the
-  application configuration group.
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall be
+  the description of the application configuration group.
 
 name
 : The attribute value shall be a string. It shall be human readable name of the
@@ -1307,8 +1503,8 @@ links with the {ref}`SpecTypeInterfacePlacementLinkRole`. All explicit
 attributes shall be specified. The explicit attributes for this type are:
 
 description
-: The attribute value shall be a string. It shall be the description of the
-  domain
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall be
+  the description of the domain
 
 name
 : The attribute value shall be a string. It shall be the human readable name of
@@ -1456,12 +1652,12 @@ brief
 
 path
 : The attribute value shall be a string. It shall be the path used to include
-  the header file. For example {file}`rtems/confdefs.h`.
+  the header file. For example :file:`rtems/confdefs.h`.
 
 prefix
 : The attribute value shall be a string. It shall be the prefix directory path
   to the header file in the interface domain. For example
-  {file}`cpukit/include`.
+  \:file:`cpukit/include`.
 
 (SpecTypeInterfaceTypedefItemType)=
 
@@ -1500,12 +1696,12 @@ return
 
 This type refines the {ref}`SpecTypeInterfaceItemType` through the
 `interface-type` attribute if the value is `unspecified-header-file`. This set
-of attributes specifies an unspecified header file. All explicit attributes
-shall be specified. The explicit attributes for this type are:
+of attributes specifies an unspecified header file. Only the `path` attribute
+is mandatory. The explicit attributes for this type are:
 
 path
 : The attribute value shall be a string. It shall be the path used to include
-  the header file. For example {file}`rtems/confdefs.h`.
+  the header file. For example :file:`rtems/confdefs.h`.
 
 references
 : The attribute value shall be a list. Each list element shall be an
@@ -1547,8 +1743,8 @@ This type refines the following types:
 - {ref}`SpecTypeInterfaceItemType` through the `interface-type` attribute if
   the value is `unspecified-union`
 
-This set of attributes specifies an unspecified interface. All explicit
-attributes shall be specified. The explicit attributes for this type are:
+This set of attributes specifies an unspecified interface. Only the `name`
+attribute is mandatory. The explicit attributes for this type are:
 
 name
 : The attribute value shall be a string. It shall be the name of the
@@ -1593,12 +1789,32 @@ the interface of devices. Register blocks consist of register block members
 specified by the `definition` attribute. Register block members are either
 instances of registers specified by the `registers` attribute or instances of
 other register blocks specified by links with the
-{ref}`SpecTypeRegisterBlockIncludeRole`. Registers consists of bit fields (see
+{ref}`SpecTypeRegisterBlockIncludeRole`. A link with the
+{ref}`SpecTypeRegisterBlockBaseRole` derives the register block from a base
+register block. Registers consists of bit fields (see
 {ref}`SpecTypeRegisterBitsDefinition`. The register block members are placed
 into the address space of the device relative to the base address of the
 register block. Register member offsets and the register block size are
-specified in units of the address space granule. All explicit attributes shall
-be specified. The explicit attributes for this type are:
+specified in units of the address space granule. The following explicit
+attributes are mandatory:
+
+- `brief`
+
+- `definition`
+
+- `description`
+
+- `name`
+
+- `notes`
+
+- `register-block-size`
+
+- `register-prefix`
+
+- `registers`
+
+The explicit attributes for this type are:
 
 brief
 : The attribute value shall be an {ref}`SpecTypeInterfaceBriefDescription`.
@@ -1611,7 +1827,10 @@ description
 : The attribute value shall be an {ref}`SpecTypeInterfaceDescription`.
 
 identifier
-: The attribute value shall be an {ref}`SpecTypeInterfaceGroupIdentifier`.
+: The attribute value shall be an {ref}`SpecTypeInterfaceGroupIdentifier`. If
+  the value is present, then it shall be the identifier of the interface group
+  of the register block. A link with the {ref}`SpecTypeRegisterBlockHostRole`
+  may state the identifier instead.
 
 name
 : The attribute value shall be a string. It shall be the name of the register
@@ -1620,15 +1839,27 @@ name
 notes
 : The attribute value shall be an {ref}`SpecTypeInterfaceNotes`.
 
+offset-prefix
+: The attribute value shall be an optional string. If the value is present,
+  then it will be used to prefix register offset defines, otherwise the value
+  of the `name` attribute will be used.
+
 register-block-group
-: The attribute value shall be a string. It shall be the name of the interface
-  group defined for the register block. For the group identifier see the
-  `identifier` attribute.
+: The attribute value shall be a string. If the value is present, then it shall
+  be the name of the interface group defined for the register block. For the
+  group identifier see the `identifier` attribute. A link with the
+  {ref}`SpecTypeRegisterBlockHostRole` may state the name instead.
 
 register-block-size
 : The attribute value shall be an {ref}`SpecTypeOptionalInteger`. If the value
   is present, then it shall be the size of the register block in units of the
-  address space granule.
+  address space granule. The value shall be present if the `register-domain`
+  attribute value is `memory`.
+
+register-domain
+: The attribute value shall be an {ref}`SpecTypeInterfaceRegisterDomain`. If
+  the value is present, then it shall be the address domain of the register
+  block, otherwise the address domain is `device`.
 
 register-prefix
 : The attribute value shall be an optional string. If the value is present,
@@ -1639,9 +1870,53 @@ registers
 : The attribute value shall be a list. Each list element shall be a
   {ref}`SpecTypeRegisterDefinition`.
 
-(SpecTypeProxyItemTypes)=
+(SpecTypeLicenseItemType)=
 
-### Proxy Item Types
+### License Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `license`. This set of attributes specifies a license which a
+work may take. The tooling uses the item to present the license of a work. It
+also uses the item to list the license of a foreign part. The following
+explicit attributes are mandatory:
+
+- `identifier`
+
+- `name`
+
+- `reproduce-text`
+
+- `text`
+
+- `uri`
+
+The explicit attributes for this type are:
+
+identifier
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the SPDX license identifier of the license.
+
+name
+: The attribute value shall be a string. It shall be the full name of the
+  license.
+
+reproduce-text
+: The attribute value shall be a boolean. It shall be true, if a work under
+  this license shall reproduce the license text, otherwise it shall be false. A
+  work which reproduces no text states the identifier and the optional uri.
+
+text
+: The attribute value shall be an optional string. If the value is present,
+  then it shall be the license text. The value shall be present, if
+  reproduce-text is true.
+
+uri
+: The attribute value shall be an optional string. If the value is present,
+  then it shall be the uniform resource identifier of the license.
+
+(SpecTypeProxyItemType)=
+
+### Proxy Item Type
 
 This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
 if the value is `proxy`. Items of similar characteristics may link to a proxy
@@ -1652,18 +1927,713 @@ configuration options. For example, in one configuration a constant could be a
 compile time constant and in another configuration it could be a read-only
 object.
 
+(SpecTypeReference)=
+
+### Reference
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `reference`. This set of attributes specifies a reference to
+something with a title. The following explicit attributes are mandatory:
+
+- `reference-type`
+
+- `title`
+
+- `work-hash`
+
+- `work-url`
+
+The explicit attributes for this type are:
+
+date
+: The attribute value shall be a {ref}`SpecTypeDate`. It shall be the date of
+  the referenced work. A work identified by a commit needs a date, since a
+  change of the version control system rewrites the commit.
+
+reference-type
+: The attribute value shall be a string. It shall be the reference type.
+
+title
+: The attribute value shall be a string. It shall be the title of the work.
+
+work-base-url
+: The attribute value shall be a string. It shall be the base URL of the
+  referenced work. A path of a reference location or of a reference link is
+  relative to this URL.
+
+work-hash
+: The attribute value shall be an {ref}`SpecTypeOptionalSHA256Digest`. If the
+  value is present, then it shall be the SHA256 hash value of the referenced
+  work.
+
+work-url
+: The attribute value shall be an optional string. If the value is present,
+  then it shall be the URL to the referenced work.
+
+This type is refined by the following types:
+
+- {ref}`SpecTypeArticleReference`
+
+- {ref}`SpecTypeBookReference`
+
+- {ref}`SpecTypeBookletReference`
+
+- {ref}`SpecTypeConferenceProceedingsReference`
+
+- {ref}`SpecTypeInBookReference`
+
+- {ref}`SpecTypeInCollectionReference`
+
+- {ref}`SpecTypeInConferenceProceedingsReference`
+
+- {ref}`SpecTypeManualReference`
+
+- {ref}`SpecTypeMastersOrPhDThesisReference`
+
+- {ref}`SpecTypeMiscellaneousReference`
+
+- {ref}`SpecTypeTechnicalReportReference`
+
+(SpecTypeArticleReference)=
+
+### Article Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `article`. This set of attributes specifies a
+reference to an article. The following explicit attributes are mandatory:
+
+- `author`
+
+- `journal`
+
+- `year`
+
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the article.
+
+doi
+: The attribute value shall be a string. It shall be the digital object
+  identifier (DOI) of the article.
+
+journal
+: The attribute value shall be a string. It shall be the name of the journal,
+  magazine, report, or newspaper in which the article was published.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+number
+: The attribute value shall be a string. It shall be the issue number of the
+  journal, magazine, or report.
+
+pages
+: The attribute value shall be a string. It shall be the page numbers on which
+  the article appears.
+
+volume
+: The attribute value shall be a string. It shall be the volume number of the
+  journal.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeBookReference)=
+
+### Book Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `book`. This set of attributes specifies a reference
+to a book. The following explicit attributes are mandatory:
+
+- `author`
+
+- `publisher`
+
+- `year`
+
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the book.
+
+edition
+: The attribute value shall be a string. It shall be the edition of the book.
+
+editor
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the editor or the list of editors of the book.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+number
+: The attribute value shall be a string. It shall be the issue number of the
+  book.
+
+publisher
+: The attribute value shall be a string. It shall be the name of the publisher.
+
+series
+: The attribute value shall be a string. It shall be the series of books the
+  book was published.
+
+volume
+: The attribute value shall be a string. It shall be the volume of a
+  multi-volume book.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeBookletReference)=
+
+### Booklet Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `booklet`. This set of attributes specifies a
+reference to a booklet. None of the explicit attributes is mandatory, they are
+all optional. The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the booklet.
+
+howpublished
+: The attribute value shall be a string. It shall be the publishing method.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeConferenceProceedingsReference)=
+
+### Conference Proceedings Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `proceedings`. This set of attributes specifies a
+reference to the proceedings of a conference. Only the `year` attribute is
+mandatory. The explicit attributes for this type are:
+
+editor
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the editor or the list of editors of the conference proceedings.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+number
+: The attribute value shall be a string. It shall be the issue number of the
+  conference proceedings.
+
+organization
+: The attribute value shall be a string. It shall be the associated
+  organization.
+
+publisher
+: The attribute value shall be a string. It shall be the name of the publisher.
+
+series
+: The attribute value shall be a string. It shall be the series of the
+  conference proceedings the article was published.
+
+volume
+: The attribute value shall be a string. It shall be the volume of the
+  conference proceedings.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeInBookReference)=
+
+### In Book Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `inbook`. This set of attributes specifies a
+reference to a work in a book. The following explicit attributes are mandatory:
+
+- `author`
+
+- `chapter`
+
+- `pages`
+
+- `publisher`
+
+- `year`
+
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the book.
+
+chapter
+: The attribute value shall be a string. It shall be the chapter number.
+
+edition
+: The attribute value shall be a string. It shall be the edition of the book.
+
+editor
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the editor or the list of editors of the book.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+number
+: The attribute value shall be a string. It shall be the issue number of the
+  journal, magazine, or tech-report.
+
+pages
+: The attribute value shall be a string. It shall be the page numbers,
+  separated either by commas or double-hyphens.
+
+publication-type
+: The attribute value shall be a string. If the attribute is present, it shall
+  be the publication type overriding the default.
+
+publisher
+: The attribute value shall be a string. It shall be the name of the publisher.
+
+series
+: The attribute value shall be a string. It shall be the series of books the
+  book was published.
+
+volume
+: The attribute value shall be a string. It shall be the volume of a
+  multi-volume book.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeInCollectionReference)=
+
+### In Collection Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `incollection`. This set of attributes specifies a
+reference to a work in a book. The following explicit attributes are mandatory:
+
+- `author`
+
+- `booktitle`
+
+- `publisher`
+
+- `year`
+
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the book.
+
+booktitle
+: The attribute value shall be a string. It shall be the title of the book.
+
+chapter
+: The attribute value shall be a string. It shall be the chapter number.
+
+edition
+: The attribute value shall be a string. It shall be the edition of the book.
+
+editor
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the editor or the list of editors of the book.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+number
+: The attribute value shall be a string. It shall be the issue number of the
+  journal, magazine, or tech-report.
+
+pages
+: The attribute value shall be a string. It shall be the page numbers,
+  separated either by commas or double-hyphens.
+
+publication-type
+: The attribute value shall be a string. If the attribute is present, it shall
+  be the publication type overriding the default.
+
+publisher
+: The attribute value shall be a string. It shall be the name of the publisher.
+
+series
+: The attribute value shall be a string. It shall be the series of books the
+  book was published.
+
+volume
+: The attribute value shall be a string. It shall be the volume of a
+  multi-volume book.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeInConferenceProceedingsReference)=
+
+### In Conference Proceedings Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `inproceedings`. This set of attributes specifies a
+reference to an article in a conference proceedings. The following explicit
+attributes are mandatory:
+
+- `author`
+
+- `booktitle`
+
+- `year`
+
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the article.
+
+booktitle
+: The attribute value shall be a string. It shall be the title of the
+  conference proceedings.
+
+doi
+: The attribute value shall be a string. It shall be the digital object
+  identifier (DOI) of the article.
+
+editor
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the editor or the list of editors of the article.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+number
+: The attribute value shall be a string. It shall be the issue number of the
+  conference proceedings.
+
+organization
+: The attribute value shall be a string. It shall be the associated
+  organization.
+
+pages
+: The attribute value shall be a string. It shall be the page numbers,
+  separated either by commas or double-hyphens.
+
+publisher
+: The attribute value shall be a string. It shall be the name of the publisher.
+
+series
+: The attribute value shall be a string. It shall be the series of the
+  conference proceedings the article was published.
+
+volume
+: The attribute value shall be a string. It shall be the volume of the
+  conference proceedings.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeManualReference)=
+
+### Manual Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `manual`. This set of attributes specifies a
+reference to a manual. None of the explicit attributes is mandatory, they are
+all optional. The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the manual.
+
+edition
+: The attribute value shall be a string. It shall be the edition of the manual.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+organization
+: The attribute value shall be a string. It shall be the associated
+  organization.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeMastersOrPhDThesisReference)=
+
+### Masters or Ph.D. Thesis Reference
+
+This type refines the following types:
+
+- {ref}`SpecTypeReference` through the `reference-type` attribute if the value
+  is `mastersthesis`
+
+- {ref}`SpecTypeReference` through the `reference-type` attribute if the value
+  is `phdthesis`
+
+This set of attributes specifies a reference to a masters or Ph.D. thesis. The
+following explicit attributes are mandatory:
+
+- `author`
+
+- `school`
+
+- `year`
+
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the thesis.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+publication-type
+: The attribute value shall be a string. If the attribute is present, it shall
+  be the publication type overriding the default.
+
+school
+: The attribute value shall be a string. It shall be the school where the
+  thesis was written.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeMiscellaneousReference)=
+
+### Miscellaneous Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `misc`. This set of attributes specifies a reference
+to a work. None of the explicit attributes is mandatory, they are all optional.
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the work.
+
+howpublished
+: The attribute value shall be a string. It shall be the publishing method.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeTechnicalReportReference)=
+
+### Technical Report Reference
+
+This type refines the {ref}`SpecTypeReference` through the `reference-type`
+attribute if the value is `techreport`. This set of attributes specifies a
+reference to a technical report. The following explicit attributes are
+mandatory:
+
+- `author`
+
+- `institution`
+
+- `year`
+
+The explicit attributes for this type are:
+
+author
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the author or the list of authors of the technical report.
+
+institution
+: The attribute value shall be a string. It shall be the institution that was
+  involved in the publishing.
+
+month
+: The attribute value shall be a {ref}`SpecTypeMonth`. It shall be the month of
+  publication.
+
+note
+: The attribute value shall be a string. It shall be associated miscellaneous
+  information.
+
+number
+: The attribute value shall be a string. It shall be the issue number of the
+  technical report.
+
+publication-type
+: The attribute value shall be a string. If the attribute is present, it shall
+  be the publication type overriding the default.
+
+year
+: The attribute value shall be a string. It shall be the year of publication.
+
+(SpecTypeReferenceLocation)=
+
+### Reference Location
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `reference-location`. This set of attributes specifies an area
+within a referenced work. The item shall have exactly one link with the
+reference-location role to the referenced work. Items may link to a reference
+location with the reference role. None of the explicit attributes is mandatory,
+they are all optional. The explicit attributes for this type are:
+
+anchor
+: The attribute value shall be a string. It shall be the anchor of the area
+  within the page of the referenced work. The anchor is the fragment of the URL
+  without the number sign. An example is the identifier of a section heading.
+  The anchor replaces the anchor which the label yields.
+
+label
+: The attribute value shall be a string. It shall be the label to the area
+  within the referenced work. The label format is specific to the referenced
+  work. An example is a label to a document location.
+
+location
+: The attribute value shall be a string. It shall be the location of the area
+  within the referenced work. An example is a section number.
+
+name
+: The attribute value shall be a string. It shall be the name of the area
+  within the referenced work. An example is the name of a chapter or a section.
+
+path
+: The attribute value shall be a string. It shall be the path to the component
+  of the area within the referenced work. The path format is specific to the
+  referenced work. An example is the path to a page or a part of resource
+  locator.
+
+(SpecTypeRequirementDispositionItemType)=
+
+### Requirement Disposition Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `requirement-disposition`. This set of attributes provides the
+disposition of a requirement which the software product does not satisfy. The
+item shall have exactly one link to the requirement with the
+{ref}`SpecTypeRequirementDispositionLinkRole`.
+
+A specification states a requirement which the software product does not
+satisfy. A rule of an external standard is the common case, and a hardware
+erratum is another. A reviewer finds an omission by a scan of the requirements.
+An omission which nobody wrote down stays invisible. Such a requirement needs
+evidence like any other.
+
+A {ref}`SpecTypeRequirementValidationItemType` item and a
+{ref}`SpecTypeTestCaseItemType` item both state that the software product
+satisfies the requirement. Neither states the disposition of a requirement
+which it does not satisfy. A disposition is the third kind of evidence, and it
+closes the branch of the specification tree as the other two do. A requirement
+is therefore validated or dispositioned.
+
+The requirement names the rule it comes from. It links the work which states
+the rule with the reference role, and the location of that link gives the rule
+within the work.
+
+A requirement may carry a validation for one configuration and a disposition
+for another. Each item states its configuration through the `enabled-by`
+attribute. All explicit attributes shall be specified. The explicit attributes
+for this type are:
+
+disposition
+: The attribute value shall be a {ref}`SpecTypeRequirementDispositionKind`. It
+  shall be the disposition of the requirement.
+
+text
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall
+  state the reason for the disposition.
+
+Please have a look at the following example:
+
+```{code-block} yaml
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+disposition: not-met
+enabled-by: true
+links:
+- role: requirement-disposition
+  uid: ../req/urgent-mechanism
+text: |
+  The connection writes a zero urgent pointer and does not process the
+  urgent flag of a received segment.  RFC 9293 advises new applications
+  against the use of the urgent mechanism.
+type: requirement-disposition
+```
+
 (SpecTypeRequirementItemType)=
 
 ### Requirement Item Type
 
 This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
 if the value is `requirement`. This set of attributes specifies a requirement.
-All explicit attributes shall be specified. The explicit attributes for this
-type are:
+The following explicit attributes are mandatory:
+
+- `rationale`
+
+- `requirement-type`
+
+- `text`
+
+The explicit attributes for this type are:
 
 rationale
-: The attribute value shall be an optional string. If the value is present,
-  then it shall state the rationale or justification of the requirement.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall state the rationale or justification of
+  the requirement.
 
 references
 : The attribute value shall be a list. Each list element shall be an
@@ -1717,6 +2687,8 @@ This type is refined by the following types:
 
 - {ref}`SpecTypeActionRequirementItemType`
 
+- {ref}`SpecTypeFatalErrorRequirementItemType`
+
 - {ref}`SpecTypeGenericFunctionalRequirementItemType`
 
 (SpecTypeActionRequirementItemType)=
@@ -1767,11 +2739,12 @@ test-action
 : The attribute value shall be a string. It shall be the test action code.
 
 test-brief
-: The attribute value shall be an optional string. If the value is present,
-  then it shall be the test case brief description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall be the test case brief description.
 
 test-cleanup
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFunctionScopeFormat`. If the value is present,
   then it shall be the test cleanup code. The code is placed in the test action
   loop body after the test post-condition checks.
 
@@ -1780,13 +2753,14 @@ test-context
   {ref}`SpecTypeTestContextMember`.
 
 test-context-support
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFileScopeFormat`. If the value is present,
   then it shall be the test context support code. The context support code is
   placed at file scope before the test context definition.
 
 test-description
-: The attribute value shall be an optional string. If the value is present,
-  then it shall be the test case description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall be the test case description.
 
 test-header
 : The attribute value shall be a {ref}`SpecTypeTestHeader`.
@@ -1800,7 +2774,8 @@ test-local-includes
   files included via `#include "..."`.
 
 test-prepare
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFunctionScopeFormat`. If the value is present,
   then it shall be the early test preparation code. The code is placed in the
   test action loop body before the test pre-condition preparations.
 
@@ -1811,7 +2786,8 @@ test-stop
 : The attribute value shall be a {ref}`SpecTypeTestSupportMethod`.
 
 test-support
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFileScopeFormat`. If the value is present,
   then it shall be the test case support code. The support code is placed at
   file scope before the test case code.
 
@@ -1945,11 +2921,51 @@ transition-map:
     Data: Valid
     Option: Green
 rationale: null
-references: []
 text: |
   ${.:/text-template}
 type: requirement
 ```
+
+(SpecTypeFatalErrorRequirementItemType)=
+
+### Fatal Error Requirement Item Type
+
+This type refines the {ref}`SpecTypeFunctionalRequirementItemType` through the
+`functional-type` attribute if the value is `fatal-error`. This set of
+attributes specifies a fatal error. All explicit attributes shall be specified.
+The explicit attributes for this type are:
+
+test-brief
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall be
+  the test suite brief description.
+
+test-case-code
+: The attribute value shall be a {ref}`SpecTypeCLanguageFunctionScopeFormat`.
+  It shall be the test case code. The test case code is placed in a function
+  which has two parameters. The `source` parameter contains the fatal source.
+  The `code` parameter contains the fatal code.
+
+test-description
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+  shall be the test suite description.
+
+test-includes
+: The attribute value shall be a list of strings. It shall be a list of header
+  files included via `#include <...>`.
+
+test-local-includes
+: The attribute value shall be a list of strings. It shall be a list of header
+  files included via `#include "..."`.
+
+test-support
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFileScopeFormat`. If the value is present,
+  then it shall be the test case support code. The support code is placed at
+  file scope before the test case code.
+
+test-target
+: The attribute value shall be a string. It shall be the path to the generated
+  target test suite source file.
 
 (SpecTypeGenericFunctionalRequirementItemType)=
 
@@ -1997,11 +3013,15 @@ This type is refined by the following types:
 
 - {ref}`SpecTypeDesignTargetItemType`
 
+- {ref}`SpecTypeECSSRequirementItemType`
+
 - {ref}`SpecTypeGenericNonFunctionalRequirementItemType`
 
 - {ref}`SpecTypeRuntimeMeasurementEnvironmentItemType`
 
 - {ref}`SpecTypeRuntimePerformanceRequirementItemType`
+
+- {ref}`SpecTypeStandardItemType`
 
 (SpecTypeDesignGroupRequirementItemType)=
 
@@ -2027,19 +3047,70 @@ identifier
 
 This type refines the {ref}`SpecTypeNonFunctionalRequirementItemType` through
 the `non-functional-type` attribute if the value is `design-target`. This set
-of attributes specifies a design {term}`target`. All explicit attributes shall
-be specified. The explicit attributes for this type are:
+of attributes specifies a design {term}`target`. Targets shall provide
+
+- runtime performance limits through
+  {ref}`SpecTypeRuntimePerformanceLimitsProviderLinkRole` links to
+  {ref}`SpecTypeRuntimePerformanceLimitsProviderItemType` items,
+
+- test timeouts through {ref}`SpecTypeTestTimeoutsLinkRole` links to
+  {ref}`SpecTypeTestTimeoutsItemType` items, and
+
+- test failure and code coverage gap verifications through
+  {ref}`SpecTypeVerificationProviderLinkRole` links to
+  {ref}`SpecTypeDesignTargetItemType`, {ref}`SpecTypeVerificationItemType`, or
+  {ref}`SpecTypeVerificationGroup` items. All explicit attributes shall be
+  specified. The explicit attributes for this type are:
 
 brief
-: The attribute value shall be an optional string. If the value is present,
-  then it shall briefly describe the target.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall briefly describe the target.
 
 description
-: The attribute value shall be an optional string. If the value is present,
-  then it shall thoroughly describe the target.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall thoroughly describe the target.
+
+key
+: The attribute value shall be a string. It shall be the target key.
 
 name
 : The attribute value shall be a string. It shall be the target name.
+
+target-hash
+: The attribute value shall be a {ref}`SpecTypeStringOrStringList`. It shall be
+  the target hash.
+
+(SpecTypeECSSRequirementItemType)=
+
+### ECSS Requirement Item Type
+
+This type refines the {ref}`SpecTypeNonFunctionalRequirementItemType` through
+the `non-functional-type` attribute if the value is `ecss`. This set of
+attributes specifies an {term}`ECSS` requirement. All explicit attributes shall
+be specified. The explicit attributes for this type are:
+
+aim
+: The attribute value shall be an optional string. If the value is present, it
+  shall be the aim.
+
+bullet
+: The attribute value shall be a string. It shall be the requirement clause
+  bullet.
+
+expected-output
+: The attribute value shall be an optional string. If the value is present, it
+  shall be the expected output.
+
+name
+: The attribute value shall be a string. It shall be the requirement subject.
+
+notes
+: The attribute value shall be a list of strings. It shall be the list of
+  notes.
+
+section
+: The attribute value shall be a string. It shall be the requirement section
+  number.
 
 (SpecTypeGenericNonFunctionalRequirementItemType)=
 
@@ -2072,9 +3143,6 @@ This type refines the following types:
   `non-functional-type` attribute if the value is `performance`
 
 - {ref}`SpecTypeNonFunctionalRequirementItemType` through the
-  `non-functional-type` attribute if the value is `performance-runtime-limits`
-
-- {ref}`SpecTypeNonFunctionalRequirementItemType` through the
   `non-functional-type` attribute if the value is `portability`
 
 - {ref}`SpecTypeNonFunctionalRequirementItemType` through the
@@ -2088,6 +3156,9 @@ This type refines the following types:
 
 - {ref}`SpecTypeNonFunctionalRequirementItemType` through the
   `non-functional-type` attribute if the value is `safety`
+
+- {ref}`SpecTypeNonFunctionalRequirementItemType` through the
+  `non-functional-type` attribute if the value is `sow`
 
 Items of this type state a non-functional requirement with the non-functional
 type defined by the specification type refinement.
@@ -2114,37 +3185,37 @@ This type refines the {ref}`SpecTypeNonFunctionalRequirementItemType` through
 the `non-functional-type` attribute if the value is `performance-runtime`. The
 item shall have exactly one link with the
 {ref}`SpecTypeRuntimeMeasurementRequestLinkRole`. A requirement text processor
-shall support a substitution of `${.:/limit-kind}`:
+shall support a substitution of \${.:/limit-kind}:
 
 - For a {ref}`SpecTypeRuntimeMeasurementValueKind` of `min-lower-bound` or
-  `min-upper-bound`, the substitution of `${.:/limit-kind}` shall be
-  "`minimum`".
+  `min-upper-bound`, the substitution of \${.:/limit-kind} shall be
+  `"minimum"`.
 
 - For a {ref}`SpecTypeRuntimeMeasurementValueKind` of `mean-lower-bound` or
-  `mean-upper-bound`, the substitution of `${.:/limit-kind}` shall be "`mean`".
+  `mean-upper-bound`, the substitution of \${.:/limit-kind} shall be `"mean"`.
 
 - For a {ref}`SpecTypeRuntimeMeasurementValueKind` of `max-lower-bound` or
-  `max-upper-bound`, the substitution of `${.:/limit-kind}` shall be
-  "`maximum`".
+  `max-upper-bound`, the substitution of \${.:/limit-kind} shall be
+  `"maximum"`.
 
 A requirement text processor shall support a substitution of
-`${.:/limit-condition}`:
+\${.:/limit-condition}:
 
 - For a {ref}`SpecTypeRuntimeMeasurementValueKind` of `min-lower-bound`,
   `mean-lower-bound`, or `max-lower-bound`, the substitution of
-  `${.:/limit-condition}` shall be "`greater than or equal to <value>`" with
-  `<value>` being the value of the corresponding entry in the
+  \${.:/limit-condition} shall be `"greater than or equal to <value>"` with
+  <value> being the value of the corresponding entry in the
   {ref}`SpecTypeRuntimeMeasurementValueTable`.
 
 - For a {ref}`SpecTypeRuntimeMeasurementValueKind` of `min-upper-bound`,
   `mean-upper-bound`, or `max-upper-bound`, the substitution of
-  `${.:/limit-condition}` shall be "`less than or equal to <value>`" with
-  `<value>` being the value of the corresponding entry in the
+  \${.:/limit-condition} shall be `"less than or equal to <value>"` with
+  <value> being the value of the corresponding entry in the
   {ref}`SpecTypeRuntimeMeasurementValueTable`.
 
 A requirement text processor shall support a substitution of
-`${.:/environment}`. The value of the substitution shall be
-"`<environment> environment`" with `<environment>` being the environment of the
+\${.:/environment}. The value of the substitution shall be
+`"<environment> environment"` with <environment> being the environment of the
 corresponding entry in the {ref}`SpecTypeRuntimeMeasurementEnvironmentTable`.
 
 This set of attributes specifies a runtime performance requirement. Along with
@@ -2192,7 +3263,6 @@ links:
   uid: ../val/perf
 params: {}
 rationale: null
-references: []
 test-body:
   brief: |
     Get a buffer.
@@ -2226,6 +3296,18 @@ requirement-type: non-functional
 type: requirement
 ```
 
+(SpecTypeStandardItemType)=
+
+### Standard Item Type
+
+This type refines the {ref}`SpecTypeNonFunctionalRequirementItemType` through
+the `non-functional-type` attribute if the value is `standard`. This set of
+attributes specifies a standard. All explicit attributes shall be specified.
+The explicit attributes for this type are:
+
+name
+: The attribute value shall be a string. It shall be the name of the standard.
+
 (SpecTypeRequirementValidationItemType)=
 
 ### Requirement Validation Item Type
@@ -2233,8 +3315,14 @@ type: requirement
 This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
 if the value is `validation`. This set of attributes provides a requirement
 validation evidence. The item shall have exactly one link to the validated
-requirement with the {ref}`SpecTypeRequirementValidationLinkRole`. All explicit
-attributes shall be specified. The explicit attributes for this type are:
+requirement with the {ref}`SpecTypeRequirementValidationLinkRole`. The
+following explicit attributes are mandatory:
+
+- `method`
+
+- `text`
+
+The explicit attributes for this type are:
 
 method
 
@@ -2249,8 +3337,8 @@ references
 
 text
 
-: The attribute value shall be a string. It shall provide the validation
-  evidence depending on the validation method:
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall
+  provide the validation evidence depending on the validation method:
 
   - *By analysis*: A statement shall be provided how the requirement is met, by
     analysing static properties of the {term}`software product`.
@@ -2293,8 +3381,8 @@ params
 : The attribute value shall be a {ref}`SpecTypeRuntimeMeasurementParameterSet`.
 
 test-brief
-: The attribute value shall be an optional string. If the value is present,
-  then it shall be the test case brief description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall be the test case brief description.
 
 test-cleanup
 : The attribute value shall be a {ref}`SpecTypeTestSupportMethod`. If the value
@@ -2306,13 +3394,14 @@ test-context
   {ref}`SpecTypeTestContextMember`.
 
 test-context-support
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFileScopeFormat`. If the value is present,
   then it shall be the test context support code. The context support code is
   placed at file scope before the test context definition.
 
 test-description
-: The attribute value shall be an optional string. If the value is present,
-  then it shall be the test case description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. If
+  the value is present, then it shall be the test case description.
 
 test-includes
 : The attribute value shall be a list of strings. It shall be a list of header
@@ -2336,7 +3425,8 @@ test-stop
   is present, then it shall be the test case stop fixture method.
 
 test-support
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFileScopeFormat`. If the value is present,
   then it shall be the test case support code. The support code is placed at
   file scope before the test case code.
 
@@ -2347,6 +3437,16 @@ test-target
 test-teardown
 : The attribute value shall be a {ref}`SpecTypeTestSupportMethod`. If the value
   is present, then it shall be the test case teardown fixture method.
+
+(SpecTypeRuntimePerformanceLimitsProviderItemType)=
+
+### Runtime Performance Limits Provider Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `performance-runtime-limits-provider`. This set of attributes
+specifies a set of runtime performance limits through
+{ref}`SpecTypeRuntimePerformanceLimitsLinkRole` links to
+{ref}`SpecTypeRuntimePerformanceRequirementItemType` items.
 
 (SpecTypeSpecificationItemType)=
 
@@ -2411,6 +3511,19 @@ spec-type: spec
 type: spec
 ```
 
+(SpecTypeStatementOfCompliance)=
+
+### Statement of Compliance
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `statement-of-compliance`. This set of attributes provides a
+statement of compliance. All explicit attributes shall be specified. The
+explicit attributes for this type are:
+
+text
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall
+  provide the statement of compliance with respect to a requirement.
+
 (SpecTypeTestCaseItemType)=
 
 ### Test Case Item Type
@@ -2425,8 +3538,8 @@ test-actions
   {ref}`SpecTypeTestCaseAction`.
 
 test-brief
-: The attribute value shall be a string. It shall be the test case brief
-  description.
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall be
+  the test case brief description.
 
 test-context
 : The attribute value shall be a list. Each list element shall be a
@@ -2438,8 +3551,8 @@ test-context-support
   placed at file scope before the test context definition.
 
 test-description
-: The attribute value shall be an optional string. It shall be the test case
-  description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+  shall be the test case description.
 
 test-header
 : The attribute value shall be a {ref}`SpecTypeTestHeader`.
@@ -2470,6 +3583,78 @@ test-target
 test-teardown
 : The attribute value shall be a {ref}`SpecTypeTestSupportMethod`.
 
+(SpecTypeTestConditionItemType)=
+
+### Test Condition Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `test-condition`. This set of attributes specifies a condition
+of one or more test cases. A test case links to the condition with the
+`test-condition` role. The test plan presents the text in the section of each
+linked test case which the `section` attribute names. A condition of the
+section `procedure-constraint` may link to a test procedure with the
+`test-condition-procedure` role. All explicit attributes shall be specified.
+The explicit attributes for this type are:
+
+section
+: The attribute value shall be a {ref}`SpecTypeTestConditionSection`. It shall
+  be the section of the test case specification which presents the text.
+
+text
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall
+  state the condition.
+
+Please have a look at the following example:
+
+```{code-block} yaml
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+links:
+- role: test-condition-procedure
+  uid: procedure
+section: procedure-constraint
+text: |
+  The test case passes the gates of the test procedure before it runs on
+  the device.
+type: test-condition
+```
+
+(SpecTypeTestProcedureItemType)=
+
+### Test Procedure Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `test-procedure`. This set of attributes specifies a test
+procedure which a test runner description does not cover. The test plan
+presents it in the test procedures chapter after the procedures of the test
+runners. A test condition links to it with the `test-condition-procedure` role.
+All explicit attributes shall be specified. The explicit attributes for this
+type are:
+
+name
+: The attribute value shall be a string. It shall be the name of the test
+  procedure.
+
+text
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall
+  describe the test procedure.
+
+Please have a look at the following example:
+
+```{code-block} yaml
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+copyrights:
+- Copyright (C) 2026 embedded brains GmbH & Co. KG
+enabled-by: true
+links: []
+name: Name of the test procedure
+text: |
+  The description of the test procedure.
+type: test-procedure
+```
+
 (SpecTypeTestSuiteItemType)=
 
 ### Test Suite Item Type
@@ -2486,16 +3671,17 @@ This set of attributes specifies a test suite. All explicit attributes shall be
 specified. The explicit attributes for this type are:
 
 test-brief
-: The attribute value shall be a string. It shall be the test suite brief
-  description.
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall be
+  the test suite brief description.
 
 test-code
-: The attribute value shall be a string. It shall be the test suite code. The
-  test suite code is placed at file scope in the target source file.
+: The attribute value shall be a {ref}`SpecTypeCLanguageFileScopeFormat`. It
+  shall be the test suite code. The test suite code is placed at file scope in
+  the target source file.
 
 test-description
-: The attribute value shall be an optional string. It shall be the test suite
-  description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+  shall be the test suite description.
 
 test-includes
 : The attribute value shall be a list of strings. It shall be a list of header
@@ -2509,63 +3695,185 @@ test-target
 : The attribute value shall be a string. It shall be the path to the generated
   target test suite source file.
 
+(SpecTypeTestTimeoutsItemType)=
+
+### Test Timeouts Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `test-timeouts`. This set of attributes specifies a set of test
+timeouts. All explicit attributes shall be specified. The explicit attributes
+for this type are:
+
+time-of-last-update
+: The attribute value shall be a string. It shall be the time of the last
+  update in ISO 8601 format.
+
+timeouts
+: The attribute value shall be a
+  {ref}`SpecTypeTestTimeoutsByBuildConfiguration`.
+
+(SpecTypeToolConfigurationItemType)=
+
+### Tool Configuration Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `tool-config`. This set of attributes specifies the
+configuration of the tools. The file specitems.yml of a tree holds one such
+item. A tool reads the item cache and performs every task of its own type. The
+following explicit attributes are mandatory:
+
+- `item-cache`
+
+- `tasks`
+
+The explicit attributes for this type are:
+
+inline-items
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolInlineItem`. It shall be the items which the configuration
+  adds to the item cache.
+
+item-cache
+: The attribute value shall be a {ref}`SpecTypeToolItemCache`. It shall be the
+  item cache of the configuration.
+
+tasks
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolTask`. It shall be the tasks of the configuration.
+
+(SpecTypeVerificationGroup)=
+
+### Verification Group
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `verification-group`. This set of attributes specifies a group
+of verifications. The group members are the child items using
+{ref}`SpecTypeVerificationMemberLinkRole` links.
+
+(SpecTypeVerificationItemType)=
+
+### Verification Item Type
+
+This type refines the {ref}`SpecTypeRootItemType` through the `type` attribute
+if the value is `verification`. This set of attributes specifies a
+verification. The item shall have at least one link to the verified item with
+the {ref}`SpecTypeVerificationLinkRole`. All explicit attributes shall be
+specified. The explicit attributes for this type are:
+
+text
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall
+  state the verification.
+
+verification-type
+: The attribute value shall be a {ref}`SpecTypeName`. It shall be the
+  verification item type.
+
+This type is refined by the following types:
+
+- {ref}`SpecTypeCodeCoverageGapVerification`
+
+- {ref}`SpecTypeTestFailureVerification`
+
+(SpecTypeCodeCoverageGapVerification)=
+
+### Code Coverage Gap Verification
+
+This type refines the {ref}`SpecTypeVerificationItemType` through the
+`verification-type` attribute if the value is `code-coverage-gap`. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+areas
+: The attribute value shall be a {ref}`SpecTypeCodeCoverageScopeByName`. It
+  shall be the description of applicable code areas.
+
+(SpecTypeTestFailureVerification)=
+
+### Test Failure Verification
+
+This type refines the {ref}`SpecTypeVerificationItemType` through the
+`verification-type` attribute if the value is `test-failure`. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+acceptable-test-errors
+: The attribute value shall be a list. Each list element shall be an
+  {ref}`SpecTypeAcceptableTestErrors`. It shall be the list of acceptable test
+  errors.
+
 (ReqEngSpecificationAttributeSetsAndValueTypes)=
 
 ## Specification Attribute Sets and Value Types
 
-(SpecTypeActionRequirementBooleanExpression)=
+(SpecTypeAbsoluteUID)=
 
-### Action Requirement Boolean Expression
+### Absolute UID
 
-A value of this type is a boolean expression.
-
-A value of this type shall be of one of the following variants:
-
-- The value may be a set of attributes. Each attribute defines an operator.
-  Exactly one of the explicit attributes shall be specified. The explicit
-  attributes for this type are:
-
-  and
-  : The attribute value shall be a list. Each list element shall be an
-    {ref}`SpecTypeActionRequirementBooleanExpression`. The *and* operator
-    evaluates to the *logical and* of the evaluation results of the expressions
-    in the list.
-
-  not
-  : The attribute value shall be an
-    {ref}`SpecTypeActionRequirementBooleanExpression`. The *not* operator
-    evaluates to the *logical not* of the evaluation results of the expression.
-
-  or
-  : The attribute value shall be a list. Each list element shall be an
-    {ref}`SpecTypeActionRequirementBooleanExpression`. The *or* operator
-    evaluates to the *logical or* of the evaluation results of the expressions
-    in the list.
-
-  post-conditions
-  : The attribute value shall be an
-    {ref}`SpecTypeActionRequirementExpressionConditionSet`. The
-    *post-conditions* operator evaluates to true, if the post-condition states
-    of the associated transition are contained in the specified post-condition
-    set, otherwise to false.
-
-  pre-conditions
-  : The attribute value shall be an
-    {ref}`SpecTypeActionRequirementExpressionConditionSet`. The
-    *pre-conditions* operator evaluates to true, if the pre-condition states of
-    the associated transition are contained in the specified pre-condition set,
-    otherwise to false.
-
-- The value may be a list. Each list element shall be an
-  {ref}`SpecTypeActionRequirementBooleanExpression`. This list of expressions
-  evaluates to the *logical or* of the evaluation results of the expressions in
-  the list.
+The value shall be a string. It shall be a valid absolute item UID. The value
+shall match with the regular expression "`^/[a-zA-Z0-9._/-]*$`".
 
 This type is used by the following types:
 
-- {ref}`SpecTypeActionRequirementBooleanExpression`
+- {ref}`SpecTypeToolApplicationConfigurationTask`
 
-- {ref}`SpecTypeActionRequirementExpression`
+- {ref}`SpecTypeToolInlineItem`
+
+- {ref}`SpecTypeToolInterfaceDocumentationTask`
+
+(SpecTypeAcceptableTestErrors)=
+
+### Acceptable Test Errors
+
+The value shall be a string. It specifies acceptable test errors. The value
+shall be an element of
+
+- "`no-begin-of-test-message`",
+
+- "`no-end-of-test-message`",
+
+- "`no-runtime-limits`",
+
+- "`no-test-results`",
+
+- "`unexpected-bsp`",
+
+- "`unexpected-build`",
+
+- "`unexpected-build-label`",
+
+- "`unexpected-compiler`",
+
+- "`unexpected-duration`",
+
+- "`unexpected-failed-steps-count`",
+
+- "`unexpected-report-hash`",
+
+- "`unexpected-rtems-debug`",
+
+- "`unexpected-rtems-multiprocessing`",
+
+- "`unexpected-rtems-posix-api`",
+
+- "`unexpected-rtems-profiling`",
+
+- "`unexpected-rtems-smp`",
+
+- "`unexpected-runtime-maximum`",
+
+- "`unexpected-runtime-median`",
+
+- "`unexpected-runtime-minimum`",
+
+- "`unexpected-step-count`",
+
+- "`unexpected-target-hash`",
+
+- "`unexpected-tools`", and
+
+- "`unexpected-version`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeTestFailureVerification`
 
 (SpecTypeActionRequirementCondition)=
 
@@ -2583,14 +3891,16 @@ states
   {ref}`SpecTypeActionRequirementState`.
 
 test-epilogue
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFunctionScopeFormat`. If the value is present,
   then it shall be the test epilogue code. The epilogue code is placed in the
   test condition preparation or check before the state-specific code. The code
   may use a local variable `ctx` which points to the test context, see
   {ref}`SpecTypeTestContextMember`.
 
 test-prologue
-: The attribute value shall be an optional string. If the value is present,
+: The attribute value shall be an
+  {ref}`SpecTypeOptionalCLanguageFunctionScopeFormat`. If the value is present,
   then it shall be the test prologue code. The prologue code is placed in the
   test condition preparation or check after the state-specific code. The code
   may use a local variable `ctx` which points to the test context, see
@@ -2599,44 +3909,6 @@ test-prologue
 This type is used by the following types:
 
 - {ref}`SpecTypeActionRequirementItemType`
-
-(SpecTypeActionRequirementExpression)=
-
-### Action Requirement Expression
-
-This set of attributes defines an expression which may define the state of a
-post-condition. The `else` and `specified-by` shall be used individually. The
-`if` and `then` or `then-specified-by` expressions shall be used together. At
-least one of the explicit attributes shall be specified. The explicit
-attributes for this type are:
-
-else
-: The attribute value shall be an
-  {ref}`SpecTypeActionRequirementExpressionStateName`. It shall be the name of
-  the state of the post-condition.
-
-if
-: The attribute value shall be an
-  {ref}`SpecTypeActionRequirementBooleanExpression`. If the boolean expression
-  evaluates to true, then the state is defined according to the `then`
-  attribute value.
-
-specified-by
-: The attribute value shall be an {ref}`SpecTypeActionRequirementName`. It
-  shall be the name of a pre-condition. The name of the state of the
-  pre-condition in the associated transition defines the name of the state of
-  the post-condition.
-
-then
-: The attribute value shall be an
-  {ref}`SpecTypeActionRequirementExpressionStateName`. It shall be the name of
-  the state of the post-condition.
-
-then-specified-by
-: The attribute value shall be an {ref}`SpecTypeActionRequirementName`. It
-  shall be the name of a pre-condition. The name of the state of the
-  pre-condition in the associated transition defines the name of the state of
-  the post-condition.
 
 (SpecTypeActionRequirementExpressionConditionSet)=
 
@@ -2652,22 +3924,7 @@ condition.
 
 This type is used by the following types:
 
-- {ref}`SpecTypeActionRequirementBooleanExpression`
-
-(SpecTypeActionRequirementExpressionStateName)=
-
-### Action Requirement Expression State Name
-
-The value shall be a string. It shall be the name of a state of the condition
-or `N/A` if the condition is not applicable. The value
-
-- shall match with the regular expression "`^[A-Z][a-zA-Z0-9]*$`",
-
-- or, shall be equal to "`N/A`".
-
-This type is used by the following types:
-
-- {ref}`SpecTypeActionRequirementExpression`
+- {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`
 
 (SpecTypeActionRequirementExpressionStateSet)=
 
@@ -2712,7 +3969,7 @@ This type is used by the following types:
 
 - {ref}`SpecTypeActionRequirementExpressionConditionSet`
 
-- {ref}`SpecTypeActionRequirementExpression`
+- {ref}`SpecTypeActionRequirementPreConditionStatesSkipDefinition`
 
 - {ref}`SpecTypeActionRequirementSkipReasons`
 
@@ -2722,6 +3979,77 @@ This type is used by the following types:
 
 - {ref}`SpecTypeActionRequirementTransitionPreConditions`
 
+(SpecTypeActionRequirementPreConditionStatesBooleanExpression)=
+
+### Action Requirement Pre-Condition States Boolean Expression
+
+A value of this type is a boolean expression.
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a set of attributes. Each attribute defines an operator.
+  Exactly one of the explicit attributes shall be specified. The explicit
+  attributes for this type are:
+
+  and
+  : The attribute value shall be a list. Each list element shall be an
+    {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. The
+    *and* operator evaluates to the *logical and* of the evaluation results of
+    the expressions in the list.
+
+  not
+  : The attribute value shall be an
+    {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. The
+    *not* operator evaluates to the *logical not* of the evaluation results of
+    the expression.
+
+  or
+  : The attribute value shall be a list. Each list element shall be an
+    {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. The
+    *or* operator evaluates to the *logical or* of the evaluation results of
+    the expressions in the list.
+
+  pre-conditions
+  : The attribute value shall be an
+    {ref}`SpecTypeActionRequirementExpressionConditionSet`. The
+    *pre-conditions* operator evaluates to true, if the pre-condition states of
+    the associated transition are contained in the specified pre-condition set,
+    otherwise to false.
+
+- The value may be a list. Each list element shall be an
+  {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. This
+  list of expressions evaluates to the *logical or* of the evaluation results
+  of the expressions in the list.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`
+
+- {ref}`SpecTypeActionRequirementPreConditionStatesSkipDefinition`
+
+- {ref}`SpecTypeActionRequirementTransitionPreConditionStateSet`
+
+(SpecTypeActionRequirementPreConditionStatesSkipDefinition)=
+
+### Action Requirement Pre-Condition States Skip Definition
+
+This set of attributes defines the condition and reason why a transition shall
+be skipped. All explicit attributes shall be specified. The explicit attributes
+for this type are:
+
+condition
+: The attribute value shall be an
+  {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. This
+  expression defines if a transition shall be skipped.
+
+reason
+: The attribute value shall be an {ref}`SpecTypeActionRequirementName`. It
+  shall be the name of a skip reason.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeActionRequirementTransitionPreConditionStateSet`
+
 (SpecTypeActionRequirementSkipReasons)=
 
 ### Action Requirement Skip Reasons
@@ -2729,9 +4057,9 @@ This type is used by the following types:
 This set of attributes specifies skip reasons used to justify why transitions
 in the transition map are skipped. Generic attributes may be specified. Each
 generic attribute key shall be an {ref}`SpecTypeActionRequirementName`. Each
-generic attribute value shall be a string. The key defines the name of a skip
-reason. The name can be used in
-{ref}`SpecTypeActionRequirementTransitionPostConditions` to skip the
+generic attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. The key
+defines the name of a skip reason. The name can be used in
+\:ref:`SpecTypeActionRequirementTransitionPostConditions` to skip the
 corresponding transitions. The value shall give a reason why the transitions
 are skipped.
 
@@ -2751,9 +4079,10 @@ name
 : The attribute value shall be an {ref}`SpecTypeActionRequirementName`.
 
 test-code
-: The attribute value shall be a string. It shall be the test code to prepare
-  or check the state of the condition. The code may use a local variable `ctx`
-  which points to the test context, see {ref}`SpecTypeTestContextMember`.
+: The attribute value shall be a {ref}`SpecTypeCLanguageFunctionScopeFormat`.
+  It shall be the test code to prepare or check the state of the condition. The
+  code may use a local variable `ctx` which points to the test context, see
+  {ref}`SpecTypeTestContextMember`.
 
 text
 : The attribute value shall be a {ref}`SpecTypeRequirementText`. It shall
@@ -2853,13 +4182,41 @@ This type is used by the following types:
 
 A value of this type shall be of one of the following variants:
 
+- The value may be a set of attributes. This set of attributes represents all
+  states of the pre-condition in the transition descriptor through
+  pre-condition state expressions. If none of the expressions evaluate to true,
+  then the state is defined as not applicable in the transition. None of the
+  explicit attributes is mandatory, they are all optional. The explicit
+  attributes for this type are:
+
+  applicable
+  : The attribute value shall be an
+    {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. If the
+    state is not already defined as not applicable by the `not-applicable`
+    attribute, then the expression defines if a pre-condition state is
+    applicable for a transition. If the expression evaluates to true, then the
+    state is applicable.
+
+  not-applicable
+  : The attribute value shall be an
+    {ref}`SpecTypeActionRequirementPreConditionStatesBooleanExpression`. This
+    expression defines if a pre-condition state is not applicable for a
+    transition. If the expression evaluates to true, then the state is not
+    applicable.
+
+  skip
+  : The attribute value shall be an
+    {ref}`SpecTypeActionRequirementPreConditionStatesSkipDefinition`. This
+    attribute defines if a transition shall be skipped.
+
 - The value may be a list. Each list element shall be an
   {ref}`SpecTypeActionRequirementName`. The list defines the set of states of
   the pre-condition in the transition.
 
 - The value may be a string. The value `all` represents all states of the
-  pre-condition in this transition. The value `N/A` marks the pre-condition as
-  not applicable in this transition. The value shall be an element of
+  pre-condition in the transition descriptor. The value `N/A` marks the
+  pre-condition as not applicable in the transition descriptor. The value shall
+  be an element of
 
   - "`all`", and
 
@@ -2920,9 +4277,47 @@ A value of this type shall be of one of the following variants:
 
 This type is used by the following types:
 
+- {ref}`SpecTypeInterfaceReturnValue`
+
+(SpecTypeBuildActionBooleanOrIntegerOrString)=
+
+### Build Action Boolean or Integer or String
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a boolean.
+
+- The value may be an integer number.
+
+- The value may be a string.
+
+This type is used by the following types:
+
 - {ref}`SpecTypeBuildOptionAction`
 
-- {ref}`SpecTypeInterfaceReturnValue`
+(SpecTypeBuildActionInteger)=
+
+### Build Action Integer
+
+The value shall be an integer number.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeBuildOptionAction`
+
+(SpecTypeBuildActionIntegerOrString)=
+
+### Build Action Integer or String
+
+A value of this type shall be of one of the following variants:
+
+- The value may be an integer number.
+
+- The value may be a string.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeBuildOptionAction`
 
 (SpecTypeBuildAssemblerOption)=
 
@@ -3018,25 +4413,84 @@ This type is used by the following types:
 
 - {ref}`SpecTypeBuildTestProgramItemType`
 
-(SpecTypeBuildDependencyConditionalLinkRole)=
-
-### Build Dependency Conditional Link Role
-
-This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
-value is `build-dependency-conditional`. It defines the build dependency
-conditional role of links. All explicit attributes shall be specified. The
-explicit attributes for this type are:
-
-enabled-by
-: The attribute value shall be an {ref}`SpecTypeEnabledByExpression`. It shall
-  define under which conditions the build dependency is enabled.
-
 (SpecTypeBuildDependencyLinkRole)=
 
 ### Build Dependency Link Role
 
 This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
 value is `build-dependency`. It defines the build dependency role of links.
+
+(SpecTypeBuildEnabledByExpression)=
+
+### Build Enabled-By Expression
+
+A value of this type shall be an expression which defines under which
+conditions the specification item or parts of it are enabled. The expression is
+evaluated with the use of an *enabled set*. This is a set of strings which
+indicate enabled features.
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a boolean. This expression evaluates directly to the boolean
+  value.
+
+- The value may be a set of attributes. Each attribute defines an operator.
+  Exactly one of the explicit attributes shall be specified. The explicit
+  attributes for this type are:
+
+  and
+  : The attribute value shall be a list. Each list element shall be a
+    {ref}`SpecTypeBuildEnabledByExpression`. The *and* operator evaluates to
+    the *logical and* of the evaluation results of the expressions in the list.
+
+  eq
+  : The attribute value shall be a list of strings. The *eq* operator evaluates
+    a list of strings with at least one element. If all strings are equal, then
+    the evaluation result is true, otherwise false.
+
+  is-directory
+  : The attribute value shall be a string. If the value is a path from the top
+    source directory to a directory, this expression evaluates to true,
+    otherwise to false.
+
+  is-file
+  : The attribute value shall be a string. If the value is a path from the top
+    source directory to a file, this expression evaluates to true, otherwise to
+    false.
+
+  not
+  : The attribute value shall be a {ref}`SpecTypeBuildEnabledByExpression`. The
+    *not* operator evaluates to the *logical not* of the evaluation results of
+    the expression.
+
+  or
+  : The attribute value shall be a list. Each list element shall be a
+    {ref}`SpecTypeBuildEnabledByExpression`. The *or* operator evaluates to the
+    *logical or* of the evaluation results of the expressions in the list.
+
+- The value may be a list. Each list element shall be a
+  {ref}`SpecTypeBuildEnabledByExpression`. This list of expressions evaluates
+  to the *logical or* of the evaluation results of the expressions in the list.
+
+- The value may be a string. If the value is in the *enabled set*, this
+  expression evaluates to true, otherwise to false.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeBuildEnabledByExpression`
+
+- {ref}`SpecTypeBuildOptionDefaultValue`
+
+Please have a look at the following example:
+
+```{code-block} yaml
+enabled-by:
+  and:
+  - SOME_FEATURE
+  - not: ANOTHER_FEATURE
+  - is-directory: path/to/directory
+  - is-file: path/to/file
+```
 
 (SpecTypeBuildIncludePath)=
 
@@ -3075,17 +4529,33 @@ This type is used by the following types:
 
 ### Build Install Directive
 
-This set of attributes specifies files installed by a build item. All explicit
-attributes shall be specified. The explicit attributes for this type are:
+This set of attributes specifies files installed by a build item. The following
+explicit attributes are mandatory:
+
+- `destination`
+
+- `source`
+
+The explicit attributes for this type are:
 
 destination
 : The attribute value shall be a string. It shall be the install destination
   directory.
 
+glob
+: The attribute value shall be a string. If the attribute is present, it shall
+  be the Python glob pattern defining the source files installed in the
+  destination directory. The pattern shall be relative to the base source
+  directory specified by the `source` attribute. The relative path is preserved
+  in the installation destination.
+
 source
-: The attribute value shall be a list of strings. It shall be the list of
-  source files to be installed in the destination directory. The path to a
-  source file shall be relative to the directory of the {file}`wscript`.
+: The attribute value shall be a {ref}`SpecTypeBuildInstallationSource`. If the
+  `glob` attribute is present, then it shall be the source base directory used
+  to glob the source files for installation in the destination directory,
+  otherwise it shall be the list of source files to be installed in the
+  destination directory. The path to the base source directory or a source file
+  shall be relative to the directory of the :file:`wscript`.
 
 This type is used by the following types:
 
@@ -3117,6 +4587,20 @@ This type is used by the following types:
 - {ref}`SpecTypeBuildLibraryItemType`
 
 - {ref}`SpecTypeBuildStartFileItemType`
+
+(SpecTypeBuildInstallationSource)=
+
+### Build Installation Source
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a list. Each list element shall be a string.
+
+- The value may be a string.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeBuildInstallDirective`
 
 (SpecTypeBuildLinkStaticLibraryDirective)=
 
@@ -3170,26 +4654,27 @@ append-test-cppflags
   is valid.
 
 assert-aligned
-: The attribute value shall be an integer number. The action asserts that the
-  action value is aligned according to the attribute value.
+: The attribute value shall be a {ref}`SpecTypeBuildActionInteger`. The action
+  asserts that the action value is aligned according to the attribute value.
 
 assert-eq
-: The attribute value shall be a {ref}`SpecTypeBooleanOrIntegerOrString`. The
-  action asserts that the action value is equal to the attribute value.
+: The attribute value shall be a
+  {ref}`SpecTypeBuildActionBooleanOrIntegerOrString`. The action asserts that
+  the action value is equal to the attribute value.
 
 assert-ge
-: The attribute value shall be an {ref}`SpecTypeIntegerOrString`. The action
-  asserts that the action value is greater than or equal to the attribute
-  value.
+: The attribute value shall be a {ref}`SpecTypeBuildActionIntegerOrString`. The
+  action asserts that the action value is greater than or equal to the
+  attribute value.
 
 assert-gt
-: The attribute value shall be an {ref}`SpecTypeIntegerOrString`. The action
-  asserts that the action value is greater than the attribute value.
+: The attribute value shall be a {ref}`SpecTypeBuildActionIntegerOrString`. The
+  action asserts that the action value is greater than the attribute value.
 
 assert-in-set
-: The attribute value shall be a list. Each list element shall be an
-  {ref}`SpecTypeIntegerOrString`. The action asserts that the action value is
-  in the attribute value set.
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeBuildActionIntegerOrString`. The action asserts that the action
+  value is in the attribute value set.
 
 assert-int16
 : The attribute shall have no value. The action asserts that the action value
@@ -3208,16 +4693,18 @@ assert-int8
   is a valid signed 8-bit integer.
 
 assert-le
-: The attribute value shall be an {ref}`SpecTypeIntegerOrString`. The action
-  asserts that the action value is less than or equal to the attribute value.
+: The attribute value shall be a {ref}`SpecTypeBuildActionIntegerOrString`. The
+  action asserts that the action value is less than or equal to the attribute
+  value.
 
 assert-lt
-: The attribute value shall be an {ref}`SpecTypeIntegerOrString`. The action
-  asserts that the action value is less than the attribute value.
+: The attribute value shall be a {ref}`SpecTypeBuildActionIntegerOrString`. The
+  action asserts that the action value is less than the attribute value.
 
 assert-ne
-: The attribute value shall be a {ref}`SpecTypeBooleanOrIntegerOrString`. The
-  action asserts that the action value is not equal to the attribute value.
+: The attribute value shall be a
+  {ref}`SpecTypeBuildActionBooleanOrIntegerOrString`. The action asserts that
+  the action value is not equal to the attribute value.
 
 assert-power-of-two
 : The attribute shall have no value. The action asserts that the action value
@@ -3336,6 +4823,10 @@ get-string-command-line
   `name` attribute. If no such command line option is present, then the
   attribute value is used. The value is converted to a string.
 
+run
+: The attribute value shall be a list of strings. The action executes the
+  action value as a subprocess command.
+
 script
 : The attribute value shall be a string. The action executes the attribute
   value with the Python `eval()` function in the context of the script action
@@ -3345,12 +4836,12 @@ set-test-state
 : The attribute value shall be a {ref}`SpecTypeBuildOptionSetTestStateAction`.
 
 set-value
-: The attribute value may have any type. The action sets the action value for
-  subsequent actions to the attribute value.
+: The attribute value shall be a {ref}`SpecTypeBuildOptionValue`. The action
+  sets the action value for subsequent actions to the attribute value.
 
 set-value-enabled-by
 : The attribute value shall be a list. Each list element shall be a
-  {ref}`SpecTypeBuildOptionValue`. The action sets the action value for
+  {ref}`SpecTypeBuildOptionDefaultValue`. The action sets the action value for
   subsequent actions to the first enabled attribute value.
 
 split
@@ -3414,12 +4905,32 @@ This type is used by the following types:
 
 - {ref}`SpecTypeBuildOptionAction`
 
+(SpecTypeBuildOptionDefaultValue)=
+
+### Build Option Default Value
+
+This set of attributes specifies a build option default value. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+enabled-by
+: The attribute value shall be a {ref}`SpecTypeBuildEnabledByExpression`.
+
+value
+: The attribute value shall be a {ref}`SpecTypeBuildOptionValue`. Its value
+  shall be the default value for the associated enabled-by expression.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeBuildOptionAction`
+
+- {ref}`SpecTypeBuildOptionItemType`
+
 (SpecTypeBuildOptionName)=
 
 ### Build Option Name
 
 The value shall be a string. It shall be the name of the build option. The
-value shall match with the regular expression "`^[a-zA-Z_][a-zA-Z0-9_]*$`".
+value shall match with the regular expression "`^[a-zA-Z_][a-zA-Z0-9_()]*$`".
 
 This type is used by the following types:
 
@@ -3456,29 +4967,30 @@ This type is used by the following types:
 
 ### Build Option Value
 
-This set of attributes specifies an optional build option value. All explicit
-attributes shall be specified. The explicit attributes for this type are:
+A value of this type shall be of one of the following variants:
 
-enabled-by
-: The attribute value shall be an {ref}`SpecTypeEnabledByExpression`.
+- The value may be a boolean.
 
-value
-: The attribute value may have any type. If the associated enabled-by
-  expression evaluates to true for the current enabled set, then the attribute
-  value is active and may get selected.
+- The value may be an integer number.
+
+- The value may be a list. Each list element shall be a string.
+
+- There may be no value (null).
+
+- The value may be a string.
 
 This type is used by the following types:
 
 - {ref}`SpecTypeBuildOptionAction`
 
-- {ref}`SpecTypeBuildOptionItemType`
+- {ref}`SpecTypeBuildOptionDefaultValue`
 
 (SpecTypeBuildSource)=
 
 ### Build Source
 
 The value shall be a string. It shall be a source file. The path to a source
-file shall be relative to the directory of the {file}`wscript`.
+file shall be relative to the directory of the :file:`wscript`.
 
 This type is used by the following types:
 
@@ -3499,7 +5011,7 @@ This type is used by the following types:
 ### Build Target
 
 The value shall be a string. It shall be the target file path. The path to the
-target file shall be relative to the directory of the {file}`wscript`. The
+target file shall be relative to the directory of the :file:`wscript`. The
 target file is located in the build tree.
 
 This type is used by the following types:
@@ -3575,6 +5087,218 @@ This type is used by the following types:
 
 - {ref}`SpecTypeBuildTestProgramItemType`
 
+(SpecTypeCLanguageDeclarationFormat)=
+
+### C Language Declaration Format
+
+The value shall be a string. The text shall be a C language declaration on a
+single line. A parameter declaration, a compound member declaration and a bare
+macro parameter name are such a declaration.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeInterfaceCompoundMemberDeclaration`
+
+- {ref}`SpecTypeInterfaceFunctionOrMacroDefinition`
+
+(SpecTypeCLanguageFileScopeFormat)=
+
+### C Language File Scope Format
+
+The value shall be a string. The text shall be C language source code at file
+scope.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeTestSuiteItemType`
+
+(SpecTypeCLanguageFunctionScopeFormat)=
+
+### C Language Function Scope Format
+
+The value shall be a string. The text shall be C language source code at
+function scope.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeActionRequirementState`
+
+- {ref}`SpecTypeFatalErrorRequirementItemType`
+
+- {ref}`SpecTypeTestCaseAction`
+
+- {ref}`SpecTypeTestCaseCheck`
+
+- {ref}`SpecTypeTestSupportMethod`
+
+(SpecTypeCitationGroupMemberLinkRole)=
+
+### Citation Group Member Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `citation-group-member`. This set of attributes specifies a citation
+group membership role of links. A group citation lists citations for all group
+members with the associated group key. Citation groups may reference a specific
+area of the target documents identified by the optional `label` and `path`
+attributes. The area may be named through the optional `name` attribute. Only
+the `citation-group-key` attribute is mandatory. The explicit attributes for
+this type are:
+
+citation-group-key
+: The attribute value shall be a string. It shall be the citation group key.
+
+label
+: The attribute value shall be a string. It shall be the label to the cited
+  area. The label format is specific to the cited target. An example is a label
+  to a document location.
+
+name
+: The attribute value shall be a string. It shall be the name of the cited
+  area. The name format is specific to the cited target. An example is the name
+  of a chapter or a section.
+
+path
+: The attribute value shall be a string. It shall be the path to the component
+  of the cited area. The path format is specific to the cited target. An
+  example is the path to a page or a part of resource locator.
+
+(SpecTypeCodeCoverageBranches)=
+
+### Code Coverage Branches
+
+For a code coverage gap verification, this set of attributes specifies
+applicable branches of a file. All explicit attributes shall be specified. The
+explicit attributes for this type are:
+
+branches
+: The attribute value shall be a list. Each list element shall be an integer
+  number. It shall be the list of applicable branches. Branch numbers start
+  with the number zero. Since GCC 14, the JSON gcov output is used by gcovr
+  coverage aggregation and reporting tool. In this case, branches are
+  identified by a `source_block_id` and `destination_block_id` pair. The
+  `source_block_id` is the same for all branches of a line. In GCC 13 or
+  earlier, a `branchno` is used to identify branches. This means that the
+  branch identification depends on the target GCC version.
+
+line
+: The attribute value shall be an integer number. It shall be the source code
+  line number of the branches. Line numbers start with the number one.
+
+md5
+: The attribute value shall be a {ref}`SpecTypeMD5HexDigest`. It shall be the
+  MD5 digest of the source code line.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeCodeCoverageFile`
+
+(SpecTypeCodeCoverageFile)=
+
+### Code Coverage File
+
+For a code coverage gap verification, this set of attributes specifies the
+applicable branches, function names, and lines of a file. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+branches
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeCodeCoverageBranches`. It shall be the list of applicable
+  branches.
+
+functions
+: The attribute value shall be a list of strings. It shall be the list of
+  applicable function names.
+
+lines
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeCodeCoverageLine`. It shall be the list of applicable line
+  numbers.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeCodeCoverageFileByScope`
+
+(SpecTypeCodeCoverageFileByScope)=
+
+### Code Coverage File by Scope
+
+For a code coverage gap verification, this set of attributes specifies for each
+code coverage scope the applicable file areas. Generic attributes may be
+specified. Each generic attribute key shall be a string. Each generic attribute
+value shall be a {ref}`SpecTypeCodeCoverageFile`.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeCodeCoverageScopeByName`
+
+(SpecTypeCodeCoverageLine)=
+
+### Code Coverage Line
+
+For a code coverage gap verification, this set of attributes specifies an
+applicable line of a file. All explicit attributes shall be specified. The
+explicit attributes for this type are:
+
+line
+: The attribute value shall be an integer number. It shall be the source code
+  line number. Line numbers start with the number one.
+
+md5
+: The attribute value shall be a {ref}`SpecTypeMD5HexDigest`. It shall be the
+  MD5 digest of the source code line.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeCodeCoverageFile`
+
+(SpecTypeCodeCoverageScopeByName)=
+
+### Code Coverage Scope by Name
+
+For a code coverage gap verification, this set of attributes specifies for each
+name the applicable code coverage scope. Generic attributes may be specified.
+Each generic attribute key shall be a string. Each generic attribute value
+shall be a {ref}`SpecTypeCodeCoverageFileByScope`.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeCodeCoverageGapVerification`
+
+(SpecTypeConstraintEnforcement)=
+
+### Constraint Enforcement
+
+The value shall be a string. It specifies how a violation of the constraint is
+detected. A constraint is an obligation on the user of the software product.
+The software cannot guarantee the obligation. It can only report a violation.
+
+The value `compile-time` states that the violation fails the build of the
+software product. The value `run-time` states that the software product as
+delivered detects the violation while it runs. The value `verification-build`
+states that a detection mechanism exists. A build configuration for
+verification carries the mechanism. The delivered software product does not
+carry it. The value `none` states that no mechanism detects the violation.
+
+A mechanism which only a verification build carries protects no user of the
+delivery. Therefore the value `verification-build` differs from the value
+`run-time`.
+
+An absent attribute states nothing. The value `none` states that the author
+examined the question and found the violation undetectable. The value shall be
+an element of
+
+- "`compile-time`",
+
+- "`none`",
+
+- "`run-time`", and
+
+- "`verification-build`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeConstraintItemType`
+
 (SpecTypeConstraintLinkRole)=
 
 ### Constraint Link Role
@@ -3594,14 +5318,28 @@ holder of the specification item. The value
   "`^\s*Copyright\s+\(C\)\s+[0-9]+,\s*[0-9]+\s+.+\s*$`",
 
 - or, shall match with the regular expression
-  "`^\s*Copyright\s+\(C\)\s+[0-9]+\s+.+\s*$`",
+  "`^\s*Copyright\s+\(C\)\s+[0-9]+\s*-\s*[0-9]+\s+.+\s*$`",
 
 - or, shall match with the regular expression
-  "`^\s*Copyright\s+\(C\)\s+.+\s*$`".
+  "`^\s*Copyright\s+\(C\)\s+[0-9]+\s+.+\s*$`".
 
 This type is used by the following types:
 
 - {ref}`SpecTypeRootItemType`
+
+(SpecTypeDate)=
+
+### Date
+
+The value shall be a string. It shall be a date in the ISO 8601 format. A
+capital T separates an optional time from the date. A Z or an offset such as
+`+08:00` gives the time zone of the time. The value shall match with the
+regular expression
+"`^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])(Z|(\+|-)([01][0-9]|2[0-3]):([0-5][0-9]))?)?\Z`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeReference`
 
 (SpecTypeEnabledByExpression)=
 
@@ -3626,6 +5364,11 @@ A value of this type shall be of one of the following variants:
     {ref}`SpecTypeEnabledByExpression`. The *and* operator evaluates to the
     *logical and* of the evaluation results of the expressions in the list.
 
+  eq
+  : The attribute value shall be a list of strings. The *eq* operator evaluates
+    a list of strings with at least one element. If all strings are equal, then
+    the evaluation result is true, otherwise false.
+
   not
   : The attribute value shall be an {ref}`SpecTypeEnabledByExpression`. The
     *not* operator evaluates to the *logical not* of the evaluation results of
@@ -3647,10 +5390,6 @@ This type is used by the following types:
 
 - {ref}`SpecTypeActionRequirementTransition`
 
-- {ref}`SpecTypeBuildDependencyConditionalLinkRole`
-
-- {ref}`SpecTypeBuildOptionValue`
-
 - {ref}`SpecTypeEnabledByExpression`
 
 - {ref}`SpecTypeInterfaceIncludeLinkRole`
@@ -3662,9 +5401,18 @@ Please have a look at the following example:
 ```{code-block} yaml
 enabled-by:
   and:
-  - RTEMS_NETWORKING
-  - not: RTEMS_SMP
+  - SOME_FEATURE
+  - not: ANOTHER_FEATURE
 ```
+
+(SpecTypeErrataResolutionLinkRole)=
+
+### Errata Resolution Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `errata-resolution`. It defines the errata resolution role of links.
+The link source shall be a requirement which states the resolution of an
+erratum. The link target shall be an errata item.
 
 (SpecTypeExternalDocumentReference)=
 
@@ -3690,8 +5438,8 @@ All explicit attributes shall be specified. The explicit attributes for this
 type are:
 
 hash
-: The attribute value shall be a {ref}`SpecTypeSHA256HashValue`. It shall be
-  the SHA256 hash value of the content of the referenced file.
+: The attribute value shall be a {ref}`SpecTypeSHA256Digest`. It shall be the
+  SHA256 hash value of the content of the referenced file.
 
 (SpecTypeExternalReference)=
 
@@ -3764,12 +5512,27 @@ This type refines the following types:
 
 It specifies a reference to an object of the specified type.
 
+(SpecTypeGlossaryLinkRole)=
+
+### Glossary Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `glossary`. Items may link to a glossary group using this role.
+
 (SpecTypeGlossaryMembershipLinkRole)=
 
 ### Glossary Membership Link Role
 
 This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
 value is `glossary-member`. It defines the glossary membership role of links.
+
+(SpecTypeGlossaryRefinementLinkRole)=
+
+### Glossary Refinement Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `glossary-refinement`. It defines the glossary refinement role of
+links.
 
 (SpecTypeIntegerOrString)=
 
@@ -3784,8 +5547,6 @@ A value of this type shall be of one of the following variants:
 This type is used by the following types:
 
 - {ref}`SpecTypeApplicationConfigurationValueOptionItemType`
-
-- {ref}`SpecTypeBuildOptionAction`
 
 (SpecTypeInterfaceBriefDescription)=
 
@@ -3879,9 +5640,9 @@ an interface compound member declaration. All explicit attributes shall be
 specified. The explicit attributes for this type are:
 
 definition
-: The attribute value shall be a string. It shall be the interface compound
-  member declaration. On the declaration a context-sensitive substitution of
-  item variables is performed.
+: The attribute value shall be a {ref}`SpecTypeCLanguageDeclarationFormat`. It
+  shall be the interface compound member declaration. On the declaration a
+  context-sensitive substitution of item variables is performed.
 
 (SpecTypeInterfaceCompoundMemberDefinition)=
 
@@ -4056,11 +5817,15 @@ This type is used by the following types:
 
 - {ref}`SpecTypeInterfaceEnumeratorItemType`
 
+- {ref}`SpecTypeInterfaceErrorNumberLinkRole`
+
 - {ref}`SpecTypeInterfaceFunctionOrMacroItemType`
 
 - {ref}`SpecTypeInterfaceGroupItemType`
 
 - {ref}`SpecTypeInterfaceParameter`
+
+- {ref}`SpecTypeInterfaceReturnDirective`
 
 - {ref}`SpecTypeInterfaceReturnValue`
 
@@ -4152,6 +5917,39 @@ This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
 value is `interface-enumerator`. It defines the interface enumerator role of
 links.
 
+(SpecTypeInterfaceErrorNumberLinkRole)=
+
+### Interface Error Number Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `errno`. It defines the interface error number role of links.
+{ref}`SpecTypeInterfaceFunctionOrMacroItemType` items may reference `errno`
+constants used to indicate erroneous results with a description. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+description
+: The attribute value shall be an {ref}`SpecTypeInterfaceDescription`. It shall
+  be the description of the erroneous result.
+
+(SpecTypeInterfaceFunctionBody)=
+
+### Interface Function Body
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. If the value is present, then it shall be the
+  definition of a static inline function. On the function definition a
+  context-sensitive substitution of item variables is performed. If no value is
+  present, then the function is declared as an external function. The formatter
+  skips the body of a macro. A macro body has no fixed grammar, so the
+  clang-format tool has no valid interpretation of it.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeInterfaceFunctionOrMacroDefinition`
+
 (SpecTypeInterfaceFunctionLinkRole)=
 
 ### Interface Function Link Role
@@ -4180,17 +5978,14 @@ A value of this type shall be of one of the following variants:
     to the caller.
 
   body
-  : The attribute value shall be an optional string. If the value is present,
-    then it shall be the definition of a static inline function. On the
-    function definition a context-sensitive substitution of item variables is
-    performed. If no value is present, then the function is declared as an
-    external function.
+  : The attribute value shall be an {ref}`SpecTypeInterfaceFunctionBody`.
 
   params
-  : The attribute value shall be a list of strings. It shall be the list of
+  : The attribute value shall be a list. Each list element shall be a
+    {ref}`SpecTypeCLanguageDeclarationFormat`. It shall be the list of
     parameter declarations of the function. On the function parameter
     declarations a context-sensitive substitution of item variables is
-    performed.
+    performed. A macro parameter is a bare name.
 
   return
   : The attribute value shall be an optional string. If the value is present,
@@ -4259,7 +6054,21 @@ This type is used by the following types:
 
 - {ref}`SpecTypeInterfaceGroupItemType`
 
+- {ref}`SpecTypeRegisterBlockHostRole`
+
 - {ref}`SpecTypeRegisterBlockItemType`
+
+(SpecTypeInterfaceGroupMemberLinkRole)=
+
+### Interface Group Member Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `interface-group-member`. It defines the interface group member role
+of links. A link of this role goes from an
+{ref}`SpecTypeInterfaceGroupItemType` item to an
+{ref}`SpecTypeRegisterBlockItemType` item. It makes the register block a member
+of the group. The register block needs no link to the group, so the group may
+reside in the tree of an operating system.
 
 (SpecTypeInterfaceGroupMembershipLinkRole)=
 
@@ -4268,6 +6077,37 @@ This type is used by the following types:
 This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
 value is `interface-ingroup`. It defines the interface group membership role of
 links.
+
+(SpecTypeInterfaceHeaderFileStyle)=
+
+### Interface Header File Style
+
+The value shall be a string. It specifies the style of a generated header file.
+The value `default` denotes a file block with the Doxygen group membership, the
+brief description, the copyrights, the license text and the automatically
+generated warning. The value `zephyr` denotes a comment block with the
+copyrights and the SPDX license identifier, and each interface in the Zephyr
+style. The value shall be an element of
+
+- "`default`", and
+
+- "`zephyr`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolInterfaceTask`
+
+(SpecTypeInterfaceHeaderGuard)=
+
+### Interface Header Guard
+
+The value shall be a string. It shall be the C preprocessor identifier of a
+header guard. The value shall match with the regular expression
+"`^[a-zA-Z_][a-zA-Z0-9_]*$`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeInterfacePlacementLinkRole`
 
 (SpecTypeInterfaceHiddenGroupMembershipLinkRole)=
 
@@ -4279,6 +6119,19 @@ membership role of links. This role may be used to make an interface a group
 member and hide this relationship in the documentation. An example is an
 optimized macro implementation of a directive which has the same name as the
 corresponding directive.
+
+(SpecTypeInterfaceHostRole)=
+
+### Interface Host Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `interface-host`. It defines the interface host role of links. A link
+of this role goes from an {ref}`SpecTypeInterfaceHeaderFileItemType` item to an
+interface item. It is the reverse of the
+{ref}`SpecTypeInterfacePlacementLinkRole`. It places the interface into the
+header file. An interface which a header file hosts shall have no link with the
+{ref}`SpecTypeInterfacePlacementLinkRole` to a header file of the same domain.
+The style of the header file presents the interface.
 
 (SpecTypeInterfaceIncludeLinkRole)=
 
@@ -4376,7 +6229,50 @@ This type is used by the following types:
 This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
 value is `interface-placement`. It defines the interface placement role of
 links. It is used to indicate that an interface definition is placed into an
-interface container, for example a header file.
+interface container, for example a header file. None of the explicit attributes
+is mandatory, they are all optional. The explicit attributes for this type are:
+
+header-guard
+: The attribute value shall be an {ref}`SpecTypeInterfaceHeaderGuard`. If the
+  value is present, then it shall be the header guard of the header file which
+  the link places into its domain, otherwise the header guard is derived from
+  the path of the header file.
+
+(SpecTypeInterfaceRegisterBlockStyle)=
+
+### Interface Register Block Style
+
+The value shall be a string. It specifies the style in which a header file
+presents a register block. The value `default` denotes a structure of the
+register block and a Doxygen group of each register. The value `zephyr` denotes
+register offset defines and bit field defines of the `BIT()` and `GENMASK()`
+form. The value shall be an element of
+
+- "`default`", and
+
+- "`zephyr`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBlockHostRole`
+
+(SpecTypeInterfaceRegisterDomain)=
+
+### Interface Register Domain
+
+The value shall be a string. It specifies the address domain of a register
+block. The value `device` denotes a memory-mapped device register block. The
+value `memory` denotes a register block which resides in normal memory, for
+example a DMA descriptor. For the `memory` value, the register block size shall
+be present. The value shall be an element of
+
+- "`device`", and
+
+- "`memory`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBlockItemType`
 
 (SpecTypeInterfaceReturnDirective)=
 
@@ -4389,8 +6285,8 @@ A value of this type shall be of one of the following variants:
   attributes for this type are:
 
   return
-  : The attribute value shall be an optional string. It shall describe the
-    interface return for unspecified return values.
+  : The attribute value shall be an {ref}`SpecTypeInterfaceDescription`. It
+    shall describe the interface return for unspecified return values.
 
   return-values
   : The attribute value shall be a list. Each list element shall be an
@@ -4449,23 +6345,35 @@ uid
 
 This type is refined by the following types:
 
-- {ref}`SpecTypeBuildDependencyConditionalLinkRole`
-
 - {ref}`SpecTypeBuildDependencyLinkRole`
+
+- {ref}`SpecTypeCitationGroupMemberLinkRole`
 
 - {ref}`SpecTypeConstraintLinkRole`
 
+- {ref}`SpecTypeErrataResolutionLinkRole`
+
 - {ref}`SpecTypeFunctionImplementationLinkRole`
+
+- {ref}`SpecTypeGlossaryLinkRole`
 
 - {ref}`SpecTypeGlossaryMembershipLinkRole`
 
+- {ref}`SpecTypeGlossaryRefinementLinkRole`
+
 - {ref}`SpecTypeInterfaceEnumeratorLinkRole`
 
+- {ref}`SpecTypeInterfaceErrorNumberLinkRole`
+
 - {ref}`SpecTypeInterfaceFunctionLinkRole`
+
+- {ref}`SpecTypeInterfaceGroupMemberLinkRole`
 
 - {ref}`SpecTypeInterfaceGroupMembershipLinkRole`
 
 - {ref}`SpecTypeInterfaceHiddenGroupMembershipLinkRole`
+
+- {ref}`SpecTypeInterfaceHostRole`
 
 - {ref}`SpecTypeInterfaceIncludeLinkRole`
 
@@ -4473,13 +6381,21 @@ This type is refined by the following types:
 
 - {ref}`SpecTypeInterfaceTargetLinkRole`
 
-- {ref}`SpecTypePerformanceRuntimeLimitsLinkRole`
-
 - {ref}`SpecTypePlacementOrderLinkRole`
 
 - {ref}`SpecTypeProxyMemberLinkRole`
 
+- {ref}`SpecTypeReferenceLinkRole`
+
+- {ref}`SpecTypeReferenceLocationLinkRole`
+
+- {ref}`SpecTypeRegisterBlockBaseRole`
+
+- {ref}`SpecTypeRegisterBlockHostRole`
+
 - {ref}`SpecTypeRegisterBlockIncludeRole`
+
+- {ref}`SpecTypeRequirementDispositionLinkRole`
 
 - {ref}`SpecTypeRequirementRefinementLinkRole`
 
@@ -4487,11 +6403,31 @@ This type is refined by the following types:
 
 - {ref}`SpecTypeRuntimeMeasurementRequestLinkRole`
 
+- {ref}`SpecTypeRuntimePerformanceLimitsLinkRole`
+
+- {ref}`SpecTypeRuntimePerformanceLimitsProviderLinkRole`
+
 - {ref}`SpecTypeSpecificationMemberLinkRole`
 
 - {ref}`SpecTypeSpecificationRefinementLinkRole`
 
+- {ref}`SpecTypeStandardTailoringLinkRole`
+
+- {ref}`SpecTypeStatementOfComplianceLinkRole`
+
+- {ref}`SpecTypeTestConditionLinkRole`
+
+- {ref}`SpecTypeTestConditionProcedureLinkRole`
+
+- {ref}`SpecTypeTestTimeoutsLinkRole`
+
 - {ref}`SpecTypeUnitTestLinkRole`
+
+- {ref}`SpecTypeVerificationLinkRole`
+
+- {ref}`SpecTypeVerificationMemberLinkRole`
+
+- {ref}`SpecTypeVerificationProviderLinkRole`
 
 This type is used by the following types:
 
@@ -4500,6 +6436,75 @@ This type is used by the following types:
 - {ref}`SpecTypeTestCaseAction`
 
 - {ref}`SpecTypeTestCaseCheck`
+
+(SpecTypeMD5HexDigest)=
+
+### MD5 Hex Digest
+
+The value shall be a string. It shall be a MD5 digest encoded in hexadecimal
+digits. The value shall match with the regular expression
+"`^[A-Fa-f0-9]{32}$`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeCodeCoverageBranches`
+
+- {ref}`SpecTypeCodeCoverageLine`
+
+(SpecTypeMonth)=
+
+### Month
+
+The value shall be a string. It specifies a month. The value shall be an
+element of
+
+- "`January`",
+
+- "`February`",
+
+- "`March`",
+
+- "`April`",
+
+- "`May`",
+
+- "`June`",
+
+- "`July`",
+
+- "`August`",
+
+- "`September`",
+
+- "`October`",
+
+- "`November`", and
+
+- "`December`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeArticleReference`
+
+- {ref}`SpecTypeBookReference`
+
+- {ref}`SpecTypeBookletReference`
+
+- {ref}`SpecTypeConferenceProceedingsReference`
+
+- {ref}`SpecTypeInBookReference`
+
+- {ref}`SpecTypeInCollectionReference`
+
+- {ref}`SpecTypeInConferenceProceedingsReference`
+
+- {ref}`SpecTypeManualReference`
+
+- {ref}`SpecTypeMastersOrPhDThesisReference`
+
+- {ref}`SpecTypeMiscellaneousReference`
+
+- {ref}`SpecTypeTechnicalReportReference`
 
 (SpecTypeName)=
 
@@ -4520,6 +6525,8 @@ This type is used by the following types:
 - {ref}`SpecTypeFunctionalRequirementItemType`
 
 - {ref}`SpecTypeGlossaryItemType`
+
+- {ref}`SpecTypeInlineItemType`
 
 - {ref}`SpecTypeInterfaceItemType`
 
@@ -4551,15 +6558,47 @@ This type is used by the following types:
 
 - {ref}`SpecTypeSpecificationRefinementLinkRole`
 
-(SpecTypeOptionalFloatingPointNumber)=
+- {ref}`SpecTypeToolInlineItemData`
 
-### Optional Floating-Point Number
+- {ref}`SpecTypeToolTask`
+
+- {ref}`SpecTypeVerificationItemType`
+
+(SpecTypeOptionalCLanguageFileScopeFormat)=
+
+### Optional C Language File Scope Format
 
 A value of this type shall be of one of the following variants:
 
-- The value may be a floating-point number.
+- There may be no value (null).
+
+- The value may be a string. The text shall be C language source code at file
+  scope.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeActionRequirementItemType`
+
+- {ref}`SpecTypeFatalErrorRequirementItemType`
+
+- {ref}`SpecTypeRuntimeMeasurementTestItemType`
+
+(SpecTypeOptionalCLanguageFunctionScopeFormat)=
+
+### Optional C Language Function Scope Format
+
+A value of this type shall be of one of the following variants:
 
 - There may be no value (null).
+
+- The value may be a string. The text shall be C language source code at
+  function scope.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeActionRequirementCondition`
+
+- {ref}`SpecTypeActionRequirementItemType`
 
 (SpecTypeOptionalInteger)=
 
@@ -4575,28 +6614,56 @@ This type is used by the following types:
 
 - {ref}`SpecTypeRegisterBlockItemType`
 
-(SpecTypeOptionalString)=
+(SpecTypeOptionalSHA256Digest)=
 
-### Optional String
+### Optional SHA256 Digest
 
 A value of this type shall be of one of the following variants:
 
 - There may be no value (null).
 
-- The value may be a string.
+- The value may be a string. It shall be a SHA256 digest encoded in base64url.
+  The value shall match with the regular expression "`^[A-Za-z0-9+_=-]{44}$`".
 
-(SpecTypePerformanceRuntimeLimitsLinkRole)=
+This type is used by the following types:
 
-### Performance Runtime Limits Link Role
+- {ref}`SpecTypeReference`
 
-This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
-value is `performance-runtime-limits`. It defines the performance runtime
-limits role of links. All explicit attributes shall be specified. The explicit
-attributes for this type are:
+(SpecTypeOptionalTextInMySTFormat)=
 
-limits
-: The attribute value shall be a
-  {ref}`SpecTypeRuntimeMeasurementEnvironmentTable`.
+### Optional Text in MyST Format
+
+A value of this type shall be of one of the following variants:
+
+- There may be no value (null).
+
+- The value may be a string. It shall be a text in MyST format.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeActionRequirementItemType`
+
+- {ref}`SpecTypeConstraintItemType`
+
+- {ref}`SpecTypeDesignTargetItemType`
+
+- {ref}`SpecTypeFatalErrorRequirementItemType`
+
+- {ref}`SpecTypeRequirementItemType`
+
+- {ref}`SpecTypeRuntimeMeasurementTestItemType`
+
+- {ref}`SpecTypeTestCaseAction`
+
+- {ref}`SpecTypeTestCaseCheck`
+
+- {ref}`SpecTypeTestCaseItemType`
+
+- {ref}`SpecTypeTestContextMember`
+
+- {ref}`SpecTypeTestSuiteItemType`
+
+- {ref}`SpecTypeTestSupportMethod`
 
 (SpecTypePlacementOrderLinkRole)=
 
@@ -4611,9 +6678,211 @@ documentation section).
 
 ### Proxy Member Link Role
 
+This type refines the following types:
+
+- {ref}`SpecTypeLink` through the `role` attribute if the value is
+  `proxy-member`
+
+- {ref}`SpecTypeLink` through the `role` attribute if the value is
+  `proxy-member-default`
+
+It defines the proxy member role of links. Items may use this role to link to
+{ref}`SpecTypeProxyItemType` items.
+
+(SpecTypeReferenceLinkRole)=
+
+### Reference Link Role
+
 This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
-value is `proxy-member`. It defines the proxy member role of links. Items may
-use this role to link to {ref}`SpecTypeProxyItemTypes` items.
+value is `reference`. Items may link to a reference or to a reference location
+using this role. The link states that the referenced work is the authority for
+the content of the item. The optional location attribute locates the parts of
+the work the item uses. The optional label, path, and anchor attributes
+identify the used parts within the work. None of the explicit attributes is
+mandatory, they are all optional. The explicit attributes for this type are:
+
+anchor
+: The attribute value shall be a string. It shall be the anchor of the used
+  parts within the page of the referenced work. The anchor is the fragment of
+  the URL without the number sign. An example is the identifier of a section
+  heading. The anchor replaces the anchor which the label yields.
+
+label
+: The attribute value shall be a string. It shall be the label to the used
+  parts within the referenced work. The label format is specific to the
+  referenced work. An example is a label to a document location.
+
+location
+: The attribute value shall be a string. It shall be the location of the used
+  parts within the referenced work. An example is a section number.
+
+path
+: The attribute value shall be a string. It shall be the path to the component
+  of the used parts within the referenced work. The path format is specific to
+  the referenced work. An example is the path to a page or a part of resource
+  locator.
+
+(SpecTypeReferenceLocationLinkRole)=
+
+### Reference Location Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `reference-location`. A reference location links to the referenced
+work using this role.
+
+(SpecTypeRegisterBitFieldEnumeratorValue)=
+
+### Register Bit Field Enumerator Value
+
+A value of this type shall be of one of the following variants:
+
+- The value may be an integer number. It shall be the field value of the
+  enumerator.
+
+- The value may be a list. Each list element shall be an integer number. It
+  shall be the list of field values of the enumerator. A list gives more than
+  one field value for one enumerator. The first element of the list is the
+  value of the generated define.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBitFieldEnumerators`
+
+(SpecTypeRegisterBitFieldEnumerators)=
+
+### Register Bit Field Enumerators
+
+This set of attributes specifies the enumerators of a register bit field. Each
+attribute name is the name of an enumerator. Each attribute value is the field
+value or the field values of the enumerator. A field of the `uint` kind or the
+`int` kind uses this set to name the values which are not ordinary numbers. An
+enumerator name which YAML reads as a boolean needs quotes. Examples are `ON`,
+`OFF`, `YES` and `NO`. Generic attributes may be specified. Each generic
+attribute key shall be a string. Each generic attribute value shall be a
+{ref}`SpecTypeRegisterBitFieldEnumeratorValue`.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBitsDefinition`
+
+(SpecTypeRegisterBitFieldKind)=
+
+### Register Bit Field Kind
+
+The value shall be a string. It specifies what the bits of a register bit field
+encode. The following values are defined:
+
+- `uint`: The field encodes an unsigned integer.
+
+- `int`: The field encodes a signed integer in two's complement representation.
+
+- `enum`: The field encodes a fixed set of codes. The
+  {ref}`SpecTypeRegisterBitFieldEnumerators` names the codes.
+
+- `bool`: The field is a flag of one bit.
+
+- `bits`: The bits of the field are independent of each other.
+
+- `reserved`: The field has no domain. The value shall be an element of
+
+* "`uint`",
+
+* "`int`",
+
+* "`enum`",
+
+* "`bool`",
+
+* "`bits`", and
+
+* "`reserved`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBitsDefinition`
+
+(SpecTypeRegisterBitFieldProperty)=
+
+### Register Bit Field Property
+
+The value shall be a string. It specifies one property of a register bit field.
+The following values are defined:
+
+- `r`: A read of the field is defined.
+
+- `w`: A write to the field is defined.
+
+- `w1c`: A write of one to a bit of the field clears the bit.
+
+- `w1s`: A write of one to a bit of the field sets the bit.
+
+- `rc`: A read of the field clears the field.
+
+- `wc`: A write to the field clears the field. The GRLIB IP Core User's Manual
+  uses `wc` for a field which a write of one clears. That field is `w1c` here.
+
+- `pop`: A read of the field removes an element from a queue.
+
+- `push`: A write to the field adds an element to a queue.
+
+- `cas`: A write to the field uses a compare and swap protocol.
+
+- `cond`: An access to the field is valid only under a condition. The
+  description of the field states the condition. The value shall be an element
+  of
+
+* "`r`",
+
+* "`w`",
+
+* "`w1c`",
+
+* "`w1s`",
+
+* "`rc`",
+
+* "`wc`",
+
+* "`pop`",
+
+* "`push`",
+
+* "`cas`", and
+
+* "`cond`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBitsDefinition`
+
+(SpecTypeRegisterBitFieldResetValue)=
+
+### Register Bit Field Reset Value
+
+A value of this type shall be of one of the following variants:
+
+- The value may be an integer number. It shall be the value of the register bit
+  field after a reset.
+
+- The value may be a string. It specifies the state of a register bit field
+  after a reset. The following values are defined:
+
+  - `not-reset`: A reset does not change the field.
+
+  - `external`: The field takes its value from outside the device.
+
+  - `undefined`: The value of the field after a reset is not defined. The value
+    shall be an element of
+
+  * "`not-reset`",
+
+  * "`external`", and
+
+  * "`undefined`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBitsDefinition`
 
 (SpecTypeRegisterBitsDefinition)=
 
@@ -4622,28 +6891,89 @@ use this role to link to {ref}`SpecTypeProxyItemTypes` items.
 A value of this type shall be of one of the following variants:
 
 - The value may be a set of attributes. This set of attributes specifies a
-  register bit field. Single bits are bit fields with a width of one. All
-  explicit attributes shall be specified. The explicit attributes for this type
-  are:
+  register bit field. Single bits are bit fields with a width of one. The
+  `count`, `enum`, `first-index`, `kind`, `range`, `reset`, `scale`, `stride`
+  and `unit` attributes are optional. An attribute which has no value is
+  absent.
+
+  A count greater than one specifies a run of bit fields. The field of the
+  index `i` starts at bit `start + stride * ( i - first-index )`. The index
+  runs from `first-index` to `first-index + count - 1`. The name is the base of
+  the run and carries no index. The following explicit attributes are
+  mandatory:
+
+  - `brief`
+
+  - `description`
+
+  - `name`
+
+  - `properties`
+
+  - `start`
+
+  - `width`
+
+  The explicit attributes for this type are:
 
   brief
   : The attribute value shall be an {ref}`SpecTypeInterfaceBriefDescription`.
 
+  count
+  : The attribute value shall be an integer number. It shall be the count of
+    the bit fields of the run. The manual gives a run of bit fields one name
+    and a decimal index. A field which has no count is a run of one.
+
   description
   : The attribute value shall be an {ref}`SpecTypeInterfaceDescription`.
+
+  enum
+  : The attribute value shall be a {ref}`SpecTypeRegisterBitFieldEnumerators`.
+
+  first-index
+  : The attribute value shall be an integer number. It shall be the index which
+    the manual gives to the bit field at the start bit. The default is `0`.
+
+  kind
+  : The attribute value shall be a {ref}`SpecTypeRegisterBitFieldKind`.
 
   name
   : The attribute value shall be a string. It shall be the name of the register
     bit field.
 
   properties
-  : The attribute value shall be a list of strings. It shall be the list of bit
-    field properties. Properties are for example if the bit field can be read
-    or written, or an access has side-effects such as clearing a status.
+  : The attribute value shall be a list. Each list element shall be a
+    {ref}`SpecTypeRegisterBitFieldProperty`. It shall be the list of the
+    properties of the bit field. A property states what an access to the field
+    does.
+
+  range
+  : The attribute value shall be a list. Each list element shall be an integer
+    number.
+
+  reset
+  : The attribute value shall be a {ref}`SpecTypeRegisterBitFieldResetValue`.
+
+  scale
+  : The attribute value shall be a string. It shall be the expression which
+    computes the quantity from the value of the bit field. The expression uses
+    the Python syntax. The name `value` denotes the value of the bit field. An
+    example is `value + 1`.
 
   start
   : The attribute value shall be an integer number. It shall be the start bit
-    of the bit field. Bit `0` is the least-significant bit.
+    of the bit field. Bit `0` is the least-significant bit. A run starts the
+    field of the first index at this bit.
+
+  stride
+  : The attribute value shall be an integer number. It shall be the bit step
+    from one index of the run to the next. A negative stride counts down the
+    register. The default is the width of the bit field.
+
+  unit
+  : The attribute value shall be a string. It shall be the unit of the quantity
+    which the bit field encodes. An example is `bytes`. Write the unit as one
+    word.
 
   width
   : The attribute value shall be an integer number. It shall be the width in
@@ -4696,6 +7026,56 @@ enabled-by
 This type is used by the following types:
 
 - {ref}`SpecTypeRegisterBitsDefinitionDirective`
+
+(SpecTypeRegisterBlockBaseRole)=
+
+### Register Block Base Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `register-block-base`. It defines the register block base role of
+links. A link of this role goes from a derived
+{ref}`SpecTypeRegisterBlockItemType` item to its base register block. A
+register block shall have at most one link of this role. The derived register
+block starts with the registers, the members and the included register blocks
+of its base. A register of the name of a base register replaces the base
+register. A member at the offset of a base member replaces the base member.
+
+(SpecTypeRegisterBlockHostRole)=
+
+### Register Block Host Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `register-block-host`. It defines the register block host role of
+links. A link of this role goes from an
+{ref}`SpecTypeInterfaceHeaderFileItemType` item to an
+{ref}`SpecTypeRegisterBlockItemType` item. It places the register block into
+the header file. A register block which a header file hosts shall have no link
+with the {ref}`SpecTypeInterfacePlacementLinkRole` to a header file of the same
+domain. In the domain of such a link, the placement applies and the values of
+the host links do not. Several header files may host one register block. Only
+the `style` attribute is mandatory. The explicit attributes for this type are:
+
+identifier
+: The attribute value shall be an {ref}`SpecTypeInterfaceGroupIdentifier`. If
+  the value is present, then it shall be the identifier of the interface group
+  of the register block in the header file, otherwise the `identifier`
+  attribute of the register block is the identifier.
+
+prefix
+: The attribute value shall be a string. If the value is present, then it will
+  be used to prefix the register offset defines and the register bit field
+  names in the header file, otherwise the prefixes of the register block will
+  be used.
+
+register-block-group
+: The attribute value shall be a string. If the value is present, then it shall
+  be the name of the interface group of the register block in the header file,
+  otherwise the `register-block-group` attribute of the register block is the
+  name.
+
+style
+: The attribute value shall be an {ref}`SpecTypeInterfaceRegisterBlockStyle`.
+  It shall be the style in which the header file presents the register block.
 
 (SpecTypeRegisterBlockIncludeRole)=
 
@@ -4751,8 +7131,9 @@ default
   enabled.
 
 offset
-: The attribute value shall be an integer number. It shall be the address of
-  the register block member relative to the base address of the register block.
+: The attribute value shall be a {ref}`SpecTypeRegisterBlockOffset`. It shall
+  be the address of the register block member relative to the base address of
+  the register block.
 
 variants
 : The attribute value shall be a list. Each list element shall be a
@@ -4783,12 +7164,35 @@ This type is used by the following types:
 
 - {ref}`SpecTypeRegisterBlockMemberDefinitionDirective`
 
+(SpecTypeRegisterBlockOffset)=
+
+### Register Block Offset
+
+The value shall be an integer number.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRegisterBlockMemberDefinitionDirective`
+
 (SpecTypeRegisterDefinition)=
 
 ### Register Definition
 
-This set of attributes specifies a register. All explicit attributes shall be
-specified. The explicit attributes for this type are:
+This set of attributes specifies a register. The `locator` attribute is
+optional. An attribute which has no value is absent. The following explicit
+attributes are mandatory:
+
+- `bits`
+
+- `brief`
+
+- `description`
+
+- `name`
+
+- `width`
+
+The explicit attributes for this type are:
 
 bits
 : The attribute value shall be a list. Each list element shall be a
@@ -4799,6 +7203,11 @@ brief
 
 description
 : The attribute value shall be an {ref}`SpecTypeInterfaceDescription`.
+
+locator
+: The attribute value shall be a string. It shall be the place of the register
+  within the work of a link with the `reference` role. The format of the place
+  is specific to the work. An example is `41.7.2, p. 1389`.
 
 name
 : The attribute value shall be a string. It shall be the name to identify the
@@ -4852,6 +7261,65 @@ A value of this type shall be of one of the following variants:
 This type is used by the following types:
 
 - {ref}`SpecTypeDesignGroupRequirementItemType`
+
+(SpecTypeRequirementDispositionKind)=
+
+### Requirement Disposition Kind
+
+The value shall be a string. It specifies the disposition of a requirement
+which the software product does not satisfy.
+
+The value `not-applicable` states that the condition which the requirement
+governs cannot arise in the specified configuration. For example, a hardware
+erratum concerns a device which the software product does not drive. The
+condition of that requirement never arises.
+
+The value `tailored-out` states that the tailoring of the specification
+excluded the requirement from the specified scope. For example, a standard
+recommends a behaviour and the specified scope leaves it out. ECSS-Q-ST-80C
+Rev.2 clause 3.4 expects this value for a recommendation which the tailoring
+turns into no requirement.
+
+The value `not-met` states that the requirement applies and the software
+product does not satisfy it. For example, a standard requires a behaviour and
+the software product does not implement it. ECSS-S-ST-00-01C Rev.1 clause
+2.3.160 calls the non-fulfilment of a requirement a nonconformance. A project
+which follows ECSS handles it through the nonconformance control system of
+ECSS-Q-ST-10-09C Rev.1, which ECSS-Q-ST-80C Rev.2 clause 5.2.6.1 makes
+applicable to software. The disposition records the claim. It replaces neither
+the nonconformance report nor the waiver which that system asks for.
+
+ECSS-S-ST-00-01C Rev.1 gives each claim a term of its own. Clause 2.3.236 names
+the first two values a result of tailoring. An auditor answers each of the
+three differently, so the attribute records the claim and the text does not.
+
+The three dispositions carry the same attributes, so the value is an attribute
+of the item and not a refinement of the item type. The value shall be an
+element of
+
+- "`not-applicable`",
+
+- "`not-met`", and
+
+- "`tailored-out`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeRequirementDispositionItemType`
+
+(SpecTypeRequirementDispositionLinkRole)=
+
+### Requirement Disposition Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `requirement-disposition`. It defines the requirement disposition role
+of links. The link target shall be the requirement which the disposition
+answers.
+
+The role differs from the requirement validation role because the two claims
+differ. A validation states that the software product satisfies the
+requirement. A disposition states that it does not, and gives the reason. A
+report of the unsatisfied requirements is therefore a query over one role.
 
 (SpecTypeRequirementRefinementLinkRole)=
 
@@ -5041,7 +7509,7 @@ generic attribute value shall be a {ref}`SpecTypeRuntimeMeasurementValueTable`.
 
 This type is used by the following types:
 
-- {ref}`SpecTypePerformanceRuntimeLimitsLinkRole`
+- {ref}`SpecTypeRuntimePerformanceLimitsLinkRole`
 
 (SpecTypeRuntimeMeasurementParameterSet)=
 
@@ -5113,6 +7581,29 @@ This type is used by the following types:
 
 - {ref}`SpecTypeRuntimeMeasurementEnvironmentTable`
 
+(SpecTypeRuntimePerformanceLimitsLinkRole)=
+
+### Runtime Performance Limits Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `performance-runtime-limits`. It defines the runtime performance
+limits role of links. Links of this role shall reference
+{ref}`SpecTypeRuntimePerformanceRequirementItemType` items. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+limits
+: The attribute value shall be a
+  {ref}`SpecTypeRuntimeMeasurementEnvironmentTable`.
+
+(SpecTypeRuntimePerformanceLimitsProviderLinkRole)=
+
+### Runtime Performance Limits Provider Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `performance-runtime-limits-provider`. It defines the runtime
+performance limits provider role of links. Links of this role shall reference
+{ref}`SpecTypeRuntimePerformanceLimitsProviderItemType` items.
+
 (SpecTypeRuntimePerformanceParameterSet)=
 
 ### Runtime Performance Parameter Set
@@ -5125,34 +7616,57 @@ This type is used by the following types:
 
 - {ref}`SpecTypeRuntimePerformanceRequirementItemType`
 
-(SpecTypeSHA256HashValue)=
+(SpecTypeSHA256Digest)=
 
-### SHA256 Hash Value
+### SHA256 Digest
 
-The value shall be a string. It shall be a SHA256 hash value encoded in
-base64url. The value shall match with the regular expression
-"`^[A-Za-z0-9+_=-]{44}$`".
+The value shall be a string. It shall be a SHA256 digest encoded in base64url.
+The value shall match with the regular expression "`^[A-Za-z0-9+_=-]{44}$`".
 
 This type is used by the following types:
 
 - {ref}`SpecTypeExternalFileReference`
 
-(SpecTypeSPDXLicenseIdentifier)=
+(SpecTypeSPDXLicenseExpression)=
 
-### SPDX License Identifier
+### SPDX License Expression
 
-The value shall be a string. It defines the license of the item expressed
-though an SPDX License Identifier. The value
-
-- shall be equal to "`CC-BY-SA-4.0 OR BSD-2-Clause`",
-
-- or, shall be equal to "`BSD-2-Clause`",
-
-- or, shall be equal to "`CC-BY-SA-4.0`".
+The value shall be a string. It shall be an SPDX license expression as defined
+by SPDX 2.3, section "SPDX license expressions". Every identifier shall be on
+the SPDX License List or it shall be a license reference such as
+`LicenseRef-ECSS`. Every identifier shall be in its canonical form, so a
+deprecated form such as `GPL-2.0+` is invalid. A work takes one license, so an
+expression of `A AND B` permits no work.
 
 This type is used by the following types:
 
 - {ref}`SpecTypeRootItemType`
+
+(SpecTypeSPDXLicenseIdentifier)=
+
+### SPDX License Identifier
+
+The value shall be a string. It shall be a single SPDX license identifier. The
+identifier shall be on the SPDX License List or it shall be a license reference
+such as `LicenseRef-ECSS`.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeLicenseItemType`
+
+- {ref}`SpecTypeToolApplicationConfigurationTask`
+
+- {ref}`SpecTypeToolGlossaryTask`
+
+- {ref}`SpecTypeToolInterfaceDocumentationTask`
+
+- {ref}`SpecTypeToolInterfaceTask`
+
+- {ref}`SpecTypeToolSpecificationDocumentationTask`
+
+- {ref}`SpecTypeToolTargetLicense`
+
+- {ref}`SpecTypeToolValidationTask`
 
 (SpecTypeSpecificationAttributeSet)=
 
@@ -5177,6 +7691,10 @@ attributes
 description
 : The attribute value shall be an optional string. It shall be the description
   of the attribute set.
+
+format
+: The attribute value shall be a {ref}`SpecTypeSpecificationValueFormat`. This
+  optional attribute defines the format of the attribute set.
 
 generic-attributes
 : The attribute value shall be a {ref}`SpecTypeSpecificationGenericAttributes`.
@@ -5232,6 +7750,60 @@ description
 This type is used by the following types:
 
 - {ref}`SpecTypeSpecificationInformation`
+
+(SpecTypeSpecificationCLanguageFormat)=
+
+### Specification C Language Format
+
+This type refines the {ref}`SpecTypeSpecificationValueFormat` through the
+`type` attribute if the value is `clang`. This set of attributes specifies a C
+language source code formatting. The following explicit attributes are
+mandatory:
+
+- `scope`
+
+- `style`
+
+The explicit attributes for this type are:
+
+scope
+: The attribute value shall be a string. It shall be the formatting scope. The
+  scope `file` formats the value as it is. The scope `function` formats the
+  value in a function definition and returns the text of the function body. The
+  scope `declaration` formats the value as it is and returns it as a single
+  line without a trailing newline. The value stays unchanged where the result
+  of the tool has more than one line.
+
+skip
+: The attribute value shall be a
+  {ref}`SpecTypeSpecificationCLanguageFormatSkip`.
+
+style
+: The attribute value shall be a string. It shall be the formatting style. The
+  formatting style is used to lookup the value for the `--style=<value>` option
+  for the `clang-format` tool invocation.
+
+(SpecTypeSpecificationCLanguageFormatSkip)=
+
+### Specification C Language Format Skip
+
+This set of attributes specifies the condition under which a C language source
+code formatting is skipped. A value of a language for which the clang-format
+tool has no valid interpretation needs such a condition. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+path
+: The attribute value shall be a string. It shall be the path to the item
+  attribute which decides the skip.
+
+values
+: The attribute value shall be a list of strings. It shall be the list of
+  values of the item attribute for which the formatter returns the value
+  unchanged.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeSpecificationCLanguageFormat`
 
 (SpecTypeSpecificationExplicitAttributes)=
 
@@ -5474,6 +8046,37 @@ This type is used by the following types:
 
 - {ref}`SpecTypeSpecificationIntegerValue`
 
+(SpecTypeSpecificationIntegerFormatAttribute)=
+
+### Specification Integer Format Attribute
+
+This type refines the {ref}`SpecTypeSpecificationValueFormat` through the
+`type` attribute if the value is `int-format-attribute`. This set of attributes
+specifies a Python format string for integer values through an attribute path
+and an optional default Python format string. Only the `path` attribute is
+mandatory. The explicit attributes for this type are:
+
+default
+: The attribute value shall be a string. It shall be the optional default
+  Python format string used to format an integer value.
+
+path
+: The attribute value shall be a string. It shall be the path to the item
+  attribute providing the Python format string used to format an integer value.
+
+(SpecTypeSpecificationIntegerFormatString)=
+
+### Specification Integer Format String
+
+This type refines the {ref}`SpecTypeSpecificationValueFormat` through the
+`type` attribute if the value is `int-format-string`. This set of attributes
+specifies a format string for integer values. All explicit attributes shall be
+specified. The explicit attributes for this type are:
+
+format
+: The attribute value shall be a string. It shall be the Python format string
+  used to format the integer value.
+
 (SpecTypeSpecificationIntegerValue)=
 
 ### Specification Integer Value
@@ -5491,6 +8094,10 @@ description
 : The attribute value shall be an optional string. It shall be the description
   of the specified integer value.
 
+format
+: The attribute value shall be a {ref}`SpecTypeSpecificationValueFormat`. This
+  optional attribute defines the format of the integer.
+
 This type is used by the following types:
 
 - {ref}`SpecTypeSpecificationInformation`
@@ -5499,12 +8106,22 @@ This type is used by the following types:
 
 ### Specification List
 
-This set of attributes specifies a list of attributes or values. All explicit
-attributes shall be specified. The explicit attributes for this type are:
+This set of attributes specifies a list of attributes or values. The following
+explicit attributes are mandatory:
+
+- `description`
+
+- `spec-type`
+
+The explicit attributes for this type are:
 
 description
 : The attribute value shall be an optional string. It shall be the description
   of the list.
+
+format
+: The attribute value shall be a {ref}`SpecTypeSpecificationValueFormat`. This
+  optional attribute defines the format of the string.
 
 spec-type
 : The attribute value shall be a {ref}`SpecTypeName`. It shall be the
@@ -5513,6 +8130,24 @@ spec-type
 This type is used by the following types:
 
 - {ref}`SpecTypeSpecificationInformation`
+
+(SpecTypeSpecificationListOrderFormat)=
+
+### Specification List Order Format
+
+This type refines the {ref}`SpecTypeSpecificationValueFormat` through the
+`type` attribute if the value is `list-order`. This set of attributes specifies
+an ordering of dictionary keys according to a list with one attribute having
+values matching with the dictionary keys. All explicit attributes shall be
+specified. The explicit attributes for this type are:
+
+key
+: The attribute value shall be a string. It shall be the key to the value of a
+  list element which matches with a dictionary key.
+
+path
+: The attribute value shall be a string. It shall be the path to the list
+  defining the dictionary key order.
 
 (SpecTypeSpecificationMandatoryAttributes)=
 
@@ -5550,6 +8185,14 @@ This type is used by the following types:
 This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
 value is `spec-member`. It defines the specification membership role of links.
 
+(SpecTypeSpecificationMySTFormat)=
+
+### Specification MyST Format
+
+This type refines the {ref}`SpecTypeSpecificationValueFormat` through the
+`type` attribute if the value is `myst`. This set of attributes specifies a
+MyST formatting.
+
 (SpecTypeSpecificationRefinementLinkRole)=
 
 ### Specification Refinement Link Role
@@ -5567,6 +8210,20 @@ spec-value
 : The attribute value shall be a {ref}`SpecTypeName`. It shall be the
   specification type refinement attribute value of the specification
   refinement.
+
+(SpecTypeSpecificationSortedOrUniqueListFormat)=
+
+### Specification Sorted or Unique List Format
+
+This type refines the following types:
+
+- {ref}`SpecTypeSpecificationValueFormat` through the `type` attribute if the
+  value is `sorted`
+
+- {ref}`SpecTypeSpecificationValueFormat` through the `type` attribute if the
+  value is `unique`
+
+This set of attributes specifies the sorted and unique formatting for lists.
 
 (SpecTypeSpecificationStringAssert)=
 
@@ -5673,9 +8330,143 @@ description
 : The attribute value shall be an optional string. It shall be the description
   of the specified string attribute.
 
+format
+: The attribute value shall be a {ref}`SpecTypeSpecificationValueFormat`. This
+  optional attribute defines the format of the string.
+
 This type is used by the following types:
 
 - {ref}`SpecTypeSpecificationInformation`
+
+(SpecTypeSpecificationValueFormat)=
+
+### Specification Value Format
+
+This set of attributes specifies a specification item value format. All
+explicit attributes shall be specified. The explicit attributes for this type
+are:
+
+type
+: The attribute value shall be a string. It shall be the format type.
+
+This type is refined by the following types:
+
+- {ref}`SpecTypeSpecificationCLanguageFormat`
+
+- {ref}`SpecTypeSpecificationIntegerFormatAttribute`
+
+- {ref}`SpecTypeSpecificationIntegerFormatString`
+
+- {ref}`SpecTypeSpecificationListOrderFormat`
+
+- {ref}`SpecTypeSpecificationMySTFormat`
+
+- {ref}`SpecTypeSpecificationSortedOrUniqueListFormat`
+
+This type is used by the following types:
+
+- {ref}`SpecTypeSpecificationAttributeSet`
+
+- {ref}`SpecTypeSpecificationIntegerValue`
+
+- {ref}`SpecTypeSpecificationList`
+
+- {ref}`SpecTypeSpecificationStringValue`
+
+(SpecTypeStandardTailoringLinkRole)=
+
+### Standard Tailoring Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `standard-tailoring`. It defines the standard tailoring role of links.
+The link target shall be a {ref}`SpecTypeStandardItemType` item.
+
+(SpecTypeStatementOfComplianceLinkRole)=
+
+### Statement of Compliance Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `statement-of-compliance`. It defines the statement of compliance role
+of links. The link target shall be an {ref}`SpecTypeECSSRequirementItemType`
+item. All explicit attributes shall be specified. The explicit attributes for
+this type are:
+
+customer-status
+: The attribute value shall be a {ref}`SpecTypeStatementOfComplianceStatus`. It
+  shall be the status of compliance requested by the customer.
+
+supplier-status
+: The attribute value shall be a {ref}`SpecTypeStatementOfComplianceStatus`. It
+  shall be the status of compliance offered by the supplier.
+
+(SpecTypeStatementOfComplianceStatus)=
+
+### Statement of Compliance Status
+
+The value shall be a string. It specifies the status of a statement of
+compliance. The value shall be an element of
+
+- "`N`",
+
+- "`Y`",
+
+- "`N/A`",
+
+- "`US`", and
+
+- "`Ye`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeStatementOfComplianceLinkRole`
+
+(SpecTypeStringOrStringList)=
+
+### String or String List
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a list. Each list element shall be a string.
+
+- The value may be a string.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeArticleReference`
+
+- {ref}`SpecTypeBookReference`
+
+- {ref}`SpecTypeBookletReference`
+
+- {ref}`SpecTypeConferenceProceedingsReference`
+
+- {ref}`SpecTypeDesignTargetItemType`
+
+- {ref}`SpecTypeInBookReference`
+
+- {ref}`SpecTypeInCollectionReference`
+
+- {ref}`SpecTypeInConferenceProceedingsReference`
+
+- {ref}`SpecTypeManualReference`
+
+- {ref}`SpecTypeMastersOrPhDThesisReference`
+
+- {ref}`SpecTypeMiscellaneousReference`
+
+- {ref}`SpecTypeTechnicalReportReference`
+
+(SpecTypeStringToStringMapping)=
+
+### String to String Mapping
+
+This set of attributes specifies a mapping from one string to another string.
+Generic attributes may be specified. Each generic attribute key shall be a
+string. Each generic attribute value shall be a string.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolInterfaceTask`
 
 (SpecTypeTestCaseAction)=
 
@@ -5685,11 +8476,12 @@ This set of attributes specifies a test case action. All explicit attributes
 shall be specified. The explicit attributes for this type are:
 
 action-brief
-: The attribute value shall be an optional string. It shall be the test case
-  action brief description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+  shall be the test case action brief description.
 
 action-code
-: The attribute value shall be a string. It shall be the test case action code.
+: The attribute value shall be a {ref}`SpecTypeCLanguageFunctionScopeFormat`.
+  It shall be the test case action code.
 
 checks
 : The attribute value shall be a list. Each list element shall be a
@@ -5713,11 +8505,12 @@ This set of attributes specifies a test case check. All explicit attributes
 shall be specified. The explicit attributes for this type are:
 
 brief
-: The attribute value shall be an optional string. It shall be the test case
-  check brief description.
+: The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+  shall be the test case check brief description.
 
 code
-: The attribute value shall be a string. It shall be the test case check code.
+: The attribute value shall be a {ref}`SpecTypeCLanguageFunctionScopeFormat`.
+  It shall be the test case check code.
 
 links
 : The attribute value shall be a list. Each list element shall be a
@@ -5728,6 +8521,46 @@ links
 This type is used by the following types:
 
 - {ref}`SpecTypeTestCaseAction`
+
+(SpecTypeTestConditionLinkRole)=
+
+### Test Condition Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `test-condition`. It defines the test condition role of links. The
+link source shall be a test case. The link target shall be a test condition
+item.
+
+(SpecTypeTestConditionProcedureLinkRole)=
+
+### Test Condition Procedure Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `test-condition-procedure`. It defines the test condition procedure
+role of links. The link source shall be a test condition of the section
+`procedure-constraint`. The link target shall be a test procedure item.
+
+(SpecTypeTestConditionSection)=
+
+### Test Condition Section
+
+The value shall be a string. It shall be the section of a test case
+specification. The value `environment` selects the environmental needs, `input`
+the input specifications, `interface-dependency` the interface dependencies and
+`procedure-constraint` the special procedure constraints. The value shall be an
+element of
+
+- "`environment`",
+
+- "`input`",
+
+- "`interface-dependency`", and
+
+- "`procedure-constraint`".
+
+This type is used by the following types:
+
+- {ref}`SpecTypeTestConditionItemType`
 
 (SpecTypeTestContextMember)=
 
@@ -5740,12 +8573,12 @@ A value of this type shall be of one of the following variants:
   specified. The explicit attributes for this type are:
 
   brief
-  : The attribute value shall be an optional string. It shall be the test
-    context member brief description.
+  : The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+    shall be the test context member brief description.
 
   description
-  : The attribute value shall be an optional string. It shall be the test
-    context member description.
+  : The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+    shall be the test context member description.
 
   member
   : The attribute value shall be a string. It shall be the test context member
@@ -5787,7 +8620,7 @@ A value of this type shall be of one of the following variants:
   : The attribute value shall be a boolean. The value shall be `true`, if the
     test case is freestanding, otherwise `false`. Freestanding test cases are
     not statically registered. Instead the generated test runner uses
-    {c:func}`T_case_begin` and {c:func}`T_case_end`.
+    \:c:func:`T_case_begin` and :c:func:`T_case_end`.
 
   includes
   : The attribute value shall be a list of strings. It shall be a list of
@@ -5824,8 +8657,8 @@ then the parameter is also added as a member to the test context, see
 The explicit attributes for this type are:
 
 description
-: The attribute value shall be a string. It shall be the description of the
-  parameter.
+: The attribute value shall be a {ref}`SpecTypeTextInMySTFormat`. It shall be
+  the description of the parameter.
 
 dir
 : The attribute value shall be an {ref}`SpecTypeInterfaceParameterDirection`.
@@ -5853,17 +8686,18 @@ A value of this type shall be of one of the following variants:
   specified. The explicit attributes for this type are:
 
   brief
-  : The attribute value shall be an optional string. It shall be the test
-    support method brief description.
+  : The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+    shall be the test support method brief description.
 
   code
-  : The attribute value shall be a string. It shall be the test support method
-    code. The code may use a local variable `ctx` which points to the test
-    context, see {ref}`SpecTypeTestContextMember`.
+  : The attribute value shall be a {ref}`SpecTypeCLanguageFunctionScopeFormat`.
+    It shall be the test support method code. The code may use a local variable
+    `ctx` which points to the test context, see
+    {ref}`SpecTypeTestContextMember`.
 
   description
-  : The attribute value shall be an optional string. It shall be the test
-    support method description.
+  : The attribute value shall be an {ref}`SpecTypeOptionalTextInMySTFormat`. It
+    shall be the test support method description.
 
 - There may be no value (null).
 
@@ -5877,6 +8711,763 @@ This type is used by the following types:
 
 - {ref}`SpecTypeTestCaseItemType`
 
+(SpecTypeTestTimeoutsLinkRole)=
+
+### Test Timeouts Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `test-timeouts`. It defines the test timeouts role of links.
+
+(SpecTypeTestTimeoutsByBuildConfiguration)=
+
+### Test Timeouts by Build Configuration
+
+This set of attributes specifies for each build configuration, the test run
+timeouts. Generic attributes may be specified. Each generic attribute key shall
+be a string. Each generic attribute value shall be a
+{ref}`SpecTypeTestTimeoutsByName`.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeTestTimeoutsItemType`
+
+(SpecTypeTestTimeoutsByName)=
+
+### Test Timeouts by Name
+
+This set of attributes specifies for each test executable name, the test run
+timeout in seconds. Generic attributes may be specified. Each generic attribute
+key shall be a string. Each generic attribute value shall be a list. Each list
+element shall be a floating-point number.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeTestTimeoutsByBuildConfiguration`
+
+(SpecTypeTextInMySTFormat)=
+
+### Text in MyST Format
+
+The value shall be a string. It shall be a text in MyST format.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeActionRequirementSkipReasons`
+
+- {ref}`SpecTypeApplicationConfigurationGroupItemType`
+
+- {ref}`SpecTypeFatalErrorRequirementItemType`
+
+- {ref}`SpecTypeGlossaryGroupItemType`
+
+- {ref}`SpecTypeGlossaryTermItemType`
+
+- {ref}`SpecTypeInterfaceDomainItemType`
+
+- {ref}`SpecTypeRequirementDispositionItemType`
+
+- {ref}`SpecTypeRequirementValidationItemType`
+
+- {ref}`SpecTypeStatementOfCompliance`
+
+- {ref}`SpecTypeTestCaseItemType`
+
+- {ref}`SpecTypeTestConditionItemType`
+
+- {ref}`SpecTypeTestProcedureItemType`
+
+- {ref}`SpecTypeTestRunParameter`
+
+- {ref}`SpecTypeTestSuiteItemType`
+
+- {ref}`SpecTypeVerificationItemType`
+
+(SpecTypeToolApplicationConfigurationDocumentationGroup)=
+
+### Tool Application Configuration Documentation Group
+
+This set of attributes specifies the documentation of one application
+configuration group. All explicit attributes shall be specified. The explicit
+attributes for this type are:
+
+target
+: The attribute value shall be a string. It shall be the target file of the
+  group documentation.
+
+uid
+: The attribute value shall be an {ref}`SpecTypeUID`. It shall be the UID of
+  the group item.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolApplicationConfigurationTask`
+
+(SpecTypeToolApplicationConfigurationTask)=
+
+### Tool Application Configuration Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `appl-config`. This set of attributes specifies an application
+configuration task. The task produces a Doxygen source and documentation
+sources. Each kind states its own license. The following explicit attributes
+are mandatory:
+
+- `documentation-license`
+
+- `doxygen-license`
+
+The explicit attributes for this type are:
+
+automatically-generated-warning
+: The attribute value shall be a string. It shall be the warning which every
+  produced file carries. An empty warning adds no comment block to a file.
+
+documentation-accepted-licenses
+: The attribute value shall be a list of strings. It shall be the licenses
+  which a produced documentation source accepts for a part whose license
+  expression permits not the license of that source.
+
+documentation-item-marker
+: The attribute value shall be a string. It shall be the line which marks the
+  documentation content of an item. A variable substitution in the context of
+  the item is performed on the value. `${.:/uid}` yields the UID of the item.
+  An empty line marks nothing. The default is `Generated from spec:${.:/uid}`.
+
+documentation-license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of a produced documentation source.
+
+doxygen-accepted-licenses
+: The attribute value shall be a list of strings. It shall be the licenses
+  which the Doxygen source accepts for a part whose license expression permits
+  not the license of that source.
+
+doxygen-item-marker
+: The attribute value shall be a string. It shall be the line which marks the
+  Doxygen content of an item. A variable substitution in the context of the
+  item is performed on the value. `${.:/uid}` yields the UID of the item. An
+  empty line marks nothing. The default is `Generated from spec:${.:/uid}`.
+
+doxygen-license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of the Doxygen source.
+
+doxygen-target
+: The attribute value shall be a string. It shall be the target file of the
+  Doxygen documentation.
+
+enabled-documentation
+: The attribute value shall be a list of strings. It shall be the enabled set
+  of the documentation.
+
+enabled-source
+: The attribute value shall be a list of strings. It shall be the enabled set
+  of the source code.
+
+groups
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolApplicationConfigurationDocumentationGroup`. It shall be
+  the documented application configuration groups.
+
+target-document-uid
+: The attribute value shall be an {ref}`SpecTypeAbsoluteUID`. It shall be the
+  UID of the reference item of the document which contains the produced
+  documentation sources. An example is /ref/rtems/c-user. Links into this
+  document use Sphinx labels. Links into other documents use URLs. The
+  attribute has no effect on the Doxygen source.
+
+(SpecTypeToolBuildTask)=
+
+### Tool Build Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `build`. This set of attributes specifies a build task. The
+task produces no file, so it states no license. All explicit attributes shall
+be specified. The explicit attributes for this type are:
+
+arch
+: The attribute value shall be a string. It shall be the architecture of the
+  build.
+
+base-directory-map
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolValidationBaseDirectoryMap`. It shall map a source
+  directory to a target directory.
+
+bsp
+: The attribute value shall be a string. It shall be the board support package
+  of the build.
+
+build-uids
+: The attribute value shall be a list. Each list element shall be an
+  {ref}`SpecTypeUID`. It shall be the UIDs of the build items.
+
+enabled-set
+: The attribute value shall be a list of strings. It shall be the enabled set
+  of the build.
+
+(SpecTypeToolGlossaryDocument)=
+
+### Tool Glossary Document
+
+This set of attributes specifies the glossary of one document. Only the
+`target` attribute is mandatory. The explicit attributes for this type are:
+
+header
+: The attribute value shall be a string. It shall be the header of the document
+  glossary.
+
+md-source-paths
+: The attribute value shall be a list of strings. It shall be the paths of the
+  Markdown sources which the glossary covers.
+
+rest-source-paths
+: The attribute value shall be a list of strings. It shall be the paths of the
+  reST sources which the glossary covers.
+
+target
+: The attribute value shall be a string. It shall be the target file of the
+  document glossary.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolGlossaryTask`
+
+(SpecTypeToolGlossaryTask)=
+
+### Tool Glossary Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `glossary`. This set of attributes specifies a glossary task.
+The following explicit attributes are mandatory:
+
+- `license`
+
+- `project-groups`
+
+The explicit attributes for this type are:
+
+accepted-licenses
+: The attribute value shall be a list of strings. It shall be the licenses
+  which the produced files accept for a part whose license expression permits
+  not the license.
+
+automatically-generated-warning
+: The attribute value shall be a string. It shall be the warning which every
+  produced file carries. An empty warning adds no comment block to a file.
+
+documents
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolGlossaryDocument`. It shall be the document glossaries.
+
+license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of the produced files.
+
+project-groups
+: The attribute value shall be a list. Each list element shall be an
+  {ref}`SpecTypeUID`. It shall be the UIDs of the glossary group items of the
+  project.
+
+project-header
+: The attribute value shall be a string. It shall be the header of the project
+  glossary.
+
+project-target
+: The attribute value shall be an optional string. If the value is present,
+  then it shall be the target file of the project glossary.
+
+(SpecTypeToolInlineItem)=
+
+### Tool Inline Item
+
+This set of attributes specifies an item which the configuration adds to the
+item cache. An example is a package item which a tree refers to and which only
+a package build provides. All explicit attributes shall be specified. The
+explicit attributes for this type are:
+
+data
+: The attribute value shall be a {ref}`SpecTypeToolInlineItemData`. It shall be
+  the attributes of the item.
+
+uid
+: The attribute value shall be an {ref}`SpecTypeAbsoluteUID`. It shall be the
+  UID of the item.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolConfigurationItemType`
+
+(SpecTypeToolInlineItemData)=
+
+### Tool Inline Item Data
+
+This set of attributes specifies the attributes of an inline item. Generic
+attributes may be specified. Each generic attribute key shall be a
+{ref}`SpecTypeName`. The attribute value may have any type. The generic
+attributes are the attributes of the inline item.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolInlineItem`
+
+(SpecTypeToolInterfaceDocumentationGroup)=
+
+### Tool Interface Documentation Group
+
+This set of attributes specifies the documentation of one interface group. All
+explicit attributes shall be specified. The explicit attributes for this type
+are:
+
+directives-target
+: The attribute value shall be a string. It shall be the target file of the
+  directive documentation.
+
+group
+: The attribute value shall be an {ref}`SpecTypeUID`. It shall be the UID of
+  the interface group item.
+
+introduction-target
+: The attribute value shall be a string. It shall be the target file of the
+  introduction.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolInterfaceDocumentationTask`
+
+(SpecTypeToolInterfaceDocumentationTask)=
+
+### Tool Interface Documentation Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `interface-documentation`. This set of attributes specifies an
+interface documentation task. Only the `license` attribute is mandatory. The
+explicit attributes for this type are:
+
+accepted-licenses
+: The attribute value shall be a list of strings. It shall be the licenses
+  which a produced file accepts for a part whose license expression permits not
+  the license of the file.
+
+automatically-generated-warning
+: The attribute value shall be a string. It shall be the warning which every
+  produced file carries. An empty warning adds no comment block to a file.
+
+enabled
+: The attribute value shall be a list of strings. It shall be the enabled set
+  of the documentation.
+
+groups
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolInterfaceDocumentationGroup`. It shall be the documented
+  interface groups.
+
+item-marker
+: The attribute value shall be a string. It shall be the line which marks the
+  documentation content of an item. A variable substitution in the context of
+  the item is performed on the value. `${.:/uid}` yields the UID of the item.
+  An empty line marks nothing. The default is `Generated from spec:${.:/uid}`.
+
+license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of a produced file.
+
+target-document-uid
+: The attribute value shall be an {ref}`SpecTypeAbsoluteUID`. It shall be the
+  UID of the reference item of the document which contains the produced
+  documentation sources. An example is /ref/rtems/c-user. Links into this
+  document use Sphinx labels. Links into other documents use URLs.
+
+types
+: The attribute value shall be a
+  {ref}`SpecTypeToolInterfaceDocumentationTypes`. It shall be the documentation
+  of the interface types.
+
+(SpecTypeToolInterfaceDocumentationTypes)=
+
+### Tool Interface Documentation Types
+
+This set of attributes specifies the documentation of the interface types. All
+explicit attributes shall be specified. The explicit attributes for this type
+are:
+
+domains
+: The attribute value shall be a list of strings. It shall be the names of the
+  documented interface domains.
+
+groups
+: The attribute value shall be a list. Each list element shall be an
+  {ref}`SpecTypeUID`. It shall be the UIDs of the documented interface group
+  items.
+
+target
+: The attribute value shall be a string. It shall be the target file of the
+  type documentation.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolInterfaceDocumentationTask`
+
+(SpecTypeToolInterfaceTask)=
+
+### Tool Interface Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `interface`. This set of attributes specifies an interface
+generation task. The following explicit attributes are mandatory:
+
+- `license`
+
+- `option-expressions`
+
+The explicit attributes for this type are:
+
+accepted-licenses
+: The attribute value shall be a list of strings. It shall be the licenses
+  which a produced file accepts for a part whose license expression permits not
+  the license of the file.
+
+automatically-generated-warning
+: The attribute value shall be a string. It shall be the warning which every
+  produced file carries. An empty warning adds no comment block to a file.
+
+domains
+: The attribute value shall be a {ref}`SpecTypeStringToStringMapping`. It shall
+  map a domain name to the directory of the domain.
+
+enabled
+: The attribute value shall be a list of strings. It shall be the enabled set
+  of the interface generation.
+
+item-level-interfaces
+: The attribute value shall be a list. Each list element shall be an
+  {ref}`SpecTypeUID`. It shall be the UIDs of the interface items which produce
+  a file of their own.
+
+item-marker
+: The attribute value shall be a string. It shall be the line which marks the C
+  content of an item. A variable substitution in the context of the item is
+  performed on the value. `${.:/uid}` yields the UID of the item. An empty line
+  marks nothing. The default is `Generated from spec:${.:/uid}`.
+
+license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of a produced file which no rule of `license-by-target`
+  matches.
+
+license-by-target
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolTargetLicense`. It shall be the rules which state the
+  license of a header file. A pattern matches the `path` attribute of the
+  header file item.
+
+option-expressions
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolOptionExpression`.
+
+register-bit-macros
+: The attribute value shall be an {ref}`SpecTypeUID`. It shall be the UID of
+  the interface item which defines the `BIT()` and `GENMASK()` macros. A header
+  file which hosts a register block in the `zephyr` style includes the header
+  file of this item. The default is `/zephyr/kernel/sys-util/if/genmask`.
+
+style
+: The attribute value shall be an {ref}`SpecTypeInterfaceHeaderFileStyle`. It
+  shall be the style of the produced header files. The default is `default`.
+  The `style` of a {ref}`SpecTypeRegisterBlockHostRole` link selects the style
+  of a hosted register block.
+
+(SpecTypeToolItemCache)=
+
+### Tool Item Cache
+
+This set of attributes specifies the item cache of a configuration. A
+configuration which states no path states an empty item cache. None of the
+explicit attributes is mandatory, they are all optional. The explicit
+attributes for this type are:
+
+cache-directory
+: The attribute value shall be a string. It shall be the directory of the item
+  cache.
+
+enabled-set
+: The attribute value shall be a list of strings. It shall be the enabled set
+  of the item cache.
+
+initialize-links
+: The attribute value shall be a boolean. It shall be true, if the item cache
+  initializes the links of the items, otherwise it shall be false.
+
+paths
+: The attribute value shall be a {ref}`SpecTypeToolItemCachePaths`. It shall be
+  the specification item directories. A dictionary maps a directory to the UID
+  prefix of the items which it holds.
+
+permissive-type-errors
+: The attribute value shall be a boolean. It shall be true, if a type error is
+  a warning, otherwise it shall be false.
+
+resolve-proxies
+: The attribute value shall be a boolean. It shall be true, if the item cache
+  resolves the proxy items, otherwise it shall be false.
+
+spec-type-root-uid
+: The attribute value shall be an optional string. If the value is present,
+  then it shall be the UID of the root specification type item.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolConfigurationItemType`
+
+(SpecTypeToolItemCachePaths)=
+
+### Tool Item Cache Paths
+
+A value of this type shall be of one of the following variants:
+
+- The value may be a set of attributes. A dictionary maps a specification item
+  directory to the UID prefix of the items which it holds. Generic attributes
+  may be specified. Each generic attribute key shall be a string. Each generic
+  attribute value shall be a string.
+
+- The value may be a list. Each list element shall be a string. A list gives
+  the specification item directories. The items of a directory take the UID
+  prefix which their path gives.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolItemCache`
+
+(SpecTypeToolOptionExpression)=
+
+### Tool Option Expression
+
+This set of attributes specifies how a guard tests an option. All explicit
+attributes shall be specified. The explicit attributes for this type are:
+
+expression
+: The attribute value shall be a string. It shall be the C preprocessor
+  expression which tests an option of a matching name. A variable substitution
+  in the context of the item of the guarded content is performed on the value.
+  `${.:/option-name}` yields the name of the option.
+  `${.:/option-group:<group>}` yields a group of the match, where `<group>` is
+  the number or the name of the group.
+
+pattern
+: The attribute value shall be a string. It shall be a Python regular
+  expression which matches the whole name of an option.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolInterfaceTask`
+
+- {ref}`SpecTypeToolValidationTask`
+
+(SpecTypeToolSpecificationDocumentationTask)=
+
+### Tool Specification Documentation Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `spec-documentation`. This set of attributes specifies a
+specification documentation task. The following explicit attributes are
+mandatory:
+
+- `license`
+
+- `target`
+
+The explicit attributes for this type are:
+
+accepted-licenses
+: The attribute value shall be a list of strings. It shall be the licenses
+  which the produced file accepts for a part whose license expression permits
+  not the license.
+
+automatically-generated-warning
+: The attribute value shall be a string. It shall be the warning which the
+  produced file carries. An empty warning adds no comment block to a file.
+
+hierarchy-subsection-name
+: The attribute value shall be a string. It shall be the name of the hierarchy
+  subsection.
+
+hierarchy-text
+: The attribute value shall be a string. It shall be the text which introduces
+  the hierarchy.
+
+ignore
+: The attribute value shall be a string. It shall be a regular expression. The
+  documentation leaves out a type whose name it matches.
+
+item-types-subsection-name
+: The attribute value shall be a string. It shall be the name of the item types
+  subsection.
+
+label-prefix
+: The attribute value shall be a string. It shall be the prefix of the labels
+  of the documented types.
+
+license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of the produced file.
+
+root-type-uid
+: The attribute value shall be a string. It shall be the UID of the root
+  specification type item.
+
+section-label-prefix
+: The attribute value shall be a string. It shall be the prefix of the labels
+  of the sections.
+
+section-name
+: The attribute value shall be a string. It shall be the name of the section.
+
+target
+: The attribute value shall be a string. It shall be the target file of the
+  documentation.
+
+value-types-subsection-name
+: The attribute value shall be a string. It shall be the name of the value
+  types subsection.
+
+(SpecTypeToolSpecificationVerificationTask)=
+
+### Tool Specification Verification Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `spec-verification`. This set of attributes specifies a
+specification verification task. All explicit attributes shall be specified.
+The explicit attributes for this type are:
+
+root-type
+: The attribute value shall be a string. It shall be the UID of the root
+  specification type item.
+
+(SpecTypeToolTargetLicense)=
+
+### Tool Target License
+
+This set of attributes states the license of the produced files whose path
+matches a pattern. All explicit attributes shall be specified. The explicit
+attributes for this type are:
+
+license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of a produced file whose path matches the pattern.
+
+pattern
+: The attribute value shall be a string. It shall be a Python regular
+  expression which matches the whole path of a produced file.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolInterfaceTask`
+
+(SpecTypeToolTask)=
+
+### Tool Task
+
+This set of attributes specifies a task of a tool. The configuration carries a
+list of tasks. A tool performs every task of its type. The following explicit
+attributes are mandatory:
+
+- `task-name`
+
+- `task-type`
+
+The explicit attributes for this type are:
+
+params
+: The attribute value may have any type. If the value is present, then it shall
+  be the parameters of the task. A task uses them as substitution variables.
+
+task-name
+: The attribute value shall be a {ref}`SpecTypeName`. It shall be the name of
+  the task. The name shall be unique within the configuration. The messages of
+  a tool use it to name the task.
+
+task-type
+: The attribute value shall be a {ref}`SpecTypeName`. It shall be the type of
+  the task. This attribute is used for type refinements.
+
+This type is refined by the following types:
+
+- {ref}`SpecTypeToolApplicationConfigurationTask`
+
+- {ref}`SpecTypeToolBuildTask`
+
+- {ref}`SpecTypeToolGlossaryTask`
+
+- {ref}`SpecTypeToolInterfaceDocumentationTask`
+
+- {ref}`SpecTypeToolInterfaceTask`
+
+- {ref}`SpecTypeToolSpecificationDocumentationTask`
+
+- {ref}`SpecTypeToolSpecificationVerificationTask`
+
+- {ref}`SpecTypeToolValidationTask`
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolConfigurationItemType`
+
+(SpecTypeToolValidationBaseDirectoryMap)=
+
+### Tool Validation Base Directory Map
+
+This set of attributes maps a source directory to a target directory. All
+explicit attributes shall be specified. The explicit attributes for this type
+are:
+
+source
+: The attribute value shall be a string. It shall be the source directory.
+
+target
+: The attribute value shall be a string. It shall be the target directory.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeToolBuildTask`
+
+- {ref}`SpecTypeToolValidationTask`
+
+(SpecTypeToolValidationTask)=
+
+### Tool Validation Task
+
+This type refines the {ref}`SpecTypeToolTask` through the `task-type` attribute
+if the value is `validation`. This set of attributes specifies a validation
+test generation task. The following explicit attributes are mandatory:
+
+- `license`
+
+- `option-expressions`
+
+The explicit attributes for this type are:
+
+accepted-licenses
+: The attribute value shall be a list of strings. It shall be the licenses
+  which a produced file accepts for a part whose license expression permits not
+  the license of the file.
+
+automatically-generated-warning
+: The attribute value shall be a string. It shall be the warning which every
+  produced file carries. An empty warning adds no comment block to a file.
+
+base-directory-map
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolValidationBaseDirectoryMap`. It shall map a source
+  directory to a target directory.
+
+license
+: The attribute value shall be a {ref}`SpecTypeSPDXLicenseIdentifier`. It shall
+  be the license of a produced file.
+
+option-expressions
+: The attribute value shall be a list. Each list element shall be a
+  {ref}`SpecTypeToolOptionExpression`.
+
 (SpecTypeUID)=
 
 ### UID
@@ -5886,6 +9477,18 @@ The value shall be a string. It shall be a valid absolute or relative item UID.
 This type is used by the following types:
 
 - {ref}`SpecTypeLink`
+
+- {ref}`SpecTypeToolApplicationConfigurationDocumentationGroup`
+
+- {ref}`SpecTypeToolBuildTask`
+
+- {ref}`SpecTypeToolGlossaryTask`
+
+- {ref}`SpecTypeToolInterfaceDocumentationGroup`
+
+- {ref}`SpecTypeToolInterfaceDocumentationTypes`
+
+- {ref}`SpecTypeToolInterfaceTask`
 
 (SpecTypeUnitTestLinkRole)=
 
@@ -5900,3 +9503,38 @@ attributes for this type are:
 name
 : The attribute value shall be a string. It shall be the name of the tested
   software unit.
+
+(SpecTypeVerificationLinkRole)=
+
+### Verification Link Role
+
+This type refines the following types:
+
+- {ref}`SpecTypeLink` through the `role` attribute if the value is
+  `verification`
+
+- {ref}`SpecTypeLink` through the `role` attribute if the value is
+  `verification-by`
+
+It defines the verification role of links. The `verification` role is intended
+for links from a {ref}`SpecTypeVerificationItemType` item to a verified item.
+The `verification-by` role is intended for links from a verified item to a
+{ref}`SpecTypeVerificationItemType` item.
+
+(SpecTypeVerificationMemberLinkRole)=
+
+### Verification Member Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `verification-member`. It defines the verification member role of
+links. Links of this role shall reference {ref}`SpecTypeDesignTargetItemType`
+or {ref}`SpecTypeVerificationGroup` items.
+
+(SpecTypeVerificationProviderLinkRole)=
+
+### Verification Provider Link Role
+
+This type refines the {ref}`SpecTypeLink` through the `role` attribute if the
+value is `verification-provider`. It defines the verification provider role of
+links. Links of this role shall reference {ref}`SpecTypeVerificationItemType`
+or {ref}`SpecTypeVerificationGroup` items.
