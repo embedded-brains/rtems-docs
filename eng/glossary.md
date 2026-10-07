@@ -1,7 +1,7 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
 % Copyright (C) 2022, 2023 Trinity College Dublin
-% Copyright (C) 2017, 2019 embedded brains GmbH & Co. KG
+% Copyright (C) 2017, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 1998 On-Line Applications Research Corporation (OAR)
 
 (Glossary)=

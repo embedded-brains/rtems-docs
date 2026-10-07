@@ -2,7 +2,7 @@
 
 % Copyright (C) 2016 Pavel Pisa
 % Copyright (C) 2014, 2024 embedded brains GmbH & Co. KG
-% Copyright (C) 2000, 2008 On-Line Applications Research Corporation (OAR)
+% Copyright (C) 1988, 2008 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
 % generated.  If you find something that needs to be fixed or

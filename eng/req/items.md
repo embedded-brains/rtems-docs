@@ -1,6 +1,7 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2019, 2025 embedded brains GmbH & Co. KG
+% Copyright (C) 2017, 2026 embedded brains GmbH & Co. KG
+% Copyright (C) 1988, 1998 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
 % generated.  If you find something that needs to be fixed or

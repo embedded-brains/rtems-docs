@@ -2,7 +2,7 @@
 
 % Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
 % Copyright (C) 2017 Kuan-Hsun Chen
-% Copyright (C) 1988, 2008 On-Line Applications Research Corporation (OAR)
+% Copyright (C) 1988, 2015 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
 % generated.  If you find something that needs to be fixed or

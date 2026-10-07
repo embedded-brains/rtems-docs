@@ -2,8 +2,8 @@
 
 % Copyright (C) 2022, 2023 Trinity College Dublin
 % Copyright (C) 2020 Richi Dubey (richidubey@gmail.com)
-% Copyright (C) 2015, 2023 embedded brains GmbH & Co. KG
-% Copyright (C) 1988, 1998 On-Line Applications Research Corporation (OAR)
+% Copyright (C) 2015, 2026 embedded brains GmbH & Co. KG
+% Copyright (C) 1988, 2017 On-Line Applications Research Corporation (OAR)
 
 (Glossary)=
 
