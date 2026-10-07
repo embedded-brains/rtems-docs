@@ -70,6 +70,10 @@ rtems_status_code rtems_clock_set( const rtems_time_of_day *time_of_day );
 {c:macro}`RTEMS_INVALID_CLOCK`
 : The time of day specified by `time_of_day` was invalid.
 
+{c:macro}`RTEMS_UNSATISFIED`
+: A time of day hook reported a failure. The directive did not set the
+  {term}`CLOCK_REALTIME`.
+
 ```{eval-rst}
 .. rubric:: NOTES:
 ```
@@ -79,12 +83,11 @@ an error is returned if any one is out of its valid range.
 
 RTEMS can represent time points of the {term}`CLOCK_REALTIME` clock in
 nanoseconds ranging from 1988-01-01T00:00:00.000000000Z to
-2514-05-31T01:53:03.999999999Z. The future uptime of the system shall be in
+2514-05-30T01:53:03.999999999Z. The future uptime of the system shall be in
 this range, otherwise the system behaviour is undefined. Due to implementation
-constraints, the time of day set by the directive shall be before
-2100-01-01:00:00.000000000Z. The latest valid time of day accepted by the POSIX
-[clock_settime()](https://pubs.opengroup.org/onlinepubs/9699919799/functions/clock_settime.html)
-is 2400-01-01T00:00:00.999999999Z.
+constraints, the latest time of day which this directive and the POSIX
+[clock_settime()](https://pubs.opengroup.org/onlinepubs/9799919799/functions/clock_settime.html)
+accept is 2400-12-31T23:59:59.999999999Z.
 
 The specified time is based on the configured {term}`clock tick` rate, see the
 {ref}`CONFIGURE_MICROSECONDS_PER_TICK` application configuration option.
@@ -94,8 +97,10 @@ scheduled at a time point before or at the time set by the directive. This may
 unblock tasks, which may preempt the calling task. User-provided timer routines
 will execute in the context of the caller.
 
-It is allowed to call this directive from within interrupt context, however,
-this is not recommended since an arbitrary number of timers may fire.
+The directive obtains the object allocator mutex. A directive of another task
+which creates or deletes an object waits while the timers fire. A
+{term}`Timer Service Routine` which the directive fires shall create and delete
+no object.
 
 The directive shall be called at least once to enable the service of
 {term}`CLOCK_REALTIME` related directives. If the clock is not set at least
@@ -107,7 +112,12 @@ once, they may return an error status.
 
 The following constraints apply to this directive:
 
-- The directive may be called from within any runtime context.
+- The directive may be called from within device driver initialization context.
+
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex. This may
+  cause the calling task to be preempted.
 
 - The directive may change the priority of a task. This may cause the calling
   task to be preempted.
@@ -119,7 +129,7 @@ The following constraints apply to this directive:
   or later.
 
 - The time of day set by the directive shall be before
-  2100-01-01T00:00:00.000000000Z.
+  2401-01-01T00:00:00.000000000Z.
 
 % Generated from spec:/rtems/clock/if/get-tod
 
