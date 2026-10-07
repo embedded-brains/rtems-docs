@@ -1795,7 +1795,8 @@ unblocked and made ready to execute.
   [NULL](https://en.cppreference.com/w/c/types/NULL).
 
 {c:macro}`RTEMS_INVALID_CLOCK`
-: The time of day was invalid.
+: The time of day referenced by `time_buffer` was invalid, or it was not after
+  the current second of the {term}`CLOCK_REALTIME`.
 
 ```{eval-rst}
 .. rubric:: NOTES:

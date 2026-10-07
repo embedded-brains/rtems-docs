@@ -512,7 +512,8 @@ in the context of the clock tick {term}`ISR`.
   [NULL](https://en.cppreference.com/w/c/types/NULL).
 
 {c:macro}`RTEMS_INVALID_CLOCK`
-: The time of day was invalid.
+: The time of day referenced by `wall_time` was invalid, or it was not after
+  the current second of the {term}`CLOCK_REALTIME`.
 
 {c:macro}`RTEMS_INVALID_ID`
 : There was no timer associated with the identifier specified by `id`.
@@ -804,7 +805,8 @@ in the context of the Timer Server task.
   [NULL](https://en.cppreference.com/w/c/types/NULL).
 
 {c:macro}`RTEMS_INVALID_CLOCK`
-: The time of day was invalid.
+: The time of day referenced by `wall_time` was invalid, or it was not after
+  the current second of the {term}`CLOCK_REALTIME`.
 
 {c:macro}`RTEMS_INVALID_ID`
 : There was no timer associated with the identifier specified by `id`.
