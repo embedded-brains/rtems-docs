@@ -46,6 +46,7 @@
 % spec:/rtems/task/if/set-scheduler
 % spec:/rtems/task/if/get-affinity
 % spec:/rtems/task/if/set-affinity
+% spec:/rtems/task/if/get-cpu-usage
 % spec:/rtems/task/if/iterate
 % spec:/rtems/task/if/storage-size
 
@@ -97,6 +98,9 @@ and administer tasks. The directives provided by the Task Manager are:
   task.
 
 - {ref}`InterfaceRtemsTaskSetAffinity` - Sets the processor affinity of the
+  task.
+
+- {ref}`InterfaceRtemsTaskGetCpuUsage` - Gets the processor time used by the
   task.
 
 - {ref}`InterfaceRtemsTaskIterate` - Iterates over all tasks and invokes the

@@ -2182,6 +2182,8 @@ The following constraints apply to this directive:
 - The directive may change the processor affinity of a task. This may cause the
   calling task to be preempted.
 
+% Generated from spec:/rtems/task/if/get-cpu-usage
+
 ```{raw} latex
 \clearpage
 ```
@@ -2193,17 +2195,14 @@ The following constraints apply to this directive:
 
 ## rtems_task_get_cpu_usage()
 
-Returns CPU usage time for a specific task.
+Gets the processor time used by the task.
 
 ```{eval-rst}
 .. rubric:: CALLING SEQUENCE:
 ```
 
 ```{code-block} c
-rtems_status_code rtems_task_get_cpu_usage(
-  rtems_id id,
-  struct timespec *ts
-);
+rtems_status_code rtems_task_get_cpu_usage( rtems_id id, struct timespec *ts );
 ```
 
 ```{eval-rst}
@@ -2211,16 +2210,21 @@ rtems_status_code rtems_task_get_cpu_usage(
 ```
 
 `id`
-: This parameter is the task identifier.
+: This parameter is the task identifier. The constant {c:macro}`RTEMS_SELF` may
+  be used to specify the calling task.
 
 `ts`
-: This parameter is a pointer to a timestamp structure. When the directive call is successful, the CPU usage time used by the specified id will be stored here.
+: This parameter is the pointer to a
+  [struct timespec](https://en.cppreference.com/w/c/chrono/timespec) object.
+  When the directive call is successful, the processor time used by the task
+  will be stored in this object.
 
 ```{eval-rst}
 .. rubric:: DESCRIPTION:
 ```
 
-This directive retrieves the cpu usage time used by the specified `id`.
+This directive returns the processor time which the task specified by `id` used
+throughout its lifetime.
 
 ```{eval-rst}
 .. rubric:: RETURN VALUES:
@@ -2230,11 +2234,17 @@ This directive retrieves the cpu usage time used by the specified `id`.
 : The requested operation was successful.
 
 {c:macro}`RTEMS_INVALID_ADDRESS`
-: The `ts` parameter was
-  [NULL](https://en.cppreference.com/w/c/types/NULL).
+: The `ts` parameter was [NULL](https://en.cppreference.com/w/c/types/NULL).
 
 {c:macro}`RTEMS_INVALID_ID`
 : There was no task associated with the identifier specified by `id`.
+
+```{eval-rst}
+.. rubric:: NOTES:
+```
+
+The {c:func}`rtems_cpu_usage_reset` directive does not change the processor
+time which this directive returns.
 
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
