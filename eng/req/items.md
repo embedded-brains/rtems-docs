@@ -1516,8 +1516,19 @@ name
 
 This type refines the {ref}`SpecTypeInterfaceItemType` through the
 `interface-type` attribute if the value is `enum`. This set of attributes
-specifies an enum. All explicit attributes shall be specified. The explicit
-attributes for this type are:
+specifies an enum. The following explicit attributes are mandatory:
+
+- `brief`
+
+- `definition-kind`
+
+- `description`
+
+- `name`
+
+- `notes`
+
+The explicit attributes for this type are:
 
 brief
 : The attribute value shall be an {ref}`SpecTypeInterfaceBriefDescription`.
@@ -1527,6 +1538,13 @@ definition-kind
 
 description
 : The attribute value shall be an {ref}`SpecTypeInterfaceDescription`.
+
+enumerators
+: The attribute value shall be a list. Each list element shall be an
+  {ref}`SpecTypeInterfaceEnumEnumerator`. It shall be the list of the
+  enumerators which the enum specifies inside its item. The enumerators of the
+  links with the {ref}`SpecTypeInterfaceEnumeratorLinkRole` precede them in the
+  definition.
 
 name
 : The attribute value shall be a string. It shall be the name of the enum.
@@ -5392,6 +5410,8 @@ This type is used by the following types:
 
 - {ref}`SpecTypeEnabledByExpression`
 
+- {ref}`SpecTypeInterfaceEnumEnumerator`
+
 - {ref}`SpecTypeInterfaceIncludeLinkRole`
 
 - {ref}`SpecTypeRootItemType`
@@ -5547,6 +5567,8 @@ A value of this type shall be of one of the following variants:
 This type is used by the following types:
 
 - {ref}`SpecTypeApplicationConfigurationValueOptionItemType`
+
+- {ref}`SpecTypeInterfaceEnumEnumerator`
 
 (SpecTypeInterfaceBriefDescription)=
 
@@ -5909,6 +5931,40 @@ This type is used by the following types:
 
 - {ref}`SpecTypeInterfaceEnumItemType`
 
+(SpecTypeInterfaceEnumEnumerator)=
+
+### Interface Enum Enumerator
+
+This set of attributes specifies an enumerator inside the item of its enum. A
+substitution refers to the name of an enumerator through the index of the
+enumerator in the list, for example `${enum:/enumerators[3]/name}`. Only the
+`name` attribute is mandatory. The explicit attributes for this type are:
+
+comment
+: The attribute value shall be a string. It shall be a comment. The header file
+  places it before the enumerator. A blank line precedes the comment, except
+  before the first enumerator of the enum.
+
+enabled-by
+: The attribute value shall be an {ref}`SpecTypeEnabledByExpression`. It shall
+  define under which conditions the enum contains the enumerator. The enabled
+  set of the item cache evaluates the expression, as it evaluates the
+  enabled-by attribute of an enumerator item. The header file contains no
+  preprocessor condition for the enumerator.
+
+name
+: The attribute value shall be a string. It shall be the name of the
+  enumerator.
+
+value
+: The attribute value shall be an {ref}`SpecTypeIntegerOrString`. It shall be
+  the value of the enumerator. Without it, the enumerator has no explicit
+  value.
+
+This type is used by the following types:
+
+- {ref}`SpecTypeInterfaceEnumItemType`
+
 (SpecTypeInterfaceEnumeratorLinkRole)=
 
 ### Interface Enumerator Link Role
@@ -6048,7 +6104,9 @@ This type is used by the following types:
 ### Interface Group Identifier
 
 The value shall be a string. It shall be the identifier of the interface group.
-The value shall match with the regular expression "`^[A-Z][a-zA-Z0-9]*$`".
+It is the name of the Doxygen group, which starts with a letter and continues
+with letters, digits, underscores and hyphens. The value shall match with the
+regular expression "`^[A-Za-z][A-Za-z0-9_-]*$`".
 
 This type is used by the following types:
 
