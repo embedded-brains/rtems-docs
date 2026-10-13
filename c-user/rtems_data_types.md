@@ -1,7 +1,7 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
 % Copyright (C) 2017 Kuan-Hsun Chen
-% Copyright (C) 2008, 2024 embedded brains GmbH & Co. KG
+% Copyright (C) 2008, 2025 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2017 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -1289,15 +1289,14 @@ state
 : This member contains the state of the period.
 
 since_last_period
-: This member contains the time elapsed since the last successful invocation
-  {ref}`InterfaceRtemsRateMonotonicPeriod` using {term}`CLOCK_MONOTONIC`. If
-  the period is expired or has not been initiated, then this value has no
-  meaning.
+: For an inactive period, this member is zero. Otherwise, it contains the
+  {term}`CLOCK_MONOTONIC` time elapsed since the last invocation of
+  {ref}`InterfaceRtemsRateMonotonicPeriod`.
 
 executed_since_last_period
-: This member contains the processor time consumed by the owner task since the
-  last successful invocation {ref}`InterfaceRtemsRateMonotonicPeriod`. If the
-  period is expired or has not been initiated, then this value has no meaning.
+: For an inactive period, this member is zero. Otherwise, it contains the
+  processor time consumed by the owner task since the last invocation of
+  {ref}`InterfaceRtemsRateMonotonicPeriod`.
 
 postponed_jobs_count
 : This member contains the count of jobs which are not released yet.

@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
+% Copyright (C) 2020, 2025 embedded brains GmbH & Co. KG
 % Copyright (C) 2017 Kuan-Hsun Chen
 % Copyright (C) 1988, 2015 On-Line Applications Research Corporation (OAR)
 
