@@ -571,7 +571,7 @@ Gets the statistics of the period.
 ```{code-block} c
 rtems_status_code rtems_rate_monotonic_get_statistics(
   rtems_id                                id,
-  rtems_rate_monotonic_period_statistics *status
+  rtems_rate_monotonic_period_statistics *statistics
 );
 ```
 
@@ -582,7 +582,7 @@ rtems_status_code rtems_rate_monotonic_get_statistics(
 `id`
 : This parameter is the rate monotonic period identifier.
 
-`status`
+`statistics`
 : This parameter is the pointer to an
   {ref}`InterfaceRtemsRateMonotonicPeriodStatistics` object. When the directive
   call is successful, the period statistics will be stored in this object.
@@ -593,7 +593,7 @@ rtems_status_code rtems_rate_monotonic_get_statistics(
 
 This directive returns the statistics of the rate monotonic period specified by
 `id`. The statistics of the period will be returned in the members of the
-period statistics object referenced by `status`:
+period statistics object referenced by `statistics`:
 
 - The `count` member is set to the number of periods executed.
 
@@ -629,7 +629,7 @@ period statistics object referenced by `status`:
   by `id`.
 
 {c:macro}`RTEMS_INVALID_ADDRESS`
-: The `status` parameter was
+: The `statistics` parameter was
   [NULL](https://en.cppreference.com/w/c/types/NULL).
 
 ```{eval-rst}
