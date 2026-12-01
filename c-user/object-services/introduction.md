@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
+% Copyright (C) 2020, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2009 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -43,6 +43,8 @@
 % spec:/rtems/object/if/get-class-information
 % spec:/rtems/object/if/get-local-node
 % spec:/rtems/object/if/id-initial
+% spec:/rtems/object/if/is-name-valid
+% spec:/rtems/object/if/name-to-characters
 
 RTEMS provides a collection of services to assist in the management and usage
 of the objects created and utilized via other managers. These services assist
@@ -101,3 +103,8 @@ them. The directives provided by the Object Services are:
 
 - {ref}`InterfaceRTEMSOBJECTIDINITIAL` - Builds the object identifier with the
   lowest index from the API, class, and MPCI node components.
+
+- {ref}`InterfaceRtemsIsNameValid` - Checks if the object name is valid.
+
+- {ref}`InterfaceRtemsNameToCharacters` - Breaks the object name into the four
+  component characters.

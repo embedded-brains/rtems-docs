@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2009, 2021 embedded brains GmbH & Co. KG
+% Copyright (C) 2009, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2009 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -191,7 +191,8 @@ rtems_status_code rtems_object_get_classic_name(
 `name`
 : This parameter is the pointer to an {ref}`InterfaceRtemsName` object. When
   the directive call is successful, the object name associated with the object
-  identifier will be stored in this object.
+  identifier will be stored in this object. When the directive returns
+  {c:macro}`RTEMS_INVALID_ID`, zero will be stored in this object.
 
 ```{eval-rst}
 .. rubric:: RETURN VALUES:
@@ -1050,6 +1051,110 @@ rtems_id RTEMS_OBJECT_ID_INITIAL(
 
 Returns the object identifier with the lowest index built from the API, class,
 and MPCI node components.
+
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
+
+% Generated from spec:/rtems/object/if/is-name-valid
+
+```{raw} latex
+\clearpage
+```
+
+```{index} rtems_is_name_valid()
+```
+
+(InterfaceRtemsIsNameValid)=
+
+## rtems_is_name_valid()
+
+Checks if the object name is valid.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+bool rtems_is_name_valid( rtems_name name );
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`name`
+: This parameter is the object name to check.
+
+```{eval-rst}
+.. rubric:: RETURN VALUES:
+```
+
+Returns true, if the object name is valid, otherwise false.
+
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
+
+% Generated from spec:/rtems/object/if/name-to-characters
+
+```{raw} latex
+\clearpage
+```
+
+```{index} rtems_name_to_characters()
+```
+
+(InterfaceRtemsNameToCharacters)=
+
+## rtems_name_to_characters()
+
+Breaks the object name into the four component characters.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+void rtems_name_to_characters(
+  rtems_name name,
+  char      *c1,
+  char      *c2,
+  char      *c3,
+  char      *c4
+);
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`name`
+: This parameter is the object name to break into four component characters.
+
+`c1`
+: This parameter is the first character of the object name.
+
+`c2`
+: This parameter is the second character of the object name.
+
+`c3`
+: This parameter is the third character of the object name.
+
+`c4`
+: This parameter is the fourth character of the object name.
 
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
