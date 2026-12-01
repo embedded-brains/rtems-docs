@@ -18,6 +18,13 @@ active
 
   A term used to describe an object which has been created by an application.
 
+allocated stack area
+
+  The allocated stack area of a {term}`stack` is the memory area which holds
+  the {term}`stack`. It is partitioned into the {term}`used stack area`, the
+  {term}`free stack area` and optionally the
+  {term}`stack checker pattern area`.
+
 AMP
 
   This term is an acronym for Asymmetric Multiprocessing.
@@ -83,6 +90,11 @@ big endian
   A data representation scheme in which the bytes composing a numeric value are
   arranged such that the most significant byte is at the lowest address.
 
+binary semaphore
+
+  A semaphore with a count of zero or one. A surrender while no thread waits
+  for the semaphore sets the count to one.
+
 bit-mapped
 
   A data encoding scheme in which each bit in a variable is used to represent
@@ -103,6 +115,11 @@ Board Support Package
   A collection of device initialization and control routines specific to a
   particular type of board or collection of boards.
 
+border
+
+  A border of a string is a proper non-empty prefix of the string which is also
+  a suffix of the string.
+
 broadcast
 
   To simultaneously send a message to a logical set of destinations.
@@ -122,6 +139,11 @@ C
 C language
 
   The C language for this project is defined in terms of {term}`C11`.
+
+C Program Heap
+
+  The C Program Heap is the {term}`heap` from which the memory allocation
+  functions of the C library allocate memory areas.
 
 C++11
 
@@ -243,15 +265,48 @@ control block
 
   A data structure used by the executive to define and control an object.
 
+control character
+
+  A control character is one of the 33 characters with a value from `0x00`
+  through `0x1F`, or the value `0x7F`.
+
+converter frequency
+
+  The frequency in Hz which the counter conversion directives assume for the
+  {term}`counter ticks <counter tick>`. The
+  {c:func}`rtems_counter_initialize_converter` directive sets it. It can differ
+  from the frequency of the {term}`RTEMS counter`.
+
 core
 
   When used in this manual, this term refers to the internal executive utility
   functions. In the interest of application portability, the core of the
   executive should not be used directly by applications.
 
+counter tick
+
+  One period of the {term}`RTEMS counter`. A counter tick is not related to the
+  {term}`clock tick`.
+
+counting modulo semaphore
+
+  A semaphore with a count which a surrender increments. A surrender at the
+  maximum value of the count sets the count to zero.
+
+counting semaphore
+
+  A semaphore with a count which a surrender increments up to a maximum count.
+  A surrender at the maximum count fails and leaves the count unchanged.
+
 CPU
 
   This term is an acronym for {term}`Central Processing Unit`.
+
+CPU usage reset point
+
+  A CPU usage reset point is the time point from which the CPU usage statistics
+  measure time. The system initialization and each call of
+  {c:func}`rtems_cpu_usage_reset` establish a CPU usage reset point.
 
 critical section
 
@@ -267,9 +322,9 @@ current priority
   The current priority of a {term}`task` is the {term}`task priority` with
   respect to the {term}`home scheduler` of the task. It is an aggregation of
   the {term}`real priority` and temporary priority adjustments due to locking
-  protocols, the rate-monotonic period objects on some schedulers such as EDF,
-  and the {term}`POSIX` sporadic server. The current priority is an
-  {term}`eligible priority`.
+  protocols, the rate-monotonic period objects on some schedulers such as
+  {term}`EDF`, and the {term}`POSIX` sporadic server. The current priority is
+  an {term}`eligible priority`.
 
 deadline
 
@@ -290,6 +345,10 @@ Device Driver Table
 
   A table which contains the entry points for each of the configured device
   drivers.
+
+digit
+
+  A digit is one of the 10 characters from `0` through `9`.
 
 directives
 
@@ -370,10 +429,10 @@ entry point
 
 envelope
 
-  A buffer provided by the MPCI layer to RTEMS which is used to pass messages
-  between nodes in a multiprocessor system. It typically contains routing
-  information needed by the MPCI. The contents of an envelope are referred to
-  as a packet.
+  A buffer provided by the {term}`MPCI` layer to RTEMS which is used to pass
+  messages between nodes in a multiprocessor system. It typically contains
+  routing information needed by the MPCI. The contents of an envelope are
+  referred to as a packet.
 
 error code
 
@@ -395,9 +454,9 @@ exception
 executing task
 
   The task state entered by a task after it has been given control of the
-  processor. In SMP configurations, a task may be registered as executing on
-  more than one processor for short time frames during task migration. Blocked
-  tasks can be executing until they issue a thread dispatch.
+  processor. In {term}`SMP` configurations, a task may be registered as
+  executing on more than one processor for short time frames during task
+  migration. Blocked tasks can be executing until they issue a thread dispatch.
 
 executive
 
@@ -456,6 +515,18 @@ formal model
   A model of a computing component (hardware or software) that has a
   mathematically based {term}`semantics`.
 
+free block
+
+  A free block is a memory area of a {term}`heap` which an allocation can
+  return.
+
+free stack area
+
+  The free stack area of a {term}`stack` is the part of the
+  {term}`allocated stack area` from the current {term}`stack pointer` to the
+  end of the {term}`allocated stack area` in the direction of stack growth. It
+  excludes the {term}`stack checker pattern area`.
+
 freed
 
   A resource that has been released by the application to RTEMS.
@@ -471,7 +542,8 @@ Futex
 
 GCC
 
-  This term is an acronym for [GNU Compiler Collection](https://gcc.gnu.org/).
+  This term is an acronym for [GNU Compiler Collection](https://gcc.gnu.org/),
+  the compiler collection of the {term}`GNU` project.
 
 global
 
@@ -482,7 +554,7 @@ global construction
 
   In the global construction, the C++ global constructors and constructor
   functions are invoked. See
-  [Global Construction](https://docs.rtems.org/docs/main/c-user/initialization/operations.html#global-construction).
+  [Global Construction](@rtemsdocs/c-user/initialization/operations.html#global-construction).
 
 GNAT
 
@@ -495,17 +567,20 @@ GNU
 GPL
 
   This term is an acronym for
-  [GNU General Public License](https://www.gnu.org/licenses).
+  [GNU General Public License](https://www.gnu.org/licenses), the general
+  public license of the {term}`GNU` project.
 
 GPLv2
 
   This term is an acronym for
-  [GNU General Public License Version 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+  [GNU General Public License Version 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html),
+  version 2 of the {term}`GPL`.
 
 GPLv3
 
   This term is an acronym for
-  [GNU General Public License Version 3](https://www.gnu.org/licenses/gpl-3.0.html).
+  [GNU General Public License Version 3](https://www.gnu.org/licenses/gpl-3.0.html),
+  version 3 of the {term}`GPL`.
 
 GR712RC
 
@@ -560,6 +635,11 @@ helping scheduler
 heterogeneous
 
   A multiprocessor computer system composed of dissimilar processors.
+
+hexadecimal letter
+
+  A hexadecimal letter is one of the 12 characters from `a` through `f` and `A`
+  through `F`.
 
 higher priority
 
@@ -636,6 +716,11 @@ Interrupt Service Routine
 
   An ISR is invoked by the CPU to process a pending interrupt.
 
+interrupt stack
+
+  The interrupt stack of a processor is the {term}`stack` which the processor
+  uses for interrupt processing.
+
 ISR
 
   This term is an acronym for {term}`Interrupt Service Routine`.
@@ -704,13 +789,19 @@ lower priority
   A {term}`task` `L` has a lower {term}`priority` than a task `H`, if task `L`
   is less important than task `H`.
 
+lowercase letter
+
+  A lowercase letter is one of the 26 characters from `a` through `z`. A
+  lowercase letter corresponds to the {term}`uppercase letter` at the same
+  position of the alphabet.
+
 LTL
 
   This term is an acronym for {term}`Linear Temporal Logic`.
 
 major number
 
-  The index of a device driver in the Device Driver Table.
+  The index of a device driver in the {term}`Device Driver Table`.
 
 manager
 
@@ -720,6 +811,12 @@ manager
 MCS
 
   This term is an acronym for Mellor-Crummey Scott.
+
+Memory Management Unit
+
+  This term defines a hardware unit which translates virtual addresses to
+  physical addresses and which controls the access rights and the memory
+  attributes of address ranges.
 
 memory pool
 
@@ -748,6 +845,10 @@ minor number
 
   A numeric value passed to a device driver, the exact usage of which is driver
   dependent.
+
+MMU
+
+  This term is an acronym for {term}`Memory Management Unit`.
 
 mode
 
@@ -794,10 +895,16 @@ mutual exclusion
   A term used to describe the act of preventing other tasks from accessing a
   resource simultaneously.
 
+near match
+
+  A near match of a string in another string is a sequence of characters in the
+  other string which has the length of the string and which differs from the
+  string in exactly one character.
+
 nested
 
-  A term used to describe an ASR that occurs during another ASR or an ISR that
-  occurs during another ISR.
+  A term used to describe an {term}`ASR` that occurs during another ASR or an
+  {term}`ISR` that occurs during another ISR.
 
 no-operation function
 
@@ -867,6 +974,12 @@ packet
 
   A buffer which contains the messages passed between nodes in a multiprocessor
   system. A packet is the contents of an envelope.
+
+partial match
+
+  A partial match of a string in another string is an occurrence of a proper
+  non-empty prefix of the string in the other string which shares no character
+  with an occurrence of the string in the other string.
 
 partition
 
@@ -999,6 +1112,12 @@ PTCB
 
   This term is an acronym for {term}`Partition Control Block`.
 
+punctuation character
+
+  A punctuation character is one of the 32 characters with a value from `0x21`
+  through `0x2F`, from `0x3A` through `0x40`, from `0x5B` through `0x60`, or
+  from `0x7B` through `0x7E`.
+
 PXCB
 
   This term is an acronym for {term}`Proxy Control Block`.
@@ -1067,6 +1186,16 @@ reification
 
   Another term used to denote {term}`refinement`.
 
+release label
+
+  This term refers to a string which identifies a build of the RTEMS sources
+  together with the version numbers. The text after the first `-` character of
+  the `revision` option of a `VERSION` file sets it. Where this text is absent
+  or is `not-released`, the build sets the release label to the hash of the Git
+  commit of the sources. The build appends `-modified` where a tracked file of
+  the work tree has a change. Where the sources reside in no Git work tree, the
+  build sets it to `not-released`.
+
 remote
 
   Any object that does not reside on the local node.
@@ -1117,10 +1246,21 @@ RTEMS
 
   This term is an acronym for Real-Time Executive for Multiprocessor Systems.
 
+RTEMS counter
+
+  The free-running counter which the CPU port provides. The
+  {c:func}`rtems_counter_read` directive returns its value. The
+  {c:func}`rtems_counter_frequency` directive returns its frequency in Hz.
+
 RTEMS epoch
 
   The RTEMS epoch is a point in time. It is 1988-01-01T00:00:00Z in
   [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time format.
+
+RTEMS Workspace
+
+  The RTEMS Workspace is the {term}`heap` from which the system allocates the
+  memory of its objects, task stacks and message buffers.
 
 running
 
@@ -1169,7 +1309,7 @@ scheduler instance
   to store its internal state. Each processor in the system is owned by at most
   one scheduler instance. The processor to scheduler instance assignment is
   determined at application configuration time. See
-  [Clustered Scheduler Configuration](https://docs.rtems.org/docs/main/c-user/config/scheduler-clustered.html#clustered-scheduler-configuration)
+  [Clustered Scheduler Configuration](@rtemsdocs/c-user/config/scheduler-clustered.html#clustered-scheduler-configuration)
 
 segments
 
@@ -1198,12 +1338,17 @@ shared memory
 signal
 
   An RTEMS provided mechanism to communicate asynchronously with a task. Upon
-  reception of a signal, the ASR of the receiving task will be invoked.
+  reception of a signal, the {term}`ASR` of the receiving task will be invoked.
 
 signal set
 
   A thirty-two bit entity which is used to represent a task's collection of
   pending signals and the signals sent to a task.
+
+signed binary time
+
+  A time in seconds as a signed 64-bit fixed-point number with 32 fractional
+  bits.
 
 SIS
 
@@ -1221,14 +1366,14 @@ SMP
 
 SMP barriers
 
-  The SMP barriers ensure that a defined set of independent threads of
+  The {term}`SMP` barriers ensure that a defined set of independent threads of
   execution on a set of processors reaches a common synchronization point in
   time. They are implemented using atomic operations. Currently a sense barrier
   is used in RTEMS.
 
 SMP locks
 
-  The SMP locks ensure mutual exclusion on the lowest level and are a
+  The {term}`SMP` locks ensure mutual exclusion on the lowest level and are a
   replacement for the sections of disabled interrupts. Interrupts are usually
   disabled while holding an SMP lock. They are implemented using atomic
   operations. Currently a ticket lock is used in RTEMS.
@@ -1309,15 +1454,36 @@ sporadic task
 
 stack
 
-  A data structure that is managed using a Last In First Out (LIFO) discipline.
-  Each task has a stack associated with it which is used to store return
-  information and local variables.
+  A data structure that is managed using a {term}`Last In First Out`
+  ({term}`LIFO`) discipline. Each task has a stack associated with it which is
+  used to store return information and local variables.
+
+stack checker pattern area
+
+  The stack checker pattern area of a {term}`stack` is the end of the
+  {term}`allocated stack area` in the direction of stack growth. The stack
+  checker writes a pattern to it. A stack checker pattern area which no longer
+  holds the pattern indicates a stack overflow. The area exists only where the
+  application configuration option {ref}`CONFIGURE_STACK_CHECKER_ENABLED` is
+  defined.
+
+stack pointer
+
+  The stack pointer of a {term}`task` is the address of the top of the
+  {term}`stack` of the task.
 
 status code
 
   A status code indicates the completion status of an operation. For example
   most RTEMS directives return a status code through the {term}`return value`
   to indicate a successful operation or error conditions.
+
+stop index
+
+  The stop index of two arrays is the first index at which the arrays hold
+  bytes which differ after the conversion of each {term}`uppercase letter` to
+  the corresponding {term}`lowercase letter`, or at which both arrays hold a
+  null byte.
 
 Strong APA
 
@@ -1378,9 +1544,9 @@ task
 
   It consists normally of a set of registers and a stack. The scheduler assigns
   processors to a subset of the ready tasks. The terms task and {term}`thread`
-  are synonym in RTEMS. The term task is used throughout the Classic API,
-  however, internally in the operating system implementation and the POSIX API
-  the term thread is used.
+  are synonym in RTEMS. The term task is used throughout the Classic
+  {term}`API`, however, internally in the operating system implementation and
+  the {term}`POSIX` API the term thread is used.
 
   A *task* is a {term}`software component`.
 
@@ -1498,6 +1664,24 @@ Unix epoch
   The Unix epoch is a point in time. It is 1970-01-01T00:00:00Z in
   [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) time format.
 
+uppercase letter
+
+  An uppercase letter is one of the 26 characters from `A` through `Z`. An
+  uppercase letter corresponds to the {term}`lowercase letter` at the same
+  position of the alphabet.
+
+used block
+
+  A used block is a memory area of a {term}`heap` which an allocation returned
+  and which no free released.
+
+used stack area
+
+  The used stack area of a {term}`stack` is the part of the
+  {term}`allocated stack area` from its begin to the current
+  {term}`stack pointer`. The begin is the end of the
+  {term}`allocated stack area` opposite to the direction of stack growth.
+
 User Extension Table
 
   A table which contains the entry points for each user extensions.
@@ -1549,6 +1733,12 @@ Weak APA
   processor executing a lower priority thread in its affinity set. Unlike
   {term}`Strong APA`, no thread is migrated from its processor to find a thread
   to processor mapping. See also {cite}`RefResearchCerqueira2014Lpa`.
+
+white-space character
+
+  A white-space character is one of the 6 characters: space (`' '`), form feed
+  (`'\f'`), new-line (`'\n'`), carriage return (`'\r'`), horizontal tab
+  (`'\t'`), or vertical tab (`'\v'`).
 
 YAML
 

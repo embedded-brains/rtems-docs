@@ -59,7 +59,8 @@ formal model
 
 GCC
 
-  This term is an acronym for [GNU Compiler Collection](https://gcc.gnu.org/).
+  This term is an acronym for [GNU Compiler Collection](https://gcc.gnu.org/),
+  the compiler collection of the {term}`GNU` project.
 
 GNAT
 
@@ -93,6 +94,11 @@ Linear Temporal Logic
 LTL
 
   This term is an acronym for {term}`Linear Temporal Logic`.
+
+POSIX
+
+  This term is an acronym for
+  [Portable Operating System Interface](https://en.wikipedia.org/wiki/POSIX).
 
 refinement
 
@@ -192,9 +198,9 @@ task
 
   It consists normally of a set of registers and a stack. The scheduler assigns
   processors to a subset of the ready tasks. The terms task and {term}`thread`
-  are synonym in RTEMS. The term task is used throughout the Classic API,
-  however, internally in the operating system implementation and the POSIX API
-  the term thread is used.
+  are synonym in RTEMS. The term task is used throughout the Classic
+  {term}`API`, however, internally in the operating system implementation and
+  the {term}`POSIX` API the term thread is used.
 
   A *task* is a {term}`software component`.
 
