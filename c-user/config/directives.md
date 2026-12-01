@@ -1515,7 +1515,9 @@ bool rtems_configuration_get_unified_work_area( void );
 ```
 
 Returns true, if the RTEMS Workspace and C Program Heap are configured to be
-unified for this application, otherwise false.
+unified for this application, otherwise false. In a unified configuration, the
+RTEMS Workspace allocates from the C Program Heap if its storage area is
+exhausted.
 
 ```{eval-rst}
 .. rubric:: NOTES:

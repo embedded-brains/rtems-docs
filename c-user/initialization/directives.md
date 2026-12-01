@@ -75,6 +75,6 @@ termination.
 
 The following constraints apply to this directive:
 
-- The directive should be called by {c:func}`boot_card` only.
+- The directive shall be called by {c:func}`boot_card` only.
 
 - The directive will not return to the caller.
