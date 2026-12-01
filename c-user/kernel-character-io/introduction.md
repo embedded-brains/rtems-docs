@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
+% Copyright (C) 2020, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2015 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -25,6 +25,8 @@
 # Introduction
 
 % The following list was generated from:
+% spec:/rtems/io/if/output-char-is-drain
+% spec:/rtems/io/if/output-char-is-try
 % spec:/rtems/io/if/putc
 % spec:/rtems/io/if/put-char
 % spec:/rtems/io/if/putk
@@ -44,6 +46,12 @@ configured, see {ref}`CONFIGURE_APPLICATION_NEEDS_CONSOLE_DRIVER`. The kernel
 character input and output device is provided by the {term}`BSP`. Applications
 may change the device. The directives provided by the Kernel Character I/O
 Support are:
+
+- {ref}`InterfaceRtemsOutputCharIsDrain` - Checks if the parameter of
+  BSP_output_char sets {c:macro}`RTEMS_OUTPUT_CHAR_DRAIN`.
+
+- {ref}`InterfaceRtemsOutputCharIsTry` - Checks if the parameter of
+  BSP_output_char sets {c:macro}`RTEMS_OUTPUT_CHAR_TRY`.
 
 - {ref}`InterfaceRtemsPutc` - Outputs the character to the kernel character
   output device.

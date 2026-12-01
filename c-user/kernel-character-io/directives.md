@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
+% Copyright (C) 2020, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 2015 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -26,6 +26,88 @@ This section details the directives of the Kernel Character I/O Support. A
 subsection is dedicated to each of this manager's directives and lists the
 calling sequence, parameters, description, return values, and notes of the
 directive.
+
+% Generated from spec:/rtems/io/if/output-char-is-drain
+
+```{raw} latex
+\clearpage
+```
+
+```{index} rtems_output_char_is_drain()
+```
+
+(InterfaceRtemsOutputCharIsDrain)=
+
+## rtems_output_char_is_drain()
+
+Checks if the parameter of BSP_output_char sets
+{c:macro}`RTEMS_OUTPUT_CHAR_DRAIN`.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+bool rtems_output_char_is_drain( int c );
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`c`
+: This parameter is the parameter of BSP_output_char.
+
+```{eval-rst}
+.. rubric:: RETURN VALUES:
+```
+
+{c:macro}`true`
+: The parameter is non-negative and sets {c:macro}`RTEMS_OUTPUT_CHAR_DRAIN`.
+
+{c:macro}`false`
+: Otherwise.
+
+% Generated from spec:/rtems/io/if/output-char-is-try
+
+```{raw} latex
+\clearpage
+```
+
+```{index} rtems_output_char_is_try()
+```
+
+(InterfaceRtemsOutputCharIsTry)=
+
+## rtems_output_char_is_try()
+
+Checks if the parameter of BSP_output_char sets
+{c:macro}`RTEMS_OUTPUT_CHAR_TRY`.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+bool rtems_output_char_is_try( int c );
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`c`
+: This parameter is the parameter of BSP_output_char.
+
+```{eval-rst}
+.. rubric:: RETURN VALUES:
+```
+
+{c:macro}`true`
+: The parameter is non-negative and sets {c:macro}`RTEMS_OUTPUT_CHAR_TRY`.
+
+{c:macro}`false`
+: Otherwise.
 
 % Generated from spec:/rtems/io/if/putc
 
