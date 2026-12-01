@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
+% Copyright (C) 2020, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2008 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -852,6 +852,9 @@ non-deterministic time to execute.
 To get only the free information of the region use
 {ref}`InterfaceRtemsRegionGetFreeInformation`.
 
+The directive is deprecated. Use {ref}`InterfaceRtemsRegionGetStatistics`
+instead. The directive will be removed after the RTEMS 7 release.
+
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
 ```
@@ -943,6 +946,9 @@ the number of used and free blocks, it can take a non-deterministic time to
 execute. Typically, there are many used blocks and a much smaller number of
 free blocks making a call to this directive less expensive than a call to
 {ref}`InterfaceRtemsRegionGetInformation`.
+
+The directive is deprecated. Use {ref}`InterfaceRtemsRegionGetStatistics`
+instead. The directive will be removed after the RTEMS 7 release.
 
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
@@ -1036,6 +1042,77 @@ of the region specified by `id` in `size`.
 
 The actual length of the allocated segment may be larger than the requested
 size because a segment size is always a multiple of the region's page size.
+
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive may be called from within device driver initialization context.
+
+- The directive may be called from within task context.
+
+- The directive may obtain and release the object allocator mutex. This may
+  cause the calling task to be preempted.
+
+% Generated from spec:/rtems/region/if/get-statistics
+
+```{raw} latex
+\clearpage
+```
+
+```{index} rtems_region_get_statistics()
+```
+
+(InterfaceRtemsRegionGetStatistics)=
+
+## rtems_region_get_statistics()
+
+Gets the region statistics.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+rtems_status_code rtems_region_get_statistics(
+  rtems_id               id,
+  rtems_heap_statistics *stats
+);
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`id`
+: This parameter is the region identifier.
+
+`stats`
+: This parameter is the pointer to an `rtems_heap_statistics` object. When the
+  directive call is successful, the statistics of the region will be stored in
+  this object.
+
+```{eval-rst}
+.. rubric:: RETURN VALUES:
+```
+
+{c:macro}`RTEMS_SUCCESSFUL`
+: The requested operation was successful.
+
+{c:macro}`RTEMS_INVALID_ADDRESS`
+: The `stats` parameter was [NULL](https://en.cppreference.com/w/c/types/NULL).
+
+{c:macro}`RTEMS_INVALID_ID`
+: There was no region associated with the identifier specified by `id`.
+
+```{eval-rst}
+.. rubric:: NOTES:
+```
+
+The directive visits the free blocks of the region to get the size of the
+largest free block, so its execution time depends on the number of free blocks.
 
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:

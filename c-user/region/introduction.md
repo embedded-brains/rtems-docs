@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2020, 2021 embedded brains GmbH & Co. KG
+% Copyright (C) 2020, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2008 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -35,6 +35,7 @@
 % spec:/rtems/region/if/get-information
 % spec:/rtems/region/if/get-free-information
 % spec:/rtems/region/if/get-segment-size
+% spec:/rtems/region/if/get-statistics
 
 The Region Manager provides facilities to dynamically allocate memory in
 variable sized units. The directives provided by the Region Manager are:
@@ -60,3 +61,5 @@ variable sized units. The directives provided by the Region Manager are:
 
 - {ref}`InterfaceRtemsRegionGetSegmentSize` - Gets the size of the region
   segment.
+
+- {ref}`InterfaceRtemsRegionGetStatistics` - Gets the region statistics.
