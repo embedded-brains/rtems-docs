@@ -1752,3 +1752,157 @@ The following constraints apply to this directive:
 - The directive will not cause the calling task to be preempted.
 
 - The directive requires a {term}`Clock Driver`.
+
+% Generated from spec:/rtems/clock/if/microseconds-to-ticks
+
+```{raw} latex
+\clearpage
+```
+
+```{index} RTEMS_MICROSECONDS_TO_TICKS()
+```
+
+(InterfaceRTEMSMICROSECONDSTOTICKS)=
+
+## RTEMS_MICROSECONDS_TO_TICKS()
+
+Gets the number of clock ticks for the microseconds value.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+rtems_interval RTEMS_MICROSECONDS_TO_TICKS( uint32_t us );
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`us`
+: This parameter is the microseconds value to convert to clock ticks.
+
+```{eval-rst}
+.. rubric:: RETURN VALUES:
+```
+
+Returns the number of clock ticks for the specified microseconds value.
+
+```{eval-rst}
+.. rubric:: NOTES:
+```
+
+The number of clock ticks per second is defined by the
+{ref}`CONFIGURE_MICROSECONDS_PER_TICK` application configuration option.
+
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
+
+% Generated from spec:/rtems/clock/if/milliseconds-to-microseconds
+
+```{raw} latex
+\clearpage
+```
+
+```{index} RTEMS_MILLISECONDS_TO_MICROSECONDS()
+```
+
+(InterfaceRTEMSMILLISECONDSTOMICROSECONDS)=
+
+## RTEMS_MILLISECONDS_TO_MICROSECONDS()
+
+Gets the number of microseconds for the milliseconds value.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+unsigned long RTEMS_MILLISECONDS_TO_MICROSECONDS( uint32_t ms );
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`ms`
+: This parameter is the milliseconds value to convert to microseconds.
+
+```{eval-rst}
+.. rubric:: RETURN VALUES:
+```
+
+Returns the number of microseconds for the milliseconds value.
+
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive is implemented by a macro and may be called from within C/C++
+  constant expressions. In addition, a function implementation of the directive
+  exists for bindings to other programming languages.
+
+- The directive will not cause the calling task to be preempted.
+
+% Generated from spec:/rtems/clock/if/milliseconds-to-ticks
+
+```{raw} latex
+\clearpage
+```
+
+```{index} RTEMS_MILLISECONDS_TO_TICKS()
+```
+
+(InterfaceRTEMSMILLISECONDSTOTICKS)=
+
+## RTEMS_MILLISECONDS_TO_TICKS()
+
+Gets the number of clock ticks for the milliseconds value.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+unsigned long RTEMS_MILLISECONDS_TO_TICKS( uint32_t ms );
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`ms`
+: This parameter is the milliseconds value to convert to clock ticks.
+
+```{eval-rst}
+.. rubric:: RETURN VALUES:
+```
+
+Returns the number of clock ticks for the milliseconds value.
+
+```{eval-rst}
+.. rubric:: NOTES:
+```
+
+The number of clock ticks per second is defined by the
+{ref}`CONFIGURE_MICROSECONDS_PER_TICK` application configuration option.
+
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.

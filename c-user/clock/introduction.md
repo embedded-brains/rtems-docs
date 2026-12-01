@@ -54,6 +54,9 @@
 % spec:/rtems/clock/if/tick-later
 % spec:/rtems/clock/if/tick-later-usec
 % spec:/rtems/clock/if/tick-before
+% spec:/rtems/clock/if/microseconds-to-ticks
+% spec:/rtems/clock/if/milliseconds-to-microseconds
+% spec:/rtems/clock/if/milliseconds-to-ticks
 
 The Clock Manager provides support for time of day and other time related
 capabilities. The directives provided by the Clock Manager are:
@@ -166,3 +169,12 @@ capabilities. The directives provided by the Clock Manager are:
 
 - {ref}`InterfaceRtemsClockTickBefore` - Indicates if the current
   {term}`clock tick` counter is before the ticks.
+
+- {ref}`InterfaceRTEMSMICROSECONDSTOTICKS` - Gets the number of clock ticks for
+  the microseconds value.
+
+- {ref}`InterfaceRTEMSMILLISECONDSTOMICROSECONDS` - Gets the number of
+  microseconds for the milliseconds value.
+
+- {ref}`InterfaceRTEMSMILLISECONDSTOTICKS` - Gets the number of clock ticks for
+  the milliseconds value.
