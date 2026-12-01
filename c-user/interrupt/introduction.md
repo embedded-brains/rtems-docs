@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2008, 2024 embedded brains GmbH & Co. KG
+% Copyright (C) 2008, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2008 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -39,6 +39,7 @@
 % spec:/rtems/intr/if/lock-acquire-isr
 % spec:/rtems/intr/if/lock-release-isr
 % spec:/rtems/intr/if/lock-isr-disable
+% spec:/rtems/intr/if/lock-isr-enable
 % spec:/rtems/intr/if/lock-declare
 % spec:/rtems/intr/if/lock-define
 % spec:/rtems/intr/if/lock-initializer
@@ -127,6 +128,9 @@ from an ISR. The directives provided by the Interrupt Manager are:
 
 - {ref}`InterfaceRtemsInterruptLockInterruptDisable` - Disables maskable
   interrupts on the current processor.
+
+- {ref}`InterfaceRtemsInterruptLockInterruptEnable` - Restores the status of
+  maskable interrupts on the current processor.
 
 - {ref}`InterfaceRTEMSINTERRUPTLOCKDECLARE` - Declares an ISR lock object.
 

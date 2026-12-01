@@ -1,6 +1,6 @@
 % SPDX-License-Identifier: CC-BY-SA-4.0
 
-% Copyright (C) 2008, 2024 embedded brains GmbH & Co. KG
+% Copyright (C) 2008, 2026 embedded brains GmbH & Co. KG
 % Copyright (C) 1988, 2017 On-Line Applications Research Corporation (OAR)
 
 % This file is part of the RTEMS quality process and was automatically
@@ -633,6 +633,18 @@ ISR locks may also be statically defined by
 {ref}`InterfaceRTEMSINTERRUPTLOCKDEFINE` or statically initialized by
 {ref}`InterfaceRTEMSINTERRUPTLOCKINITIALIZER`.
 
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive shall not be called concurrently with a directive for the same
+  lock. Calling the directive under this condition is undefined behaviour.
+
+- The directive shall not be called for a lock which was initialized and not
+  destroyed. Calling the directive under this condition is undefined behaviour.
+
 % Generated from spec:/rtems/intr/if/lock-destroy
 
 ```{raw} latex
@@ -664,18 +676,6 @@ void rtems_interrupt_lock_destroy( rtems_interrupt_lock *lock );
 : This parameter is the ISR lock to destroy.
 
 ```{eval-rst}
-.. rubric:: NOTES:
-```
-
-The lock must have been dynamically initialized by
-{ref}`InterfaceRtemsInterruptLockInitialize`, statically defined by
-{ref}`InterfaceRTEMSINTERRUPTLOCKDEFINE`, or statically initialized by
-{ref}`InterfaceRTEMSINTERRUPTLOCKINITIALIZER`.
-
-Concurrent lock use during the destruction or concurrent destruction leads to
-unpredictable results.
-
-```{eval-rst}
 .. rubric:: CONSTRAINTS:
 ```
 
@@ -684,6 +684,16 @@ The following constraints apply to this directive:
 - The directive may be called from within any runtime context.
 
 - The directive will not cause the calling task to be preempted.
+
+- The directive shall not be called while a processor owns the lock or waits
+  for the lock. Calling the directive under this condition is undefined
+  behaviour.
+
+- The directive shall not be called concurrently with a directive for the same
+  lock. Calling the directive under this condition is undefined behaviour.
+
+- The lock shall be initialized and not destroyed. Calling the directive for a
+  lock which was not initialized or which was destroyed is undefined behaviour.
 
 % Generated from spec:/rtems/intr/if/lock-acquire
 
@@ -720,7 +730,11 @@ void rtems_interrupt_lock_acquire(
 
 `lock_context`
 : This parameter is the ISR lock context. This lock context shall be used to
-  release the lock by calling {ref}`InterfaceRtemsInterruptLockRelease`.
+  release the lock by calling {ref}`InterfaceRtemsInterruptLockRelease` or
+  {ref}`InterfaceRtemsInterruptLockReleaseIsr`. After
+  {ref}`InterfaceRtemsInterruptLockReleaseIsr`, it shall be used to restore the
+  status of maskable interrupts by calling
+  {ref}`InterfaceRtemsInterruptLockInterruptEnable`.
 
 ```{eval-rst}
 .. rubric:: DESCRIPTION:
@@ -738,8 +752,7 @@ A caller-specific lock context shall be provided for each acquire/release pair,
 for example an automatic variable.
 
 Where the system was built with SMP support enabled, this directive acquires an
-SMP lock. An attempt to recursively acquire the lock may result in an infinite
-loop with maskable interrupts disabled.
+SMP lock.
 
 This directive establishes a non-preemptive critical section with system wide
 mutual exclusion on the local node in all RTEMS build configurations.
@@ -770,6 +783,20 @@ The following constraints apply to this directive:
 - The directive may be called from within any runtime context.
 
 - The directive will not cause the calling task to be preempted.
+
+- The directive shall not be called by a processor which owns the lock. Calling
+  the directive under this condition is undefined behaviour.
+
+- While the calling processor owns the lock or waits for the lock, maskable
+  interrupts shall be disabled on the processor. Enabling maskable interrupts
+  under this condition is undefined behaviour.
+
+- The lock shall be initialized and not destroyed. Calling the directive for a
+  lock which was not initialized or which was destroyed is undefined behaviour.
+
+- While the calling processor owns the lock, a directive which may block the
+  calling thread shall not be called. Calling such a directive under this
+  condition is undefined behaviour.
 
 % Generated from spec:/rtems/intr/if/lock-release
 
@@ -803,8 +830,8 @@ void rtems_interrupt_lock_release( rtems_interrupt_lock_context *lock );
 
 `lock_context`
 : This parameter is the ISR lock context. This lock context shall have been
-  used to acquire the lock by calling
-  {ref}`InterfaceRtemsInterruptLockAcquire`.
+  used to acquire the lock by calling {ref}`InterfaceRtemsInterruptLockAcquire`
+  or {ref}`InterfaceRtemsInterruptLockAcquireIsr`.
 
 ```{eval-rst}
 .. rubric:: DESCRIPTION:
@@ -817,9 +844,6 @@ the current processor.
 ```{eval-rst}
 .. rubric:: NOTES:
 ```
-
-The lock context shall be the one used to acquire the lock, otherwise the
-result is unpredictable.
 
 Where the system was built with SMP support enabled, this directive releases an
 SMP lock.
@@ -838,6 +862,23 @@ The following constraints apply to this directive:
   maskable interrupts, the pending interrupts are immediately serviced. The
   interrupt service routines may unblock higher priority tasks which may
   preempt the calling task.
+
+- The directive shall be called by the processor which owns the lock, with the
+  lock context which the processor used to acquire the lock. Calling the
+  directive under other conditions is undefined behaviour.
+
+- The lock context shall contain the status of maskable interrupts which
+  {ref}`InterfaceRtemsInterruptLockAcquire` or
+  {ref}`InterfaceRtemsInterruptLockInterruptDisable` stored in it on the
+  calling processor. Calling the directive under other conditions is undefined
+  behaviour.
+
+- While the calling processor owns the lock or waits for the lock, maskable
+  interrupts shall be disabled on the processor. Enabling maskable interrupts
+  under this condition is undefined behaviour.
+
+- The lock shall be initialized and not destroyed. Calling the directive for a
+  lock which was not initialized or which was destroyed is undefined behaviour.
 
 % Generated from spec:/rtems/intr/if/lock-acquire-isr
 
@@ -873,8 +914,12 @@ void rtems_interrupt_lock_acquire_isr(
 : This parameter is the ISR lock to acquire within an ISR.
 
 `lock_context`
-: This parameter is the ISR lock context. This lock context shall be used to
-  release the lock by calling {ref}`InterfaceRtemsInterruptLockReleaseIsr`.
+: This parameter is the ISR lock context. The directive does not change the
+  status of maskable interrupts which
+  {ref}`InterfaceRtemsInterruptLockInterruptDisable` stored in this lock
+  context. This lock context shall be used to release the lock by calling
+  {ref}`InterfaceRtemsInterruptLockReleaseIsr` or
+  {ref}`InterfaceRtemsInterruptLockRelease`.
 
 ```{eval-rst}
 .. rubric:: DESCRIPTION:
@@ -891,18 +936,10 @@ A caller-specific lock context shall be provided for each acquire/release pair,
 for example an automatic variable.
 
 Where the system was built with SMP support enabled, this directive acquires an
-SMP lock. An attempt to recursively acquire the lock may result in an infinite
-loop.
+SMP lock.
 
 This directive is intended for device drivers and should be called from the
 corresponding interrupt service routine.
-
-In case the corresponding interrupt service routine can be interrupted by
-higher priority interrupts and these interrupts enter the critical section
-protected by this lock, then the result is unpredictable. This directive may be
-used under specific circumstances as an optimization. In doubt, use
-{ref}`InterfaceRtemsInterruptLockAcquire` and
-{ref}`InterfaceRtemsInterruptLockRelease`.
 
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
@@ -913,6 +950,20 @@ The following constraints apply to this directive:
 - The directive may be called from within any runtime context.
 
 - The directive will not cause the calling task to be preempted.
+
+- The directive shall not be called by a processor which owns the lock. Calling
+  the directive under this condition is undefined behaviour.
+
+- While the calling processor owns the lock or waits for the lock, maskable
+  interrupts shall be disabled on the processor. Enabling maskable interrupts
+  under this condition is undefined behaviour.
+
+- The lock shall be initialized and not destroyed. Calling the directive for a
+  lock which was not initialized or which was destroyed is undefined behaviour.
+
+- While the calling processor owns the lock, a directive which may block the
+  calling thread shall not be called. Calling such a directive under this
+  condition is undefined behaviour.
 
 % Generated from spec:/rtems/intr/if/lock-release-isr
 
@@ -950,7 +1001,8 @@ void rtems_interrupt_lock_release_isr(
 `lock_context`
 : This parameter is the ISR lock context. This lock context shall have been
   used to acquire the lock by calling
-  {ref}`InterfaceRtemsInterruptLockAcquireIsr`.
+  {ref}`InterfaceRtemsInterruptLockAcquireIsr` or
+  {ref}`InterfaceRtemsInterruptLockAcquire`.
 
 ```{eval-rst}
 .. rubric:: DESCRIPTION:
@@ -962,9 +1014,6 @@ provided by `lock_context`. The interrupt level will remain unchanged.
 ```{eval-rst}
 .. rubric:: NOTES:
 ```
-
-The lock context shall be the one used to acquire the lock, otherwise the
-result is unpredictable.
 
 Where the system was built with SMP support enabled, this directive releases an
 SMP lock.
@@ -978,6 +1027,17 @@ The following constraints apply to this directive:
 - The directive may be called from within any runtime context.
 
 - The directive will not cause the calling task to be preempted.
+
+- The directive shall be called by the processor which owns the lock, with the
+  lock context which the processor used to acquire the lock. Calling the
+  directive under other conditions is undefined behaviour.
+
+- While the calling processor owns the lock or waits for the lock, maskable
+  interrupts shall be disabled on the processor. Enabling maskable interrupts
+  under this condition is undefined behaviour.
+
+- The lock shall be initialized and not destroyed. Calling the directive for a
+  lock which was not initialized or which was destroyed is undefined behaviour.
 
 % Generated from spec:/rtems/intr/if/lock-isr-disable
 
@@ -1009,14 +1069,17 @@ void rtems_interrupt_lock_interrupt_disable(
 ```
 
 `lock_context`
-: This parameter is the ISR lock context for an acquire and release pair.
+: This parameter is the ISR lock context. This lock context shall be used to
+  restore the status of maskable interrupts by calling
+  {ref}`InterfaceRtemsInterruptLockInterruptEnable`, or to acquire the lock by
+  calling {ref}`InterfaceRtemsInterruptLockAcquireIsr`.
 
 ```{eval-rst}
 .. rubric:: DESCRIPTION:
 ```
 
 This directive disables maskable interrupts on the current processor and stores
-the previous interrupt level in `lock_context`.
+the previous status of maskable interrupts in `lock_context`.
 
 ```{eval-rst}
 .. rubric:: CONSTRAINTS:
@@ -1027,6 +1090,76 @@ The following constraints apply to this directive:
 - The directive may be called from within any runtime context.
 
 - The directive will not cause the calling task to be preempted.
+
+% Generated from spec:/rtems/intr/if/lock-isr-enable
+
+```{raw} latex
+\clearpage
+```
+
+```{index} rtems_interrupt_lock_interrupt_enable()
+```
+
+(InterfaceRtemsInterruptLockInterruptEnable)=
+
+## rtems_interrupt_lock_interrupt_enable()
+
+Restores the status of maskable interrupts on the current processor.
+
+```{eval-rst}
+.. rubric:: CALLING SEQUENCE:
+```
+
+```{code-block} c
+void rtems_interrupt_lock_interrupt_enable(
+  rtems_interrupt_lock_context *lock_context
+);
+```
+
+```{eval-rst}
+.. rubric:: PARAMETERS:
+```
+
+`lock_context`
+: This parameter is the ISR lock context. The status of maskable interrupts
+  shall have been stored in this lock context by calling
+  {ref}`InterfaceRtemsInterruptLockInterruptDisable` or
+  {ref}`InterfaceRtemsInterruptLockAcquire`.
+
+```{eval-rst}
+.. rubric:: DESCRIPTION:
+```
+
+This directive restores the status of maskable interrupts on the current
+processor to the status stored in `lock_context`.
+
+```{eval-rst}
+.. rubric:: CONSTRAINTS:
+```
+
+The following constraints apply to this directive:
+
+- The directive may be called from within any runtime context.
+
+- The directive will not cause the calling task to be preempted.
+
+- While at least one maskable interrupt is pending, when the directive enables
+  maskable interrupts, the pending interrupts are immediately serviced. The
+  interrupt service routines may unblock higher priority tasks which may
+  preempt the calling task.
+
+- The lock context shall contain the status of maskable interrupts which
+  {ref}`InterfaceRtemsInterruptLockAcquire` or
+  {ref}`InterfaceRtemsInterruptLockInterruptDisable` stored in it on the
+  calling processor. Calling the directive under other conditions is undefined
+  behaviour.
+
+- Maskable interrupts shall be disabled on the calling processor. Calling the
+  directive with enabled maskable interrupts is undefined behaviour.
+
+- While the calling processor owns an interrupt lock, the lock context shall
+  not contain a status with enabled maskable interrupts. Calling the directive
+  under this condition is undefined behaviour.
 
 % Generated from spec:/rtems/intr/if/lock-declare
 
@@ -1401,6 +1534,22 @@ that the handler will be the only one for the interrupt vector.
 If the option {c:macro}`RTEMS_INTERRUPT_SHARED` is set, then multiple handlers
 may be installed for the interrupt vector.
 
+One of the following mutually exclusive options
+
+- {c:macro}`RTEMS_INTERRUPT_ENABLE` and
+
+- {c:macro}`RTEMS_INTERRUPT_NO_ENABLE`
+
+may be set in the `options` parameter.
+
+If the option {c:macro}`RTEMS_INTERRUPT_NO_ENABLE` is cleared and the first
+entry or handler is installed, then the interrupt vector is enabled. The option
+{c:macro}`RTEMS_INTERRUPT_ENABLE` has the value zero and names this default
+behaviour.
+
+If the option {c:macro}`RTEMS_INTERRUPT_NO_ENABLE` is set, then the interrupt
+vector is not enabled by the directive call.
+
 ```{eval-rst}
 .. rubric:: RETURN VALUES:
 ```
@@ -1429,11 +1578,11 @@ may be installed for the interrupt vector.
 : An option specified by `options` was not applicable.
 
 {c:macro}`RTEMS_RESOURCE_IN_USE`
-: The {c:macro}`RTEMS_INTERRUPT_UNIQUE` option was set in `entry` and the
+: The {c:macro}`RTEMS_INTERRUPT_UNIQUE` option was set in `options` and the
   interrupt vector was already occupied by a handler.
 
 {c:macro}`RTEMS_RESOURCE_IN_USE`
-: The {c:macro}`RTEMS_INTERRUPT_SHARED` option was set in `entry` and the
+: The {c:macro}`RTEMS_INTERRUPT_SHARED` option was set in `options` and the
   interrupt vector was already occupied by a unique handler.
 
 {c:macro}`RTEMS_TOO_MANY`
@@ -1621,7 +1770,7 @@ dispatched first.
 If the option {c:macro}`RTEMS_INTERRUPT_UNIQUE` is set, then it will be ensured
 that the handler will be the only one for the interrupt vector.
 
-If the option {c:macro}`RTEMS_INTERRUPT_SHARED` is set, then multiple handler
+If the option {c:macro}`RTEMS_INTERRUPT_SHARED` is set, then multiple handlers
 may be installed for the interrupt vector.
 
 If the option {c:macro}`RTEMS_INTERRUPT_REPLACE` is set, then the handler
@@ -1630,6 +1779,22 @@ for the interrupt vector if it exists, otherwise an error status will be
 returned. A second handler with the same argument for the interrupt vector will
 remain unchanged. The new handler will inherit the unique or shared options
 from the replaced handler.
+
+One of the following mutually exclusive options
+
+- {c:macro}`RTEMS_INTERRUPT_ENABLE` and
+
+- {c:macro}`RTEMS_INTERRUPT_NO_ENABLE`
+
+may be set in the `options` parameter.
+
+If the option {c:macro}`RTEMS_INTERRUPT_NO_ENABLE` is cleared and the first
+entry or handler is installed, then the interrupt vector is enabled. The option
+{c:macro}`RTEMS_INTERRUPT_ENABLE` has the value zero and names this default
+behaviour.
+
+If the option {c:macro}`RTEMS_INTERRUPT_NO_ENABLE` is set, then the interrupt
+vector is not enabled by the directive call.
 
 An informative description may be provided in `info`. It may be used for system
 debugging and diagnostic tools. The referenced string has to be persistent as
